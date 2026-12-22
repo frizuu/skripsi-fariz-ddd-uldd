@@ -1,0 +1,245 @@
+Mulai 20261011-095613; log lokal /content/log_00_20261011-095613.txt
+Mounted at /content/drive
+Semua 11 berkas wajib ada di /content/drive/MyDrive/skripsi_uldd
+
+Versi paket:
+  python       3.13.15
+  torch        2.11.0+cu130
+  torchvision  0.26.0+cu130
+  timm         1.0.30
+  numpy        2.1.3
+  opencv       4.14.0
+  pandas       2.2.3
+  cuda_torch   13.0
+  cudnn        92700
+Sun Oct 11 09:57:05 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   43C    P8             14W /   70W |       3MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+nproc 2 | RAM total 12.7 GB, tersedia 11.0 GB | disk total 253 GB, kosong 208 GB
+sha256 pelatihan_uldd.py        c4d0a4613d4602f2ea653593a4c667927c3da8d9791fc7697f1993bf9887ca69
+sha256 monitor.py               95f683e50d21e42ad1ca2740eb470672fb58621024264f72e467b7c8bc4bcf08
+sha256 uji_pelatihan_uldd.py    ab2945fef0277f5c967eb010f3ad81e00bbd4f828fb411c2beaaff97e067f629
+[checksum] /content/drive/MyDrive/skripsi_uldd/data/checksum_sha256.txt sudah ada, tidak ditimpa (paksa=True untuk membuat ulang)
+[checksum] acuan sudah ada -> SHA-256 keenam tar di Drive dihitung dan dicocokkan ...
+    hash  51.3%
+    hash  72.8%
+    hash  42.4%
+    hash  91.1%
+    hash  48.2%
+    hash  91.0%
+    hash  46.3%
+    hash  93.0%
+            arsip  ukuran_byte                                                           sha256 cocok
+           ir.tar    874777088 8bae5565cbb2baba8b5cd99db0e5c78d31891da35ddfc92f72d21fa1a4d5c915    ya
+    rgb_clahe.tar   3334885888 e4e3df636b48e55923baaf2d65bd436a0320997fae09a20832439ec3fe6877fe    ya
+rgb_degradasi.tar   2901758976 23cafa5705d39c395c41304dfec256bdbc3cd595de3153773738fc9fa1898c5d    ya
+     rgb_ruas.tar   4135416832 7bf6b5449f600221684138f0c611c6960292511a5513dc80bae55bcab197e4b4    ya
+      rgb_sci.tar   4266883584 61c1322fd47eab4b7ce11e1ead3f36dae7dcce6762c412ea8ae7c2e95f08ccb1    ya
+  rgb_zerodce.tar   4366841856 4798c3f915aeeba66d41f828ae0dec66d62164586ad0c08a4cb5a697afaae039    ya
+
+Catatan: kolom ukuran_byte boleh dicocokkan dengan Properties > Size (byte) berkas yang sama di laptop. Ini opsional: kerusakan isi juga tertangkap oleh pemeriksaan struktur (sel berikutnya) dan oleh verifikasi SHA-256 setiap kali cache dibangun.
+[arsip] ir.tar: periksa struktur ...
+[arsip] ir.tar: LULUS; 34614 png, awalan 'ir/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (6s)
+[arsip] rgb_degradasi.tar: periksa struktur ...
+[arsip] rgb_degradasi.tar: LULUS; 34614 png, awalan 'rgb_degradasi/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (12s)
+[arsip] rgb_clahe.tar: periksa struktur ...
+[arsip] rgb_clahe.tar: LULUS; 34614 png, awalan 'rgb_clahe/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (22s)
+[arsip] rgb_zerodce.tar: periksa struktur ...
+[arsip] rgb_zerodce.tar: LULUS; 34614 png, awalan 'rgb_zerodce/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (28s)
+[arsip] rgb_sci.tar: periksa struktur ...
+[arsip] rgb_sci.tar: LULUS; 34614 png, awalan 'rgb_sci/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (27s)
+[arsip] rgb_ruas.tar: periksa struktur ...
+[arsip] rgb_ruas.tar: LULUS; 34614 png, awalan 'rgb_ruas/', hilang 0, ekstra 0, ganda 0, sampel 5/5 ok (26s)
+[arsip] ditulis: /content/drive/MyDrive/skripsi_uldd/meta/isi_arsip.json; 6 arsip, tidak lulus: -, belum diperiksa: -
+            arsip status  n_png         awalan  hilang  ekstra  ganda sampel_ok masalah
+           ir.tar  LULUS  34614            ir/       0       0      0       5/5       -
+rgb_degradasi.tar  LULUS  34614 rgb_degradasi/       0       0      0       5/5       -
+    rgb_clahe.tar  LULUS  34614     rgb_clahe/       0       0      0       5/5       -
+  rgb_zerodce.tar  LULUS  34614   rgb_zerodce/       0       0      0       5/5       -
+      rgb_sci.tar  LULUS  34614       rgb_sci/       0       0      0       5/5       -
+     rgb_ruas.tar  LULUS  34614      rgb_ruas/       0       0      0       5/5       -
+data mini: 870 sampel, 29 kode, 16 subjek; fold 0 latih: 540 (drowsy 30); fold 0 validasi: 180 (drowsy 30); fold 0 uji: 150 (drowsy 30)
+
+=== 01 Augmentasi: identitas
+--> LULUS: selisih maks 3.64e-06 (batas 1e-5); galat koordinat maks 2.0e-05 piksel; masker penuh: True [1 s]
+
+=== 02 Augmentasi: crop vs torchvision resized_crop
+--> LULUS: selisih maks 3.97e-05 (batas 1e-3), rerata 3.3e-06; crop (i,j,h,w) [(10, 17, 190, 200), (0, 0, 195, 205), (24, 36, 200, 188), (40, 3, 184, 221)], termasuk crop yang menempel tepi citra [0 s]
+
+=== 03 Augmentasi: flip
+--> LULUS: selisih maks terhadap torch.flip 3.64e-06 (batas 1e-5, pembulatan float32); identik bit-per-bit: False [0 s]
+
+=== 04 Augmentasi: rotasi vs torchvision rotate
+--> LULUS: θ=7.0°: MAE area dalam 0.0009 (batas 0,01; terhadap arah berlawanan 0.233); sudut kosong = 0 sebelum normalisasi: ya [0 s]
+
+=== 05 Augmentasi: distribusi parameter & visual
+[cache] ir: salin 0.87 GB dari Drive ...
+[cache] ir: dekode 870 PNG (2 thread) ...
+[cache] ir: siap; salin 4s, hash 2s, dekode 3s
+[cache] rgb_clahe: salin 3.33 GB dari Drive ...
+[cache] rgb_clahe: dekode 870 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 25s, hash 16s, dekode 3s
+--> LULUS: skala efektif di [0,85; 1] (toleransi pembulatan 0,005): ya; rasio w/h di [3/4; 4/3] (toleransi pembulatan 0,01): ya; crop di dalam citra: ya; θ di [−10°; 10°]: ya; proporsi flip 0,5 ± 0,02: ya; rerata skala = torchvision ± 0,003: ya; praproses_latih = augmentasi lalu normalisasi (ir): ya; praproses_latih = augmentasi lalu normalisasi (rgb_clahe): ya; skala 0.847-1.000 (rerata 0.9037, torchvision 0.9041); θ -10.00..10.00; flip 0.501; grid: ['/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_ir.png', '/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_rgb_clahe.png'] [59 s]
+
+=== 06 Kesetaraan IR 1 kanal (in_chans=1 vs in_chans=3 + repeat)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+--> LULUS: mobilenetv4_conv_s: selisih logit maks 3.7e-05 (batas 1e-4), kepala identik ya; fastvit_t8: selisih logit maks 5.0e-07 (batas 1e-4), kepala identik ya; efficientvit_m0: selisih logit maks 3.0e-07 (batas 1e-4), kepala identik ya [11 s]
+
+=== 07 Model & puncak VRAM, batch 64 FP16 di T4
+--> LULUS: mobilenetv4_conv_s in_chans=1: 551/736 MiB (alloc/reserved); mobilenetv4_conv_s in_chans=3: 595/844 MiB (alloc/reserved); fastvit_t8 in_chans=1: 1943/2292 MiB (alloc/reserved); fastvit_t8 in_chans=3: 1998/2458 MiB (alloc/reserved); efficientvit_m0 in_chans=1: 304/334 MiB (alloc/reserved); efficientvit_m0 in_chans=3: 363/394 MiB (alloc/reserved); VRAM total 14913 MiB [16 s]
+
+=== 08 Cache: isi = dekode independen, panggilan kedua dilewati, checksum rusak memicu galat
+[cache] ir: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] ir: dekode 870 PNG (2 thread) ...
+[cache] ir: siap; salin 0s, hash 0s, dekode 2s
+[cache] ir: siap (dibuat 2026-10-11T10:05:47+00:00), dilewati
+[cache] rgb_clahe: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] rgb_clahe: dekode 870 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 0s, hash 0s, dekode 4s
+[cache] rgb_clahe: siap (dibuat 2026-10-11T10:05:52+00:00), dilewati
+[cache] ir: salin 0.87 GB dari Drive ...
+--> LULUS: ir: panggilan kedua dilewati: ya; ir: 20 sampel = dekode independen dari tar: ya; ir: baris di luar data mini tidak tersentuh: ya; rgb_clahe: panggilan kedua dilewati: ya; rgb_clahe: 20 sampel = dekode independen dari tar: ya; rgb_clahe: baris di luar data mini tidak tersentuh: ya; checksum diubah 1 karakter -> galat: ya; ir: 20/20 cocok, dekode 2.09 s, panggilan kedua 0.0 s; rgb_clahe: 20/20 cocok, dekode 4.25 s, panggilan kedua 0.0 s; ChecksumTidakCocok (SHA-256 salinan lokal ir.tar = 8bae5565cbb2baba8b5cd99db0e5c78d31891da...); salinan lokal terhapus: ya; checksum asli utuh: ya [17 s]
+
+=== 09 Alur penuh mini: 3 arsitektur x (ir, rgb_clahe), fold 0, maks_epoch_uji=2
+[runner] MODE TES: {'maks_epoch_uji': 2, 'hash_subset_uji': '15211a0711b07f48421e066eba6c6058aa5ce41b6daf0e8d411fd8e836b9ee36'}; hasil di /content/drive/MyDrive/skripsi_uldd/hasil_uji/tes/alur BUKAN hasil akhir
+[cache] ir: siap (dibuat 2026-10-11T10:05:47+00:00), dilewati
+[mobilenetv4_conv_s|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[mobilenetv4_conv_s|ir|f0] ep 01/2 lr 3.00e-04 loss 4.6910/1.5767 MCC 0.1536 BA 0.5633 F1 0.3141 | 1s (tunggu 0s) 712 img/s VRAM 551MiB *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 02/2 lr 2.99e-04 loss 4.9743/2.2521 MCC -0.0149 BA 0.4900 F1 0.2393 | 1s (tunggu 0s) 1055 img/s VRAM 571MiB 51C sabar 1
+[mobilenetv4_conv_s|ir|f0] SELESAI: epoch terbaik 1 (MCC val 0.1536), MCC uji 0.0648, 0.0 menit
+[cache] rgb_clahe: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] rgb_clahe: dekode 870 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 0s, hash 0s, dekode 3s
+[mobilenetv4_conv_s|rgb_clahe|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 01/2 lr 3.00e-04 loss 4.8691/2.9780 MCC 0.0434 BA 0.5133 F1 0.2900 | 1s (tunggu 0s) 644 img/s VRAM 595MiB *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 02/2 lr 2.99e-04 loss 3.3786/10.6978 MCC -0.1121 BA 0.4267 F1 0.1600 | 1s (tunggu 0s) 952 img/s VRAM 614MiB 52C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f0] SELESAI: epoch terbaik 1 (MCC val 0.0434), MCC uji -0.1264, 0.0 menit
+[runner] mobilenetv4_conv_s: 2 proses dijalankan sesi ini, 12s; status {'belum': 28, 'selesai': 2}
+[runner] MODE TES: {'maks_epoch_uji': 2, 'hash_subset_uji': '15211a0711b07f48421e066eba6c6058aa5ce41b6daf0e8d411fd8e836b9ee36'}; hasil di /content/drive/MyDrive/skripsi_uldd/hasil_uji/tes/alur BUKAN hasil akhir
+[cache] ir: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] ir: dekode 870 PNG (2 thread) ...
+[cache] ir: siap; salin 0s, hash 0s, dekode 2s
+[fastvit_t8|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[fastvit_t8|ir|f0] ep 01/2 lr 3.00e-04 loss 0.7181/0.8790 MCC 0.0000 BA 0.5000 F1 0.0000 | 2s (tunggu 0s) 258 img/s VRAM 1963MiB 55C *terbaik
+[fastvit_t8|ir|f0] ep 02/2 lr 2.99e-04 loss 0.4642/1.5476 MCC 0.0000 BA 0.5000 F1 0.0000 | 2s (tunggu 0s) 284 img/s VRAM 1963MiB 55C sabar 1
+[fastvit_t8|ir|f0] SELESAI: epoch terbaik 1 (MCC val 0.0000), MCC uji 0.0000, 0.1 menit
+[cache] rgb_clahe: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] rgb_clahe: dekode 870 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 0s, hash 0s, dekode 3s
+[fastvit_t8|rgb_clahe|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[fastvit_t8|rgb_clahe|f0] ep 01/2 lr 3.00e-04 loss 0.6953/0.6351 MCC 0.1710 BA 0.6133 F1 0.3433 | 2s (tunggu 0s) 255 img/s VRAM 2020MiB 57C *terbaik
+[fastvit_t8|rgb_clahe|f0] ep 02/2 lr 2.99e-04 loss 0.4033/1.0179 MCC 0.0000 BA 0.5000 F1 0.0000 | 2s (tunggu 0s) 270 img/s VRAM 2020MiB 57C sabar 1
+[fastvit_t8|rgb_clahe|f0] SELESAI: epoch terbaik 1 (MCC val 0.1710), MCC uji 0.3803, 0.1 menit
+[runner] fastvit_t8: 2 proses dijalankan sesi ini, 20s; status {'belum': 28, 'selesai': 2}
+[runner] MODE TES: {'maks_epoch_uji': 2, 'hash_subset_uji': '15211a0711b07f48421e066eba6c6058aa5ce41b6daf0e8d411fd8e836b9ee36'}; hasil di /content/drive/MyDrive/skripsi_uldd/hasil_uji/tes/alur BUKAN hasil akhir
+[cache] ir: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] ir: dekode 870 PNG (2 thread) ...
+[cache] ir: siap; salin 0s, hash 0s, dekode 2s
+[efficientvit_m0|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[efficientvit_m0|ir|f0] ep 01/2 lr 3.00e-04 loss 0.6780/0.7509 MCC 0.2911 BA 0.5500 F1 0.1818 | 2s (tunggu 0s) 581 img/s VRAM 322MiB 56C *terbaik
+[efficientvit_m0|ir|f0] ep 02/2 lr 2.99e-04 loss 0.5411/1.0080 MCC -0.0900 BA 0.4767 F1 0.0000 | 1s (tunggu 0s) 613 img/s VRAM 322MiB 56C sabar 1
+[efficientvit_m0|ir|f0] SELESAI: epoch terbaik 1 (MCC val 0.2911), MCC uji -0.2290, 0.1 menit
+[cache] rgb_clahe: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] rgb_clahe: dekode 870 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 0s, hash 0s, dekode 4s
+[efficientvit_m0|rgb_clahe|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[efficientvit_m0|rgb_clahe|f0] ep 01/2 lr 3.00e-04 loss 0.6331/0.7441 MCC -0.0927 BA 0.4433 F1 0.1446 | 1s (tunggu 0s) 397 img/s VRAM 365MiB 55C *terbaik
+[efficientvit_m0|rgb_clahe|f0] ep 02/2 lr 2.99e-04 loss 0.5358/0.7358 MCC -0.0944 BA 0.4367 F1 0.1983 | 1s (tunggu 0s) 583 img/s VRAM 365MiB sabar 1
+[efficientvit_m0|rgb_clahe|f0] SELESAI: epoch terbaik 1 (MCC val -0.0927), MCC uji -0.2073, 0.0 menit
+[runner] efficientvit_m0: 2 proses dijalankan sesi ini, 17s; status {'belum': 28, 'selesai': 2}
+--> LULUS: semua berkas terbentuk dengan kolom benar, terakhir.pt terhapus, prediksi_uji hanya subjek uji; mobilenetv4_conv_s/ir MCC val 0.154 uji 0.065; mobilenetv4_conv_s/rgb_clahe MCC val 0.043 uji -0.126; fastvit_t8/ir MCC val 0.000 uji 0.000; fastvit_t8/rgb_clahe MCC val 0.171 uji 0.380; efficientvit_m0/ir MCC val 0.291 uji -0.229; efficientvit_m0/rgb_clahe MCC val -0.093 uji -0.207 [50 s]
+
+=== 10 Resume setelah sesi terputus di tengah epoch 2
+[mobilenetv4_conv_s|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[cache] ir: tar lokal sudah terverifikasi, salin & hash dilewati
+[cache] ir: dekode 870 PNG (2 thread) ...
+[cache] ir: siap; salin 0s, hash 0s, dekode 2s
+[mobilenetv4_conv_s|ir|f0] ep 01/2 lr 3.00e-04 loss 4.6910/1.5767 MCC 0.1536 BA 0.5633 F1 0.3141 | 1s (tunggu 0s) 894 img/s VRAM 551MiB *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 02/2 lr 2.99e-04 loss 4.9743/2.2521 MCC -0.0149 BA 0.4900 F1 0.2393 | 0s (tunggu 0s) 1157 img/s VRAM 571MiB sabar 1
+[mobilenetv4_conv_s|ir|f0] SELESAI: epoch terbaik 1 (MCC val 0.1536), MCC uji 0.0648, 0.0 menit
+[mobilenetv4_conv_s|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[cache] ir: siap (dibuat 2026-10-11T10:06:54+00:00), dilewati
+[mobilenetv4_conv_s|ir|f0] ep 01/2 lr 3.00e-04 loss 4.6910/1.5767 MCC 0.1536 BA 0.5633 F1 0.3141 | 1s (tunggu 0s) 909 img/s VRAM 551MiB *terbaik
+[mobilenetv4_conv_s|ir|f0] MODE TES: maks_epoch_uji=2, data mini 870 baris (horizon cosine tetap 30 epoch)
+[cache] ir: siap (dibuat 2026-10-11T10:06:54+00:00), dilewati
+[mobilenetv4_conv_s|ir|f0] lanjut dari epoch 2 (terbaik ep 1, MCC val 0.1536, kesabaran 0)
+[mobilenetv4_conv_s|ir|f0] ep 02/2 lr 2.99e-04 loss 4.9743/2.2521 MCC -0.0149 BA 0.4900 F1 0.2393 | 1s (tunggu 0s) 771 img/s VRAM 572MiB sabar 1
+[mobilenetv4_conv_s|ir|f0] SELESAI: epoch terbaik 1 (MCC val 0.1536), MCC uji 0.0648, 0.0 menit
+--> LULUS: terputus di epoch 2 langkah 4; terakhir.pt saat putus = epoch 1 (harus 1); lanjut dari epoch 2 (harus 2); tanpa galat.txt: ya; log_epoch.csv vs proses tanpa putus: identik [11 s]
+
+=== 11 Reprodusibilitas epoch 1 (dua proses dari awal)
+[efficientvit_m0|rgb_clahe|f0] MODE TES: maks_epoch_uji=1, data mini 870 baris (horizon cosine tetap 30 epoch)
+[cache] rgb_clahe: siap (dibuat 2026-10-11T10:06:46+00:00), dilewati
+[efficientvit_m0|rgb_clahe|f0] ep 01/1 lr 3.00e-04 loss 0.6331/0.7441 MCC -0.0927 BA 0.4433 F1 0.1446 | 1s (tunggu 0s) 446 img/s VRAM 363MiB *terbaik
+[efficientvit_m0|rgb_clahe|f0] SELESAI: epoch terbaik 1 (MCC val -0.0927), MCC uji -0.2073, 0.0 menit
+[efficientvit_m0|rgb_clahe|f0] MODE TES: maks_epoch_uji=1, data mini 870 baris (horizon cosine tetap 30 epoch)
+[cache] rgb_clahe: siap (dibuat 2026-10-11T10:06:46+00:00), dilewati
+[efficientvit_m0|rgb_clahe|f0] ep 01/1 lr 3.00e-04 loss 0.6331/0.7441 MCC -0.0927 BA 0.4433 F1 0.1446 | 1s (tunggu 0s) 490 img/s VRAM 363MiB *terbaik
+[efficientvit_m0|rgb_clahe|f0] SELESAI: epoch terbaik 1 (MCC val -0.0927), MCC uji -0.2073, 0.0 menit
+--> LULUS: efficientvit_m0/rgb_clahe: loss latih 0.63306 vs 0.63306, MCC val -0.0927 vs -0.0927; identik [6 s]
+
+=== 12 Kunci & status (kunci ganda, paksa_kunci, proses gagal, status setelah resume)
+[runner] MODE TES: {'maks_epoch_uji': 1, 'hash_subset_uji': '15211a0711b07f48421e066eba6c6058aa5ce41b6daf0e8d411fd8e836b9ee36'}; hasil di /content/drive/MyDrive/skripsi_uldd/hasil_uji/tes/kunci BUKAN hasil akhir
+[runner] batas tercapai (maks_proses=0); tidak memulai proses baru
+[runner] mobilenetv4_conv_s: 0 proses dijalankan sesi ini, 0s; status {'belum': 30}
+[runner] MODE TES: {'maks_epoch_uji': 1, 'hash_subset_uji': '15211a0711b07f48421e066eba6c6058aa5ce41b6daf0e8d411fd8e836b9ee36'}; hasil di /content/drive/MyDrive/skripsi_uldd/hasil_uji/tes/gagal BUKAN hasil akhir
+[cache] ir: siap (dibuat 2026-10-11T10:06:54+00:00), dilewati
+[mobilenetv4_conv_s|ir|f0] MODE TES: maks_epoch_uji=1, data mini 870 baris (horizon cosine tetap 30 epoch)
+[runner] BERHENTI: mobilenetv4_conv_s/ir/fold0 gagal (RuntimeError); proses berikutnya tidak dijalankan. Lihat galat.txt di folder proses.
+--> LULUS: kunci menolak runner kedua: ya; paksa_kunci=True melewati kunci: ya; kunci dilepas setelah runner selesai: ya; runner berhenti setelah proses gagal (fold 1 tidak dimulai): ya; galat.txt ditulis: ya; status_proses.csv setelah gagal (ir/0 gagal, ir/1 belum): ya; kunci dilepas setelah galat: ya; status setelah putus = berjalan, epoch_terakhir 1: ya; status setelah dilanjutkan = selesai: ya [2 s]
+[bersih] 10 berkas .pt di /content/drive/MyDrive/skripsi_uldd/hasil_uji dihapus (log & CSV disimpan)
+
+====================================================================================================
+HASIL TES: 12/12 LULUS
+====================================================================================================
+LULUS  | 01 Augmentasi: identitas
+       | selisih maks 3.64e-06 (batas 1e-5); galat koordinat maks 2.0e-05 piksel; masker penuh: True [1 s]
+LULUS  | 02 Augmentasi: crop vs torchvision resized_crop
+       | selisih maks 3.97e-05 (batas 1e-3), rerata 3.3e-06; crop (i,j,h,w) [(10, 17, 190, 200), (0, 0, 195, 205), (24, 36, 200, 188), (40, 3, 184, 221)], termasuk crop yang menempel tepi citra [0 s]
+LULUS  | 03 Augmentasi: flip
+       | selisih maks terhadap torch.flip 3.64e-06 (batas 1e-5, pembulatan float32); identik bit-per-bit: False [0 s]
+LULUS  | 04 Augmentasi: rotasi vs torchvision rotate
+       | θ=7.0°: MAE area dalam 0.0009 (batas 0,01; terhadap arah berlawanan 0.233); sudut kosong = 0 sebelum normalisasi: ya [0 s]
+LULUS  | 05 Augmentasi: distribusi parameter & visual
+       | skala efektif di [0,85; 1] (toleransi pembulatan 0,005): ya; rasio w/h di [3/4; 4/3] (toleransi pembulatan 0,01): ya; crop di dalam citra: ya; θ di [−10°; 10°]: ya; proporsi flip 0,5 ± 0,02: ya; rerata skala = torchvision ± 0,003: ya; praproses_latih = augmentasi lalu normalisasi (ir): ya; praproses_latih = augmentasi lalu normalisasi (rgb_clahe): ya; skala 0.847-1.000 (rerata 0.9037, torchvision 0.9041); θ -10.00..10.00; flip 0.501; grid: ['/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_ir.png', '/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_rgb_clahe.png'] [59 s]
+LULUS  | 06 Kesetaraan IR 1 kanal (in_chans=1 vs in_chans=3 + repeat)
+       | mobilenetv4_conv_s: selisih logit maks 3.7e-05 (batas 1e-4), kepala identik ya; fastvit_t8: selisih logit maks 5.0e-07 (batas 1e-4), kepala identik ya; efficientvit_m0: selisih logit maks 3.0e-07 (batas 1e-4), kepala identik ya [11 s]
+LULUS  | 07 Model & puncak VRAM, batch 64 FP16 di T4
+       | mobilenetv4_conv_s in_chans=1: 551/736 MiB (alloc/reserved); mobilenetv4_conv_s in_chans=3: 595/844 MiB (alloc/reserved); fastvit_t8 in_chans=1: 1943/2292 MiB (alloc/reserved); fastvit_t8 in_chans=3: 1998/2458 MiB (alloc/reserved); efficientvit_m0 in_chans=1: 304/334 MiB (alloc/reserved); efficientvit_m0 in_chans=3: 363/394 MiB (alloc/reserved); VRAM total 14913 MiB [16 s]
+LULUS  | 08 Cache: isi = dekode independen, panggilan kedua dilewati, checksum rusak memicu galat
+       | ir: panggilan kedua dilewati: ya; ir: 20 sampel = dekode independen dari tar: ya; ir: baris di luar data mini tidak tersentuh: ya; rgb_clahe: panggilan kedua dilewati: ya; rgb_clahe: 20 sampel = dekode independen dari tar: ya; rgb_clahe: baris di luar data mini tidak tersentuh: ya; checksum diubah 1 karakter -> galat: ya; ir: 20/20 cocok, dekode 2.09 s, panggilan kedua 0.0 s; rgb_clahe: 20/20 cocok, dekode 4.25 s, panggilan kedua 0.0 s; ChecksumTidakCocok (SHA-256 salinan lokal ir.tar = 8bae5565cbb2baba8b5cd99db0e5c78d31891da...); salinan lokal terhapus: ya; checksum asli utuh: ya [17 s]
+LULUS  | 09 Alur penuh mini: 3 arsitektur x (ir, rgb_clahe), fold 0, maks_epoch_uji=2
+       | semua berkas terbentuk dengan kolom benar, terakhir.pt terhapus, prediksi_uji hanya subjek uji; mobilenetv4_conv_s/ir MCC val 0.154 uji 0.065; mobilenetv4_conv_s/rgb_clahe MCC val 0.043 uji -0.126; fastvit_t8/ir MCC val 0.000 uji 0.000; fastvit_t8/rgb_clahe MCC val 0.171 uji 0.380; efficientvit_m0/ir MCC val 0.291 uji -0.229; efficientvit_m0/rgb_clahe MCC val -0.093 uji -0.207 [50 s]
+LULUS  | 10 Resume setelah sesi terputus di tengah epoch 2
+       | terputus di epoch 2 langkah 4; terakhir.pt saat putus = epoch 1 (harus 1); lanjut dari epoch 2 (harus 2); tanpa galat.txt: ya; log_epoch.csv vs proses tanpa putus: identik [11 s]
+LULUS  | 11 Reprodusibilitas epoch 1 (dua proses dari awal)
+       | efficientvit_m0/rgb_clahe: loss latih 0.63306 vs 0.63306, MCC val -0.0927 vs -0.0927; identik [6 s]
+LULUS  | 12 Kunci & status (kunci ganda, paksa_kunci, proses gagal, status setelah resume)
+       | kunci menolak runner kedua: ya; paksa_kunci=True melewati kunci: ya; kunci dilepas setelah runner selesai: ya; runner berhenti setelah proses gagal (fold 1 tidak dimulai): ya; galat.txt ditulis: ya; status_proses.csv setelah gagal (ir/0 gagal, ir/1 belum): ya; kunci dilepas setelah galat: ya; status setelah putus = berjalan, epoch_terakhir 1: ya; status setelah dilanjutkan = selesai: ya [2 s]
+====================================================================================================
+/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_ir.png
+/content/drive/MyDrive/skripsi_uldd/hasil_uji/augmentasi_rgb_clahe.png
+[penanda] ditulis: /content/drive/MyDrive/skripsi_uldd/meta/uji_kode_lulus.json
+  sha256 pelatihan_uldd.py c4d0a4613d4602f2ea653593a4c667927c3da8d9791fc7697f1993bf9887ca69
+  sha256 monitor.py        95f683e50d21e42ad1ca2740eb470672fb58621024264f72e467b7c8bc4bcf08
+
+======================================================================
+SELESAI: semua langkah lulus

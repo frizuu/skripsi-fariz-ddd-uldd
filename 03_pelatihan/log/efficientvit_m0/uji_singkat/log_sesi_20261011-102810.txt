@@ -1,0 +1,102 @@
+efficientvit_m0 | MODE uji_singkat | GPU wajib T4 | CU/jam None | maks jam None | kondisi semua | fold semua | matikan runtime di akhir False
+Mulai 20261011-102810 (UTC); log lokal /content/log_sesi_efficientvit_m0_20261011-102810.txt
+Mounted at /content/drive
+Semua 13 berkas wajib ada di /content/drive/MyDrive/skripsi_uldd; folder hasil: /content/drive/MyDrive/skripsi_uldd/hasil
+  python       3.13.15
+  torch        2.11.0+cu130
+  torchvision  0.26.0+cu130
+  timm         1.0.30
+  numpy        2.1.3
+  opencv       4.14.0
+  pandas       2.2.3
+  psutil       5.9.5
+Sun Oct 11 10:29:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   38C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+nproc 2 | RAM total 12.7 GB | disk /content kosong 208 GB dari 253 GB
+
+Perbandingan dengan laptop (requirements.txt; hanya dicatat):
+      paket        colab       laptop sama
+     python      3.13.15            -    -
+      torch 2.11.0+cu130 2.14.1+cu126 BEDA
+torchvision 0.26.0+cu130 0.29.1+cu126 BEDA
+       timm       1.0.30       1.0.30   ya
+      numpy        2.1.3        2.2.6 BEDA
+     opencv       4.14.0     5.0.0.93 BEDA
+     pandas        2.2.3        2.3.3 BEDA
+     psutil        5.9.5        7.2.2 BEDA
+GPU: Tesla T4
+sha256 pelatihan_uldd.py c4d0a4613d4602f2ea653593a4c667927c3da8d9791fc7697f1993bf9887ca69
+sha256 monitor.py        95f683e50d21e42ad1ca2740eb470672fb58621024264f72e467b7c8bc4bcf08
+Penanda lulus cocok: dibuat 2026-10-11T10:07:11+00:00, GPU Tesla T4, 12 tes lulus
+Konfigurasi: kondisi ('ir', 'rgb_degradasi', 'rgb_clahe', 'rgb_zerodce', 'rgb_sci', 'rgb_ruas'), fold (0, 1, 2, 3, 4), num_workers 2, maks_jam None, cu_per_jam None, sesi 20261011-102930-8f6d10
+manifest: 34614 sampel, 16 subjek
+ fold  latih  latih_non_drowsy  latih_drowsy  validasi  validasi_non_drowsy  validasi_drowsy  uji  uji_non_drowsy  uji_drowsy
+    0  21449             14032          7417      7192                 4200             2992 5973            3840        2133
+    1  21432             13434          7998      5995                 4558             1437 7187            4080        3107
+    2  20358             13315          7043      4789                 3240             1549 9467            5517        3950
+    3  21454             13437          8017      7173                 4800             2373 5987            3835        2152
+    4  21452             13312          8140      7162                 3960             3202 6000            4800        1200
+
+== uji singkat efficientvit_m0 | ir | fold 0
+[cache] ir: salin 0.87 GB dari Drive ...
+[cache] ir: dekode 34614 PNG (2 thread) ...
+[cache] ir: siap; salin 16s, hash 3s, dekode 32s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+   loader 8835 | komputasi 708 | latih 506 | val 5110 img/s; VRAM 321/352 MiB; hambatan: komputasi
+
+== uji singkat efficientvit_m0 | rgb_clahe | fold 0
+[cache] rgb_clahe: salin 3.33 GB dari Drive ...
+[cache] rgb_clahe: dekode 34614 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 85s, hash 21s, dekode 83s
+   loader 1017 | komputasi 641 | latih 529 | val 1256 img/s; VRAM 363/394 MiB; hambatan: komputasi
+
+Throughput (citra/detik):
+  kondisi  persiapan_s  thr_loader  thr_komputasi  thr_latih  thr_val  pct_tunggu_data  vram_alloc_puncak_mib  vram_reserved_puncak_mib  ram_proses_puncak_gb  ram_sistem_puncak_gb  hambatan
+       ir         50.0      8835.1          708.0      506.0   5109.7              1.1                  320.7                     352.0                   6.5                   3.1 komputasi
+rgb_clahe        189.6      1017.2          640.8      529.0   1255.7              1.7                  363.3                     394.0                   7.5                   3.2 komputasi
+
+Estimasi 30 proses (efficientvit_m0):
+ epoch  menit_per_proses_rata  menit_per_proses_maks  jam_persiapan  jam_total   cu
+    20                  15.16                  15.62           0.31       7.89 None
+    30                  22.70                  23.39           0.31      11.66 None
+
+Disimpan: /content/drive/MyDrive/skripsi_uldd/hasil/efficientvit_m0/uji_singkat/uji_singkat_20261011-103435.json
+
+===== RINGKASAN UJI SINGKAT efficientvit_m0 (throughput dalam citra/detik) =====
+  kondisi  persiapan_s  thr_loader  thr_komputasi  thr_latih  thr_val  pct_tunggu_data  vram_alloc_puncak_mib  vram_reserved_puncak_mib  ram_proses_puncak_gb  ram_sistem_puncak_gb  hambatan
+       ir         50.0      8835.1          708.0      506.0   5109.7              1.1                  320.7                     352.0                   6.5                   3.1 komputasi
+rgb_clahe        189.6      1017.2          640.8      529.0   1255.7              1.7                  363.3                     394.0                   7.5                   3.2 komputasi
+
+Estimasi 30 proses + persiapan 6 kondisi:
+ epoch  menit_per_proses_rata  menit_per_proses_maks  jam_persiapan  jam_total   cu
+    20                  15.16                  15.62           0.31       7.89 None
+    30                  22.70                  23.39           0.31      11.66 None
+
+CU_PER_JAM belum diisi: kolom compute unit kosong. Baca usage rate di panel Resources, isi CU_PER_JAM, atau kirim tabel ini ke asisten untuk dihitung.
+Log disalin ke /content/drive/MyDrive/skripsi_uldd/hasil/efficientvit_m0/uji_singkat/log_sesi_20261011-102810.txt
+
+PENGINGAT: pada uji singkat runtime TIDAK dimatikan otomatis. Setelah selesai membaca hasil: Runtime → Disconnect and delete runtime, agar compute unit tidak terus terpakai.
+dilewati (MODE = uji_singkat)
+/content/drive/MyDrive/skripsi_uldd/hasil/efficientvit_m0/status_proses.csv belum ada (belum ada proses MODE penuh untuk arsitektur ini).
+
+======================================================================
+SELESAI tanpa galat

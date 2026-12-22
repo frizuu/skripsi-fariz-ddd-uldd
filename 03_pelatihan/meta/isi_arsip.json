@@ -1,0 +1,464 @@
+{
+  "sumber": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\crop",
+  "n_manifest": 34614,
+  "seed_sampel": 2026,
+  "arsip": [
+    {
+      "nama": "ir.tar",
+      "ukuran_byte": 874777088,
+      "sha256": "8bae5565cbb2baba8b5cd99db0e5c78d31891da35ddfc92f72d21fa1a4d5c915",
+      "n_png": 34614,
+      "awalan": "ir/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "ir/A_A/00000.png",
+        "ir/A_A/00001.png",
+        "ir/A_A/00002.png"
+      ],
+      "kanal": 1,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "ir/E_D/00754.png",
+          "shape": [
+            224,
+            224
+          ],
+          "dtype": "uint8",
+          "kanal": 1
+        },
+        {
+          "anggota": "ir/N_A/00693.png",
+          "shape": [
+            224,
+            224
+          ],
+          "dtype": "uint8",
+          "kanal": 1
+        },
+        {
+          "anggota": "ir/S_A/00718.png",
+          "shape": [
+            224,
+            224
+          ],
+          "dtype": "uint8",
+          "kanal": 1
+        },
+        {
+          "anggota": "ir/S_D/00128.png",
+          "shape": [
+            224,
+            224
+          ],
+          "dtype": "uint8",
+          "kanal": 1
+        },
+        {
+          "anggota": "ir/E_A/00871.png",
+          "shape": [
+            224,
+            224
+          ],
+          "dtype": "uint8",
+          "kanal": 1
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    },
+    {
+      "nama": "rgb_clahe.tar",
+      "ukuran_byte": 3334885888,
+      "sha256": "e4e3df636b48e55923baaf2d65bd436a0320997fae09a20832439ec3fe6877fe",
+      "n_png": 34614,
+      "awalan": "rgb_clahe/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "rgb_clahe/A_A/00000.png",
+        "rgb_clahe/A_A/00001.png",
+        "rgb_clahe/A_A/00002.png"
+      ],
+      "kanal": 3,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "rgb_clahe/E_D/00754.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_clahe/N_A/00693.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_clahe/S_A/00718.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_clahe/S_D/00128.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_clahe/E_A/00871.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    },
+    {
+      "nama": "rgb_degradasi.tar",
+      "ukuran_byte": 2901758976,
+      "sha256": "23cafa5705d39c395c41304dfec256bdbc3cd595de3153773738fc9fa1898c5d",
+      "n_png": 34614,
+      "awalan": "rgb_degradasi/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "rgb_degradasi/A_A/00000.png",
+        "rgb_degradasi/A_A/00001.png",
+        "rgb_degradasi/A_A/00002.png"
+      ],
+      "kanal": 3,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "rgb_degradasi/E_D/00754.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_degradasi/N_A/00693.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_degradasi/S_A/00718.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_degradasi/S_D/00128.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_degradasi/E_A/00871.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    },
+    {
+      "nama": "rgb_ruas.tar",
+      "ukuran_byte": 4135416832,
+      "sha256": "7bf6b5449f600221684138f0c611c6960292511a5513dc80bae55bcab197e4b4",
+      "n_png": 34614,
+      "awalan": "rgb_ruas/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "rgb_ruas/A_A/00000.png",
+        "rgb_ruas/A_A/00001.png",
+        "rgb_ruas/A_A/00002.png"
+      ],
+      "kanal": 3,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "rgb_ruas/E_D/00754.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_ruas/N_A/00693.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_ruas/S_A/00718.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_ruas/S_D/00128.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_ruas/E_A/00871.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    },
+    {
+      "nama": "rgb_sci.tar",
+      "ukuran_byte": 4266883584,
+      "sha256": "61c1322fd47eab4b7ce11e1ead3f36dae7dcce6762c412ea8ae7c2e95f08ccb1",
+      "n_png": 34614,
+      "awalan": "rgb_sci/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "rgb_sci/A_A/00000.png",
+        "rgb_sci/A_A/00001.png",
+        "rgb_sci/A_A/00002.png"
+      ],
+      "kanal": 3,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "rgb_sci/E_D/00754.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_sci/N_A/00693.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_sci/S_A/00718.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_sci/S_D/00128.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_sci/E_A/00871.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    },
+    {
+      "nama": "rgb_zerodce.tar",
+      "ukuran_byte": 4366841856,
+      "sha256": "4798c3f915aeeba66d41f828ae0dec66d62164586ad0c08a4cb5a697afaae039",
+      "n_png": 34614,
+      "awalan": "rgb_zerodce/",
+      "n_hilang": 0,
+      "n_ekstra": 0,
+      "contoh_anggota": [
+        "rgb_zerodce/A_A/00000.png",
+        "rgb_zerodce/A_A/00001.png",
+        "rgb_zerodce/A_A/00002.png"
+      ],
+      "kanal": 3,
+      "dtype": "uint8",
+      "ukuran_citra": [
+        224,
+        224
+      ],
+      "n_duplikat": 0,
+      "n_non_png": 0,
+      "terkompresi": null,
+      "sampel_dekode": [
+        {
+          "anggota": "rgb_zerodce/E_D/00754.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_zerodce/N_A/00693.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_zerodce/S_A/00718.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_zerodce/S_D/00128.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        },
+        {
+          "anggota": "rgb_zerodce/E_A/00871.png",
+          "shape": [
+            224,
+            224,
+            3
+          ],
+          "dtype": "uint8",
+          "kanal": 3
+        }
+      ],
+      "status": "LULUS",
+      "alasan_gagal": []
+    }
+  ]
+}

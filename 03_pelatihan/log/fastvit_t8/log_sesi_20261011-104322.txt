@@ -1,0 +1,401 @@
+fastvit_t8 | MODE penuh | GPU wajib T4 | CU/jam None | maks jam None | kondisi semua | fold semua | matikan runtime di akhir True
+Mulai 20261011-104322 (UTC); log lokal /content/log_sesi_fastvit_t8_20261011-104322.txt
+Mounted at /content/drive
+Semua 13 berkas wajib ada di /content/drive/MyDrive/skripsi_uldd; folder hasil: /content/drive/MyDrive/skripsi_uldd/hasil
+  python       3.13.15
+  torch        2.11.0+cu130
+  torchvision  0.26.0+cu130
+  timm         1.0.30
+  numpy        2.1.3
+  opencv       4.14.0
+  pandas       2.2.3
+  psutil       5.9.5
+Sun Oct 11 10:44:04 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   41C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+nproc 2 | RAM total 12.7 GB | disk /content kosong 208 GB dari 253 GB
+
+Perbandingan dengan laptop (requirements.txt; hanya dicatat):
+      paket        colab       laptop sama
+     python      3.13.15            -    -
+      torch 2.11.0+cu130 2.14.1+cu126 BEDA
+torchvision 0.26.0+cu130 0.29.1+cu126 BEDA
+       timm       1.0.30       1.0.30   ya
+      numpy        2.1.3        2.2.6 BEDA
+     opencv       4.14.0     5.0.0.93 BEDA
+     pandas        2.2.3        2.3.3 BEDA
+     psutil        5.9.5        7.2.2 BEDA
+GPU: Tesla T4
+sha256 pelatihan_uldd.py c4d0a4613d4602f2ea653593a4c667927c3da8d9791fc7697f1993bf9887ca69
+sha256 monitor.py        95f683e50d21e42ad1ca2740eb470672fb58621024264f72e467b7c8bc4bcf08
+Penanda lulus cocok: dibuat 2026-10-11T10:07:11+00:00, GPU Tesla T4, 12 tes lulus
+Konfigurasi: kondisi ('ir', 'rgb_degradasi', 'rgb_clahe', 'rgb_zerodce', 'rgb_sci', 'rgb_ruas'), fold (0, 1, 2, 3, 4), num_workers 2, maks_jam None, cu_per_jam None, sesi 20261011-104407-2987b0
+manifest: 34614 sampel, 16 subjek
+ fold  latih  latih_non_drowsy  latih_drowsy  validasi  validasi_non_drowsy  validasi_drowsy  uji  uji_non_drowsy  uji_drowsy
+    0  21449             14032          7417      7192                 4200             2992 5973            3840        2133
+    1  21432             13434          7998      5995                 4558             1437 7187            4080        3107
+    2  20358             13315          7043      4789                 3240             1549 9467            5517        3950
+    3  21454             13437          8017      7173                 4800             2373 5987            3835        2152
+    4  21452             13312          8140      7162                 3960             3202 6000            4800        1200
+dilewati (MODE = penuh)
+[cache] ir: salin 0.87 GB dari Drive ...
+[cache] ir: dekode 34614 PNG (2 thread) ...
+[cache] ir: siap; salin 21s, hash 4s, dekode 31s
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[fastvit_t8|ir|f0] ep 01/30 lr 3.00e-04 loss 0.2831/1.2611 MCC -0.0097 BA 0.4951 F1 0.4291 | 94s (tunggu 0s) 250 img/s VRAM 1967MiB 72C *terbaik
+[fastvit_t8|ir|f0] ep 02/30 lr 2.99e-04 loss 0.1452/1.5124 MCC -0.0820 BA 0.4585 F1 0.4274 | 89s (tunggu 0s) 264 img/s VRAM 1966MiB 80C sabar 1
+[fastvit_t8|ir|f0] ep 03/30 lr 2.97e-04 loss 0.1225/1.6020 MCC -0.0825 BA 0.4627 F1 0.4975 | 89s (tunggu 0s) 264 img/s VRAM 1966MiB 78C sabar 2
+[fastvit_t8|ir|f0] ep 04/30 lr 2.92e-04 loss 0.1026/1.8437 MCC -0.0380 BA 0.4809 F1 0.3969 | 89s (tunggu 0s) 262 img/s VRAM 1966MiB 78C sabar 3
+[fastvit_t8|ir|f0] ep 05/30 lr 2.86e-04 loss 0.0905/2.5150 MCC -0.2062 BA 0.3987 F1 0.4051 | 89s (tunggu 0s) 264 img/s VRAM 1966MiB 77C sabar 4
+[fastvit_t8|ir|f0] ep 06/30 lr 2.79e-04 loss 0.0845/2.4101 MCC -0.0373 BA 0.4814 F1 0.3906 | 89s (tunggu 0s) 263 img/s VRAM 1966MiB 77C sabar 5
+[fastvit_t8|ir|f0] SELESAI: epoch terbaik 1 (MCC val -0.0097), MCC uji 0.5221, 9.1 menit
+[fastvit_t8|ir|f1] ep 01/30 lr 3.00e-04 loss 0.2634/0.5504 MCC 0.3663 BA 0.6972 F1 0.5326 | 88s (tunggu 0s) 263 img/s VRAM 1968MiB 78C *terbaik
+[fastvit_t8|ir|f1] ep 02/30 lr 2.99e-04 loss 0.1067/0.6514 MCC 0.4375 BA 0.7420 F1 0.5863 | 87s (tunggu 0s) 264 img/s VRAM 1967MiB 77C *terbaik
+[fastvit_t8|ir|f1] ep 03/30 lr 2.97e-04 loss 0.0831/0.6081 MCC 0.2847 BA 0.6571 F1 0.4787 | 88s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 1
+[fastvit_t8|ir|f1] ep 04/30 lr 2.92e-04 loss 0.0639/0.6372 MCC 0.3547 BA 0.7072 F1 0.5306 | 87s (tunggu 0s) 264 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f1] ep 05/30 lr 2.86e-04 loss 0.0603/1.1300 MCC -0.0048 BA 0.4983 F1 0.1396 | 88s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 3
+[fastvit_t8|ir|f1] ep 06/30 lr 2.79e-04 loss 0.0517/1.9440 MCC -0.3231 BA 0.3113 F1 0.1205 | 88s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 4
+[fastvit_t8|ir|f1] ep 07/30 lr 2.69e-04 loss 0.0477/1.0564 MCC 0.1716 BA 0.5488 F1 0.2172 | 87s (tunggu 0s) 264 img/s VRAM 1967MiB 77C sabar 5
+[fastvit_t8|ir|f1] SELESAI: epoch terbaik 2 (MCC val 0.4375), MCC uji 0.4767, 10.4 menit
+[fastvit_t8|ir|f2] ep 01/30 lr 3.00e-04 loss 0.2442/0.6308 MCC 0.5522 BA 0.7944 F1 0.7083 | 83s (tunggu 0s) 263 img/s VRAM 1968MiB 78C *terbaik
+[fastvit_t8|ir|f2] ep 02/30 lr 2.99e-04 loss 0.0981/1.0086 MCC 0.0861 BA 0.5460 F1 0.4438 | 83s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 1
+[fastvit_t8|ir|f2] ep 03/30 lr 2.97e-04 loss 0.0753/0.7006 MCC 0.4432 BA 0.7367 F1 0.6443 | 82s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f2] ep 04/30 lr 2.92e-04 loss 0.0608/0.6431 MCC 0.5222 BA 0.7376 F1 0.6446 | 83s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 3
+[fastvit_t8|ir|f2] ep 05/30 lr 2.86e-04 loss 0.0542/1.0446 MCC 0.3004 BA 0.6305 F1 0.4684 | 83s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 4
+[fastvit_t8|ir|f2] ep 06/30 lr 2.79e-04 loss 0.0519/1.2681 MCC 0.1168 BA 0.5596 F1 0.4146 | 82s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 5
+[fastvit_t8|ir|f2] SELESAI: epoch terbaik 1 (MCC val 0.5522), MCC uji 0.3380, 8.4 menit
+[fastvit_t8|ir|f3] ep 01/30 lr 3.00e-04 loss 0.2768/0.7685 MCC 0.2107 BA 0.5628 F1 0.2701 | 90s (tunggu 0s) 262 img/s VRAM 1968MiB 78C *terbaik
+[fastvit_t8|ir|f3] ep 02/30 lr 2.99e-04 loss 0.1271/0.7433 MCC 0.4471 BA 0.7196 F1 0.6236 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C *terbaik
+[fastvit_t8|ir|f3] ep 03/30 lr 2.97e-04 loss 0.1020/0.5852 MCC 0.5004 BA 0.7646 F1 0.6814 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C *terbaik
+[fastvit_t8|ir|f3] ep 04/30 lr 2.92e-04 loss 0.0891/0.5567 MCC 0.4501 BA 0.7386 F1 0.6521 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 1
+[fastvit_t8|ir|f3] ep 05/30 lr 2.86e-04 loss 0.0796/0.9711 MCC 0.3291 BA 0.6712 F1 0.5695 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f3] ep 06/30 lr 2.79e-04 loss 0.0724/1.2905 MCC 0.5234 BA 0.7212 F1 0.6181 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C *terbaik
+[fastvit_t8|ir|f3] ep 07/30 lr 2.69e-04 loss 0.0687/0.8479 MCC 0.3422 BA 0.6657 F1 0.5921 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 1
+[fastvit_t8|ir|f3] ep 08/30 lr 2.59e-04 loss 0.0586/0.7284 MCC 0.3601 BA 0.6881 F1 0.5908 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f3] ep 09/30 lr 2.47e-04 loss 0.0557/0.7903 MCC 0.4072 BA 0.7120 F1 0.6190 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 3
+[fastvit_t8|ir|f3] ep 10/30 lr 2.34e-04 loss 0.0550/0.7448 MCC 0.5201 BA 0.7763 F1 0.6928 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 4
+[fastvit_t8|ir|f3] ep 11/30 lr 2.20e-04 loss 0.0470/0.8878 MCC 0.4104 BA 0.7128 F1 0.6194 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 5
+[fastvit_t8|ir|f3] SELESAI: epoch terbaik 6 (MCC val 0.5234), MCC uji -0.0175, 16.5 menit
+[fastvit_t8|ir|f4] ep 01/30 lr 3.00e-04 loss 0.2563/1.1196 MCC 0.1625 BA 0.5567 F1 0.6312 | 89s (tunggu 0s) 263 img/s VRAM 1968MiB 78C *terbaik
+[fastvit_t8|ir|f4] ep 02/30 lr 2.99e-04 loss 0.1053/0.9207 MCC 0.1527 BA 0.5760 F1 0.5748 | 89s (tunggu 0s) 264 img/s VRAM 1967MiB 77C sabar 1
+[fastvit_t8|ir|f4] ep 03/30 lr 2.97e-04 loss 0.0817/2.6315 MCC 0.0131 BA 0.5003 F1 0.6180 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f4] ep 04/30 lr 2.92e-04 loss 0.0721/1.5131 MCC 0.2256 BA 0.5828 F1 0.6475 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 78C *terbaik
+[fastvit_t8|ir|f4] ep 05/30 lr 2.86e-04 loss 0.0634/1.6833 MCC -0.0253 BA 0.4874 F1 0.4255 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 78C sabar 1
+[fastvit_t8|ir|f4] ep 06/30 lr 2.79e-04 loss 0.0623/1.8256 MCC -0.0575 BA 0.4807 F1 0.5768 | 89s (tunggu 0s) 264 img/s VRAM 1967MiB 77C sabar 2
+[fastvit_t8|ir|f4] ep 07/30 lr 2.69e-04 loss 0.0511/1.2837 MCC 0.0991 BA 0.5494 F1 0.4956 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 3
+[fastvit_t8|ir|f4] ep 08/30 lr 2.59e-04 loss 0.0461/1.3782 MCC 0.2011 BA 0.5983 F1 0.6099 | 89s (tunggu 0s) 264 img/s VRAM 1967MiB 77C sabar 4
+[fastvit_t8|ir|f4] ep 09/30 lr 2.47e-04 loss 0.0424/2.1347 MCC -0.2992 BA 0.3516 F1 0.2620 | 89s (tunggu 0s) 263 img/s VRAM 1967MiB 77C sabar 5
+[fastvit_t8|ir|f4] SELESAI: epoch terbaik 4 (MCC val 0.2256), MCC uji -0.0724, 13.5 menit
+[cache] rgb_degradasi: salin 2.90 GB dari Drive ...
+[cache] rgb_degradasi: dekode 34614 PNG (2 thread) ...
+[cache] rgb_degradasi: siap; salin 99s, hash 16s, dekode 73s
+[fastvit_t8|rgb_degradasi|f0] ep 01/30 lr 3.00e-04 loss 0.3234/1.8209 MCC 0.1519 BA 0.5544 F1 0.3099 | 92s (tunggu 0s) 257 img/s VRAM 2025MiB 81C *terbaik
+[fastvit_t8|rgb_degradasi|f0] ep 02/30 lr 2.99e-04 loss 0.1676/0.9173 MCC 0.1418 BA 0.5711 F1 0.5029 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 79C sabar 1
+[fastvit_t8|rgb_degradasi|f0] ep 03/30 lr 2.97e-04 loss 0.1345/1.7418 MCC 0.1157 BA 0.5497 F1 0.3744 | 91s (tunggu 0s) 257 img/s VRAM 2024MiB 77C sabar 2
+[fastvit_t8|rgb_degradasi|f0] ep 04/30 lr 2.92e-04 loss 0.1215/1.5740 MCC 0.0640 BA 0.5316 F1 0.4390 | 91s (tunggu 0s) 259 img/s VRAM 2024MiB 77C sabar 3
+[fastvit_t8|rgb_degradasi|f0] ep 05/30 lr 2.86e-04 loss 0.1107/1.3597 MCC 0.1073 BA 0.5541 F1 0.4898 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 4
+[fastvit_t8|rgb_degradasi|f0] ep 06/30 lr 2.79e-04 loss 0.0996/1.7446 MCC 0.0093 BA 0.5046 F1 0.4067 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 5
+[fastvit_t8|rgb_degradasi|f0] SELESAI: epoch terbaik 1 (MCC val 0.1519), MCC uji 0.1570, 9.2 menit
+[fastvit_t8|rgb_degradasi|f1] ep 01/30 lr 3.00e-04 loss 0.2924/0.8813 MCC 0.2355 BA 0.6375 F1 0.4606 | 90s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_degradasi|f1] ep 02/30 lr 2.99e-04 loss 0.1213/0.9443 MCC 0.3445 BA 0.6526 F1 0.4705 | 90s (tunggu 0s) 259 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_degradasi|f1] ep 03/30 lr 2.97e-04 loss 0.0932/0.9658 MCC 0.2501 BA 0.6222 F1 0.4539 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_degradasi|f1] ep 04/30 lr 2.92e-04 loss 0.0765/0.9916 MCC 0.1212 BA 0.5623 F1 0.3401 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_degradasi|f1] ep 05/30 lr 2.86e-04 loss 0.0685/1.7348 MCC 0.1562 BA 0.5624 F1 0.4166 | 89s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_degradasi|f1] ep 06/30 lr 2.79e-04 loss 0.0641/1.3077 MCC 0.1141 BA 0.5519 F1 0.2982 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_degradasi|f1] ep 07/30 lr 2.69e-04 loss 0.0548/1.6054 MCC 0.0761 BA 0.5444 F1 0.3725 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 5
+[fastvit_t8|rgb_degradasi|f1] SELESAI: epoch terbaik 2 (MCC val 0.3445), MCC uji 0.1657, 10.6 menit
+[fastvit_t8|rgb_degradasi|f2] ep 01/30 lr 3.00e-04 loss 0.2877/0.8571 MCC 0.3081 BA 0.6561 F1 0.5730 | 85s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_degradasi|f2] ep 02/30 lr 2.99e-04 loss 0.1077/1.0017 MCC 0.1524 BA 0.5806 F1 0.4618 | 84s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 1
+[fastvit_t8|rgb_degradasi|f2] ep 03/30 lr 2.97e-04 loss 0.0794/1.1922 MCC 0.0857 BA 0.5456 F1 0.4525 | 84s (tunggu 0s) 259 img/s VRAM 2024MiB 77C sabar 2
+[fastvit_t8|rgb_degradasi|f2] ep 04/30 lr 2.92e-04 loss 0.0744/1.8808 MCC 0.0118 BA 0.5048 F1 0.2387 | 84s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 3
+[fastvit_t8|rgb_degradasi|f2] ep 05/30 lr 2.86e-04 loss 0.0654/1.9311 MCC 0.1342 BA 0.5539 F1 0.3188 | 84s (tunggu 0s) 259 img/s VRAM 2024MiB 77C sabar 4
+[fastvit_t8|rgb_degradasi|f2] ep 06/30 lr 2.79e-04 loss 0.0593/2.6582 MCC 0.0431 BA 0.5084 F1 0.0828 | 84s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 5
+[fastvit_t8|rgb_degradasi|f2] SELESAI: epoch terbaik 1 (MCC val 0.3081), MCC uji 0.1172, 8.6 menit
+[fastvit_t8|rgb_degradasi|f3] ep 01/30 lr 3.00e-04 loss 0.3034/1.2610 MCC -0.0723 BA 0.4681 F1 0.2144 | 91s (tunggu 0s) 258 img/s VRAM 2025MiB 77C *terbaik
+[fastvit_t8|rgb_degradasi|f3] ep 02/30 lr 2.99e-04 loss 0.1361/0.8174 MCC 0.1843 BA 0.5978 F1 0.4971 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C *terbaik
+[fastvit_t8|rgb_degradasi|f3] ep 03/30 lr 2.97e-04 loss 0.1076/1.5832 MCC -0.1170 BA 0.4419 F1 0.2474 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 1
+[fastvit_t8|rgb_degradasi|f3] ep 04/30 lr 2.92e-04 loss 0.0996/1.4702 MCC -0.0753 BA 0.4653 F1 0.2325 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 2
+[fastvit_t8|rgb_degradasi|f3] ep 05/30 lr 2.86e-04 loss 0.0871/1.9487 MCC -0.0828 BA 0.4570 F1 0.3072 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 3
+[fastvit_t8|rgb_degradasi|f3] ep 06/30 lr 2.79e-04 loss 0.0773/1.8755 MCC 0.1417 BA 0.5740 F1 0.4954 | 91s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 4
+[fastvit_t8|rgb_degradasi|f3] ep 07/30 lr 2.69e-04 loss 0.0740/1.4138 MCC 0.0136 BA 0.5071 F1 0.3718 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 5
+[fastvit_t8|rgb_degradasi|f3] SELESAI: epoch terbaik 2 (MCC val 0.1843), MCC uji 0.2353, 10.8 menit
+[fastvit_t8|rgb_degradasi|f4] ep 01/30 lr 3.00e-04 loss 0.2918/1.3079 MCC -0.0809 BA 0.4595 F1 0.4053 | 91s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_degradasi|f4] ep 02/30 lr 2.99e-04 loss 0.1188/2.0261 MCC -0.0214 BA 0.4895 F1 0.4086 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_degradasi|f4] ep 03/30 lr 2.97e-04 loss 0.0973/1.0232 MCC 0.2227 BA 0.6107 F1 0.5613 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_degradasi|f4] ep 04/30 lr 2.92e-04 loss 0.0859/2.5916 MCC -0.1845 BA 0.4073 F1 0.3668 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_degradasi|f4] ep 05/30 lr 2.86e-04 loss 0.0749/1.5405 MCC 0.1068 BA 0.5527 F1 0.4872 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_degradasi|f4] ep 06/30 lr 2.79e-04 loss 0.0681/1.7587 MCC 0.0680 BA 0.5335 F1 0.4613 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_degradasi|f4] ep 07/30 lr 2.69e-04 loss 0.0616/1.5054 MCC 0.0219 BA 0.5110 F1 0.4830 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_degradasi|f4] ep 08/30 lr 2.59e-04 loss 0.0576/2.6596 MCC -0.1099 BA 0.4448 F1 0.4268 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_degradasi|f4] SELESAI: epoch terbaik 3 (MCC val 0.2227), MCC uji 0.0554, 12.3 menit
+[cache] rgb_clahe: salin 3.33 GB dari Drive ...
+[cache] rgb_clahe: dekode 34614 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 178s, hash 18s, dekode 76s
+[fastvit_t8|rgb_clahe|f0] ep 01/30 lr 3.00e-04 loss 0.3028/1.2784 MCC 0.0090 BA 0.5043 F1 0.3764 | 85s (tunggu 0s) 277 img/s VRAM 2025MiB 68C *terbaik
+[fastvit_t8|rgb_clahe|f0] ep 02/30 lr 2.99e-04 loss 0.1546/1.4935 MCC -0.0781 BA 0.4676 F1 0.2317 | 88s (tunggu 0s) 268 img/s VRAM 2023MiB 73C sabar 1
+[fastvit_t8|rgb_clahe|f0] ep 03/30 lr 2.97e-04 loss 0.1268/1.3423 MCC 0.1138 BA 0.5490 F1 0.3746 | 90s (tunggu 0s) 263 img/s VRAM 2023MiB 76C *terbaik
+[fastvit_t8|rgb_clahe|f0] ep 04/30 lr 2.92e-04 loss 0.1088/1.7325 MCC 0.0208 BA 0.5101 F1 0.3942 | 91s (tunggu 0s) 259 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f0] ep 05/30 lr 2.86e-04 loss 0.1036/2.1675 MCC -0.0070 BA 0.4966 F1 0.3677 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_clahe|f0] ep 06/30 lr 2.79e-04 loss 0.0924/1.6910 MCC 0.0005 BA 0.5003 F1 0.3720 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_clahe|f0] ep 07/30 lr 2.69e-04 loss 0.0885/2.1367 MCC 0.0126 BA 0.5059 F1 0.3552 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_clahe|f0] ep 08/30 lr 2.59e-04 loss 0.0806/1.8180 MCC 0.1595 BA 0.5703 F1 0.4166 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f0] ep 09/30 lr 2.47e-04 loss 0.0713/3.8047 MCC 0.0574 BA 0.5187 F1 0.2158 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f0] ep 10/30 lr 2.34e-04 loss 0.0668/2.2236 MCC 0.2230 BA 0.5868 F1 0.3921 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f0] ep 11/30 lr 2.20e-04 loss 0.0626/2.4449 MCC 0.1771 BA 0.5754 F1 0.4089 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f0] ep 12/30 lr 2.06e-04 loss 0.0583/2.2233 MCC 0.1149 BA 0.5541 F1 0.4298 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_clahe|f0] ep 13/30 lr 1.90e-04 loss 0.0476/2.3478 MCC 0.1629 BA 0.5654 F1 0.3693 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_clahe|f0] ep 14/30 lr 1.74e-04 loss 0.0458/2.2036 MCC 0.0754 BA 0.5340 F1 0.3764 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_clahe|f0] ep 15/30 lr 1.58e-04 loss 0.0397/3.5410 MCC 0.0266 BA 0.5102 F1 0.2605 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_clahe|f0] SELESAI: epoch terbaik 10 (MCC val 0.2230), MCC uji 0.3093, 22.7 menit
+[fastvit_t8|rgb_clahe|f1] ep 01/30 lr 3.00e-04 loss 0.2650/0.9458 MCC 0.2617 BA 0.6401 F1 0.4658 | 90s (tunggu 0s) 258 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f1] ep 02/30 lr 2.99e-04 loss 0.1112/0.8535 MCC 0.1641 BA 0.5876 F1 0.3839 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f1] ep 03/30 lr 2.97e-04 loss 0.0858/0.8379 MCC 0.3347 BA 0.6897 F1 0.5064 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f1] ep 04/30 lr 2.92e-04 loss 0.0680/0.8292 MCC 0.1322 BA 0.5771 F1 0.3946 | 89s (tunggu 0s) 259 img/s VRAM 2024MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f1] ep 05/30 lr 2.86e-04 loss 0.0620/1.2311 MCC 0.2094 BA 0.6012 F1 0.3895 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 2
+[fastvit_t8|rgb_clahe|f1] ep 06/30 lr 2.79e-04 loss 0.0568/0.6553 MCC 0.4342 BA 0.7092 F1 0.5619 | 89s (tunggu 0s) 258 img/s VRAM 2024MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f1] ep 07/30 lr 2.69e-04 loss 0.0545/0.9681 MCC 0.3973 BA 0.6730 F1 0.5070 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f1] ep 08/30 lr 2.59e-04 loss 0.0484/1.1996 MCC 0.0819 BA 0.5424 F1 0.3932 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 2
+[fastvit_t8|rgb_clahe|f1] ep 09/30 lr 2.47e-04 loss 0.0461/1.0586 MCC 0.2713 BA 0.6255 F1 0.4253 | 90s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 3
+[fastvit_t8|rgb_clahe|f1] ep 10/30 lr 2.34e-04 loss 0.0381/1.2381 MCC 0.1828 BA 0.6068 F1 0.4270 | 90s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 4
+[fastvit_t8|rgb_clahe|f1] ep 11/30 lr 2.20e-04 loss 0.0342/0.9378 MCC 0.1906 BA 0.6114 F1 0.4358 | 90s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 5
+[fastvit_t8|rgb_clahe|f1] SELESAI: epoch terbaik 6 (MCC val 0.4342), MCC uji 0.1557, 16.6 menit
+[fastvit_t8|rgb_clahe|f2] ep 01/30 lr 3.00e-04 loss 0.2613/0.9592 MCC 0.2076 BA 0.6097 F1 0.5209 | 85s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f2] ep 02/30 lr 2.99e-04 loss 0.1015/0.8069 MCC 0.1969 BA 0.5956 F1 0.4428 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f2] ep 03/30 lr 2.97e-04 loss 0.0763/0.9243 MCC 0.2532 BA 0.6352 F1 0.5338 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f2] ep 04/30 lr 2.92e-04 loss 0.0659/1.3212 MCC 0.0457 BA 0.5157 F1 0.2029 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f2] ep 05/30 lr 2.86e-04 loss 0.0605/1.8060 MCC 0.1516 BA 0.5581 F1 0.3137 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_clahe|f2] ep 06/30 lr 2.79e-04 loss 0.0545/1.4397 MCC 0.1901 BA 0.5908 F1 0.4305 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_clahe|f2] ep 07/30 lr 2.69e-04 loss 0.0507/2.0867 MCC 0.0460 BA 0.5178 F1 0.2430 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_clahe|f2] ep 08/30 lr 2.59e-04 loss 0.0459/1.0905 MCC 0.3763 BA 0.6959 F1 0.5938 | 84s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f2] ep 09/30 lr 2.47e-04 loss 0.0408/2.8846 MCC 0.0174 BA 0.5039 F1 0.0903 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f2] ep 10/30 lr 2.34e-04 loss 0.0390/1.0027 MCC 0.3055 BA 0.6627 F1 0.5611 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_clahe|f2] ep 11/30 lr 2.20e-04 loss 0.0374/1.2546 MCC 0.2689 BA 0.6154 F1 0.4410 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_clahe|f2] ep 12/30 lr 2.06e-04 loss 0.0316/1.2657 MCC 0.2786 BA 0.6373 F1 0.5056 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_clahe|f2] ep 13/30 lr 1.90e-04 loss 0.0289/2.1007 MCC 0.1052 BA 0.5543 F1 0.4142 | 84s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_clahe|f2] SELESAI: epoch terbaik 8 (MCC val 0.3763), MCC uji 0.3277, 18.5 menit
+[fastvit_t8|rgb_clahe|f3] ep 01/30 lr 3.00e-04 loss 0.3051/1.7894 MCC 0.1251 BA 0.5189 F1 0.0865 | 91s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f3] ep 02/30 lr 2.99e-04 loss 0.1363/0.8115 MCC 0.3361 BA 0.6505 F1 0.5091 | 91s (tunggu 0s) 259 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f3] ep 03/30 lr 2.97e-04 loss 0.1067/1.3260 MCC 0.2370 BA 0.6225 F1 0.5069 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f3] ep 04/30 lr 2.92e-04 loss 0.0965/1.6901 MCC -0.1068 BA 0.4501 F1 0.2184 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_clahe|f3] ep 05/30 lr 2.86e-04 loss 0.0840/1.9850 MCC -0.1244 BA 0.4430 F1 0.1951 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_clahe|f3] ep 06/30 lr 2.79e-04 loss 0.0829/1.4948 MCC 0.0167 BA 0.5081 F1 0.3213 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_clahe|f3] ep 07/30 lr 2.69e-04 loss 0.0740/1.4048 MCC 0.1137 BA 0.5549 F1 0.3876 | 91s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_clahe|f3] SELESAI: epoch terbaik 2 (MCC val 0.3361), MCC uji 0.0419, 10.8 menit
+[fastvit_t8|rgb_clahe|f4] ep 01/30 lr 3.00e-04 loss 0.2727/1.7391 MCC -0.0099 BA 0.4956 F1 0.3316 | 92s (tunggu 0s) 256 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 02/30 lr 2.99e-04 loss 0.1101/2.4971 MCC 0.0176 BA 0.5064 F1 0.2404 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 03/30 lr 2.97e-04 loss 0.0905/1.0895 MCC 0.0471 BA 0.5234 F1 0.4634 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 04/30 lr 2.92e-04 loss 0.0824/1.4671 MCC 0.0720 BA 0.5337 F1 0.4139 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 05/30 lr 2.86e-04 loss 0.0703/2.6229 MCC -0.0778 BA 0.4656 F1 0.2829 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_clahe|f4] ep 06/30 lr 2.79e-04 loss 0.0651/1.1835 MCC 0.1984 BA 0.5968 F1 0.6094 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 07/30 lr 2.69e-04 loss 0.0591/1.7777 MCC 0.0110 BA 0.5047 F1 0.3199 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f4] ep 08/30 lr 2.59e-04 loss 0.0572/3.9394 MCC 0.0115 BA 0.5056 F1 0.4134 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_clahe|f4] ep 09/30 lr 2.47e-04 loss 0.0533/1.4132 MCC 0.2461 BA 0.6214 F1 0.5652 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_clahe|f4] ep 10/30 lr 2.34e-04 loss 0.0452/1.5793 MCC 0.1896 BA 0.5905 F1 0.5015 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_clahe|f4] ep 11/30 lr 2.20e-04 loss 0.0446/1.9497 MCC 0.0268 BA 0.5114 F1 0.3228 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_clahe|f4] ep 12/30 lr 2.06e-04 loss 0.0423/2.2201 MCC 0.1679 BA 0.5761 F1 0.4497 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_clahe|f4] ep 13/30 lr 1.90e-04 loss 0.0371/1.8594 MCC 0.1884 BA 0.5918 F1 0.5186 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_clahe|f4] ep 14/30 lr 1.74e-04 loss 0.0288/2.8836 MCC -0.0426 BA 0.4805 F1 0.3260 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_clahe|f4] SELESAI: epoch terbaik 9 (MCC val 0.2461), MCC uji 0.1025, 21.4 menit
+[cache] rgb_zerodce: salin 4.37 GB dari Drive ...
+[cache] rgb_zerodce: dekode 34614 PNG (2 thread) ...
+[cache] rgb_zerodce: siap; salin 148s, hash 25s, dekode 88s
+[fastvit_t8|rgb_zerodce|f0] ep 01/30 lr 3.00e-04 loss 0.2902/1.1909 MCC 0.0549 BA 0.5276 F1 0.4577 | 85s (tunggu 0s) 278 img/s VRAM 2025MiB 68C *terbaik
+[fastvit_t8|rgb_zerodce|f0] ep 02/30 lr 2.99e-04 loss 0.1568/1.0646 MCC 0.1182 BA 0.5511 F1 0.3790 | 88s (tunggu 0s) 268 img/s VRAM 2023MiB 73C *terbaik
+[fastvit_t8|rgb_zerodce|f0] ep 03/30 lr 2.97e-04 loss 0.1265/1.2730 MCC 0.1412 BA 0.5512 F1 0.3091 | 90s (tunggu 0s) 261 img/s VRAM 2023MiB 76C *terbaik
+[fastvit_t8|rgb_zerodce|f0] ep 04/30 lr 2.92e-04 loss 0.1150/1.9408 MCC 0.0172 BA 0.5073 F1 0.3076 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_zerodce|f0] ep 05/30 lr 2.86e-04 loss 0.1057/2.8933 MCC 0.0370 BA 0.5160 F1 0.3276 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_zerodce|f0] ep 06/30 lr 2.79e-04 loss 0.0975/1.2206 MCC 0.3039 BA 0.6387 F1 0.5292 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_zerodce|f0] ep 07/30 lr 2.69e-04 loss 0.0891/2.0257 MCC 0.1347 BA 0.5672 F1 0.4918 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_zerodce|f0] ep 08/30 lr 2.59e-04 loss 0.0820/1.1703 MCC 0.2584 BA 0.6082 F1 0.4519 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_zerodce|f0] ep 09/30 lr 2.47e-04 loss 0.0750/3.8059 MCC 0.0278 BA 0.5113 F1 0.2874 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_zerodce|f0] ep 10/30 lr 2.34e-04 loss 0.0688/2.4577 MCC 0.1273 BA 0.5465 F1 0.3034 | 91s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_zerodce|f0] ep 11/30 lr 2.20e-04 loss 0.0626/3.3602 MCC 0.0612 BA 0.5267 F1 0.3480 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_zerodce|f0] SELESAI: epoch terbaik 6 (MCC val 0.3039), MCC uji 0.5307, 16.7 menit
+[fastvit_t8|rgb_zerodce|f1] ep 01/30 lr 3.00e-04 loss 0.2586/1.7273 MCC 0.0709 BA 0.5204 F1 0.3943 | 90s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f1] ep 02/30 lr 2.99e-04 loss 0.1107/0.7663 MCC 0.2536 BA 0.6245 F1 0.4277 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_zerodce|f1] ep 03/30 lr 2.97e-04 loss 0.0821/0.7316 MCC 0.3407 BA 0.6700 F1 0.4983 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_zerodce|f1] ep 04/30 lr 2.92e-04 loss 0.0705/1.0720 MCC 0.1483 BA 0.5628 F1 0.3043 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_zerodce|f1] ep 05/30 lr 2.86e-04 loss 0.0637/0.9860 MCC 0.3059 BA 0.6734 F1 0.4981 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f1] ep 06/30 lr 2.79e-04 loss 0.0565/0.9013 MCC 0.3533 BA 0.6803 F1 0.5128 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f1] ep 07/30 lr 2.69e-04 loss 0.0518/1.2011 MCC 0.1701 BA 0.5852 F1 0.3694 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_zerodce|f1] ep 08/30 lr 2.59e-04 loss 0.0465/1.2061 MCC 0.3060 BA 0.6782 F1 0.5012 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f1] ep 09/30 lr 2.47e-04 loss 0.0461/1.4404 MCC 0.2007 BA 0.6069 F1 0.4098 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_zerodce|f1] ep 10/30 lr 2.34e-04 loss 0.0388/1.3531 MCC 0.1682 BA 0.5973 F1 0.4256 | 89s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_zerodce|f1] ep 11/30 lr 2.20e-04 loss 0.0338/1.3090 MCC 0.1798 BA 0.6036 F1 0.4189 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_zerodce|f1] SELESAI: epoch terbaik 6 (MCC val 0.3533), MCC uji 0.2967, 16.6 menit
+[fastvit_t8|rgb_zerodce|f2] ep 01/30 lr 3.00e-04 loss 0.2486/0.8086 MCC 0.3659 BA 0.6867 F1 0.5789 | 85s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f2] ep 02/30 lr 2.99e-04 loss 0.0985/1.0586 MCC 0.1109 BA 0.5589 F1 0.4425 | 84s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_zerodce|f2] ep 03/30 lr 2.97e-04 loss 0.0794/0.9159 MCC 0.1665 BA 0.5791 F1 0.5139 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f2] ep 04/30 lr 2.92e-04 loss 0.0716/2.4085 MCC -0.0589 BA 0.4825 F1 0.0963 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_zerodce|f2] ep 05/30 lr 2.86e-04 loss 0.0587/2.6416 MCC -0.0668 BA 0.4806 F1 0.0860 | 84s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_zerodce|f2] ep 06/30 lr 2.79e-04 loss 0.0545/1.7759 MCC 0.0031 BA 0.5011 F1 0.1743 | 84s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 5
+[fastvit_t8|rgb_zerodce|f2] SELESAI: epoch terbaik 1 (MCC val 0.3659), MCC uji 0.2807, 8.6 menit
+[fastvit_t8|rgb_zerodce|f3] ep 01/30 lr 3.00e-04 loss 0.2840/1.1784 MCC 0.0184 BA 0.5058 F1 0.1622 | 91s (tunggu 0s) 258 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f3] ep 02/30 lr 2.99e-04 loss 0.1315/0.9174 MCC 0.0319 BA 0.5139 F1 0.2834 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f3] ep 03/30 lr 2.97e-04 loss 0.1052/1.7544 MCC -0.1375 BA 0.4570 F1 0.0595 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_zerodce|f3] ep 04/30 lr 2.92e-04 loss 0.0916/1.6344 MCC -0.1097 BA 0.4486 F1 0.2174 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f3] ep 05/30 lr 2.86e-04 loss 0.0841/2.0149 MCC -0.1096 BA 0.4437 F1 0.2788 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_zerodce|f3] ep 06/30 lr 2.79e-04 loss 0.0727/1.4160 MCC -0.0237 BA 0.4897 F1 0.2434 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_zerodce|f3] ep 07/30 lr 2.69e-04 loss 0.0712/1.2731 MCC 0.1573 BA 0.5819 F1 0.4616 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f3] ep 08/30 lr 2.59e-04 loss 0.0637/1.3107 MCC 0.1420 BA 0.5746 F1 0.4600 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_zerodce|f3] ep 09/30 lr 2.47e-04 loss 0.0600/1.5782 MCC 0.0106 BA 0.5055 F1 0.3672 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f3] ep 10/30 lr 2.34e-04 loss 0.0539/2.2620 MCC -0.1323 BA 0.4328 F1 0.2542 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_zerodce|f3] ep 11/30 lr 2.20e-04 loss 0.0517/1.5650 MCC 0.0284 BA 0.5143 F1 0.3567 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_zerodce|f3] ep 12/30 lr 2.06e-04 loss 0.0428/1.5241 MCC 0.0014 BA 0.5006 F1 0.2501 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_zerodce|f3] SELESAI: epoch terbaik 7 (MCC val 0.1573), MCC uji -0.2774, 18.4 menit
+[fastvit_t8|rgb_zerodce|f4] ep 01/30 lr 3.00e-04 loss 0.2604/1.1040 MCC 0.0386 BA 0.5185 F1 0.5459 | 91s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_zerodce|f4] ep 02/30 lr 2.99e-04 loss 0.1117/1.5932 MCC -0.0895 BA 0.4550 F1 0.4291 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_zerodce|f4] ep 03/30 lr 2.97e-04 loss 0.0916/1.9294 MCC -0.1192 BA 0.4454 F1 0.2821 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f4] ep 04/30 lr 2.92e-04 loss 0.0797/0.8163 MCC 0.2781 BA 0.6396 F1 0.6263 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_zerodce|f4] ep 05/30 lr 2.86e-04 loss 0.0694/2.4018 MCC -0.0389 BA 0.4837 F1 0.2751 | 92s (tunggu 0s) 256 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_zerodce|f4] ep 06/30 lr 2.79e-04 loss 0.0685/1.9044 MCC -0.0205 BA 0.4905 F1 0.3559 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_zerodce|f4] ep 07/30 lr 2.69e-04 loss 0.0605/2.0825 MCC 0.1421 BA 0.5645 F1 0.4348 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_zerodce|f4] ep 08/30 lr 2.59e-04 loss 0.0535/1.8625 MCC -0.0574 BA 0.4713 F1 0.4663 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_zerodce|f4] ep 09/30 lr 2.47e-04 loss 0.0495/1.3526 MCC 0.1715 BA 0.5859 F1 0.5768 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_zerodce|f4] SELESAI: epoch terbaik 4 (MCC val 0.2781), MCC uji -0.1647, 13.8 menit
+[cache] rgb_sci: salin 4.27 GB dari Drive ...
+[cache] rgb_sci: dekode 34614 PNG (2 thread) ...
+[cache] rgb_sci: siap; salin 204s, hash 24s, dekode 95s
+[fastvit_t8|rgb_sci|f0] ep 01/30 lr 3.00e-04 loss 0.3033/0.8474 MCC 0.1281 BA 0.5644 F1 0.5431 | 85s (tunggu 0s) 277 img/s VRAM 2025MiB 68C *terbaik
+[fastvit_t8|rgb_sci|f0] ep 02/30 lr 2.99e-04 loss 0.1547/1.4267 MCC 0.0677 BA 0.5221 F1 0.2228 | 88s (tunggu 0s) 268 img/s VRAM 2023MiB 73C sabar 1
+[fastvit_t8|rgb_sci|f0] ep 03/30 lr 2.97e-04 loss 0.1262/1.2227 MCC 0.1363 BA 0.5674 F1 0.4840 | 90s (tunggu 0s) 262 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_sci|f0] ep 04/30 lr 2.92e-04 loss 0.1097/1.9751 MCC 0.0467 BA 0.5223 F1 0.3992 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_sci|f0] ep 05/30 lr 2.86e-04 loss 0.1017/1.6898 MCC 0.1193 BA 0.5591 F1 0.4745 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_sci|f0] ep 06/30 lr 2.79e-04 loss 0.0984/2.4011 MCC -0.0156 BA 0.4926 F1 0.3551 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_sci|f0] ep 07/30 lr 2.69e-04 loss 0.0876/2.8932 MCC 0.0063 BA 0.5022 F1 0.2128 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_sci|f0] ep 08/30 lr 2.59e-04 loss 0.0809/2.6388 MCC -0.0491 BA 0.4786 F1 0.2755 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 5
+[fastvit_t8|rgb_sci|f0] SELESAI: epoch terbaik 3 (MCC val 0.1363), MCC uji 0.4242, 12.1 menit
+[fastvit_t8|rgb_sci|f1] ep 01/30 lr 3.00e-04 loss 0.2616/1.3345 MCC 0.1340 BA 0.5492 F1 0.4094 | 90s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_sci|f1] ep 02/30 lr 2.99e-04 loss 0.1085/0.7051 MCC 0.4157 BA 0.6887 F1 0.5329 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_sci|f1] ep 03/30 lr 2.97e-04 loss 0.0833/0.8507 MCC 0.3145 BA 0.6393 F1 0.4470 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_sci|f1] ep 04/30 lr 2.92e-04 loss 0.0665/1.1884 MCC 0.0567 BA 0.5316 F1 0.3219 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_sci|f1] ep 05/30 lr 2.86e-04 loss 0.0618/1.0831 MCC 0.3125 BA 0.6773 F1 0.5027 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_sci|f1] ep 06/30 lr 2.79e-04 loss 0.0573/1.2094 MCC 0.2591 BA 0.5921 F1 0.3400 | 90s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_sci|f1] ep 07/30 lr 2.69e-04 loss 0.0499/1.0302 MCC 0.2297 BA 0.6173 F1 0.4200 | 90s (tunggu 0s) 256 img/s VRAM 2023MiB 78C sabar 5
+[fastvit_t8|rgb_sci|f1] SELESAI: epoch terbaik 2 (MCC val 0.4157), MCC uji 0.3299, 10.6 menit
+[fastvit_t8|rgb_sci|f2] ep 01/30 lr 3.00e-04 loss 0.2549/0.6008 MCC 0.3976 BA 0.7079 F1 0.6090 | 85s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_sci|f2] ep 02/30 lr 2.99e-04 loss 0.1015/1.0315 MCC 0.1951 BA 0.6042 F1 0.4999 | 84s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 1
+[fastvit_t8|rgb_sci|f2] ep 03/30 lr 2.97e-04 loss 0.0751/1.4576 MCC -0.1136 BA 0.4399 F1 0.2973 | 84s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 2
+[fastvit_t8|rgb_sci|f2] ep 04/30 lr 2.92e-04 loss 0.0673/1.6532 MCC -0.0209 BA 0.4938 F1 0.1208 | 84s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 3
+[fastvit_t8|rgb_sci|f2] ep 05/30 lr 2.86e-04 loss 0.0606/1.8311 MCC -0.0753 BA 0.4738 F1 0.1241 | 85s (tunggu 0s) 256 img/s VRAM 2024MiB 78C sabar 4
+[fastvit_t8|rgb_sci|f2] ep 06/30 lr 2.79e-04 loss 0.0539/2.5373 MCC -0.0603 BA 0.4770 F1 0.1623 | 85s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 5
+[fastvit_t8|rgb_sci|f2] SELESAI: epoch terbaik 1 (MCC val 0.3976), MCC uji 0.3607, 8.6 menit
+[fastvit_t8|rgb_sci|f3] ep 01/30 lr 3.00e-04 loss 0.2958/0.9241 MCC 0.1205 BA 0.5631 F1 0.4432 | 91s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_sci|f3] ep 02/30 lr 2.99e-04 loss 0.1332/1.0407 MCC 0.1883 BA 0.6000 F1 0.5053 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_sci|f3] ep 03/30 lr 2.97e-04 loss 0.1011/1.0780 MCC 0.2767 BA 0.6300 F1 0.4879 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_sci|f3] ep 04/30 lr 2.92e-04 loss 0.0921/1.3744 MCC 0.0444 BA 0.5215 F1 0.3418 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_sci|f3] ep 05/30 lr 2.86e-04 loss 0.0850/1.5133 MCC 0.3144 BA 0.6670 F1 0.5778 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_sci|f3] ep 06/30 lr 2.79e-04 loss 0.0765/1.7393 MCC 0.2366 BA 0.6257 F1 0.5314 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_sci|f3] ep 07/30 lr 2.69e-04 loss 0.0728/1.2698 MCC 0.3055 BA 0.6613 F1 0.5758 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_sci|f3] ep 08/30 lr 2.59e-04 loss 0.0653/2.0998 MCC 0.0307 BA 0.5128 F1 0.2643 | 92s (tunggu 0s) 256 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_sci|f3] ep 09/30 lr 2.47e-04 loss 0.0595/1.9892 MCC 0.0342 BA 0.5180 F1 0.3972 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_sci|f3] ep 10/30 lr 2.34e-04 loss 0.0581/1.9438 MCC -0.0916 BA 0.4535 F1 0.2809 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_sci|f3] SELESAI: epoch terbaik 5 (MCC val 0.3144), MCC uji -0.2190, 15.3 menit
+[fastvit_t8|rgb_sci|f4] ep 01/30 lr 3.00e-04 loss 0.2703/1.1131 MCC 0.0832 BA 0.5388 F1 0.5752 | 92s (tunggu 0s) 256 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_sci|f4] ep 02/30 lr 2.99e-04 loss 0.1102/1.1738 MCC 0.0380 BA 0.5191 F1 0.4982 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 1
+[fastvit_t8|rgb_sci|f4] ep 03/30 lr 2.97e-04 loss 0.0896/1.9445 MCC 0.0310 BA 0.5145 F1 0.3880 | 91s (tunggu 0s) 257 img/s VRAM 2024MiB 78C sabar 2
+[fastvit_t8|rgb_sci|f4] ep 04/30 lr 2.92e-04 loss 0.0794/1.2180 MCC -0.0363 BA 0.4818 F1 0.4643 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 3
+[fastvit_t8|rgb_sci|f4] ep 05/30 lr 2.86e-04 loss 0.0715/2.6083 MCC 0.0679 BA 0.5287 F1 0.3444 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 78C sabar 4
+[fastvit_t8|rgb_sci|f4] ep 06/30 lr 2.79e-04 loss 0.0658/1.5467 MCC 0.0320 BA 0.5146 F1 0.3700 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 5
+[fastvit_t8|rgb_sci|f4] SELESAI: epoch terbaik 1 (MCC val 0.0832), MCC uji -0.0694, 9.2 menit
+[cache] rgb_ruas: salin 4.14 GB dari Drive ...
+[cache] rgb_ruas: dekode 34614 PNG (2 thread) ...
+[cache] rgb_ruas: siap; salin 137s, hash 24s, dekode 90s
+[fastvit_t8|rgb_ruas|f0] ep 01/30 lr 3.00e-04 loss 0.3132/1.1219 MCC 0.0929 BA 0.5429 F1 0.4019 | 85s (tunggu 0s) 276 img/s VRAM 2025MiB 68C *terbaik
+[fastvit_t8|rgb_ruas|f0] ep 02/30 lr 2.99e-04 loss 0.1674/2.4954 MCC 0.0366 BA 0.5061 F1 0.0658 | 88s (tunggu 0s) 268 img/s VRAM 2024MiB 73C sabar 1
+[fastvit_t8|rgb_ruas|f0] ep 03/30 lr 2.97e-04 loss 0.1349/0.8744 MCC 0.2472 BA 0.6232 F1 0.5566 | 89s (tunggu 0s) 263 img/s VRAM 2024MiB 76C *terbaik
+[fastvit_t8|rgb_ruas|f0] ep 04/30 lr 2.92e-04 loss 0.1161/1.0304 MCC 0.1150 BA 0.5561 F1 0.4580 | 91s (tunggu 0s) 260 img/s VRAM 2024MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f0] ep 05/30 lr 2.86e-04 loss 0.1071/1.1329 MCC 0.2600 BA 0.6315 F1 0.5837 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f0] ep 06/30 lr 2.79e-04 loss 0.1017/1.4845 MCC 0.0252 BA 0.5120 F1 0.3854 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f0] ep 07/30 lr 2.69e-04 loss 0.0923/2.1330 MCC 0.0461 BA 0.5222 F1 0.4039 | 91s (tunggu 0s) 257 img/s VRAM 2024MiB 77C sabar 2
+[fastvit_t8|rgb_ruas|f0] ep 08/30 lr 2.59e-04 loss 0.0843/1.7118 MCC 0.0007 BA 0.5003 F1 0.3749 | 91s (tunggu 0s) 257 img/s VRAM 2024MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f0] ep 09/30 lr 2.47e-04 loss 0.0772/2.0242 MCC 0.0282 BA 0.5122 F1 0.3236 | 91s (tunggu 0s) 258 img/s VRAM 2024MiB 77C sabar 4
+[fastvit_t8|rgb_ruas|f0] ep 10/30 lr 2.34e-04 loss 0.0748/2.2096 MCC 0.1030 BA 0.5361 F1 0.2712 | 92s (tunggu 0s) 257 img/s VRAM 2024MiB 77C sabar 5
+[fastvit_t8|rgb_ruas|f0] SELESAI: epoch terbaik 5 (MCC val 0.2600), MCC uji -0.0940, 15.1 menit
+[fastvit_t8|rgb_ruas|f1] ep 01/30 lr 3.00e-04 loss 0.2874/0.8572 MCC 0.1556 BA 0.5910 F1 0.4163 | 90s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f1] ep 02/30 lr 2.99e-04 loss 0.1151/0.8319 MCC 0.2310 BA 0.6138 F1 0.4114 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_ruas|f1] ep 03/30 lr 2.97e-04 loss 0.0871/1.1295 MCC 0.1933 BA 0.6125 F1 0.4381 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f1] ep 04/30 lr 2.92e-04 loss 0.0757/0.8747 MCC 0.1350 BA 0.5745 F1 0.3735 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_ruas|f1] ep 05/30 lr 2.86e-04 loss 0.0683/1.1525 MCC 0.2986 BA 0.6745 F1 0.4953 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_ruas|f1] ep 06/30 lr 2.79e-04 loss 0.0580/0.9049 MCC 0.2820 BA 0.6330 F1 0.4388 | 91s (tunggu 0s) 255 img/s VRAM 2023MiB 78C sabar 1
+[fastvit_t8|rgb_ruas|f1] ep 07/30 lr 2.69e-04 loss 0.0520/1.0332 MCC 0.1229 BA 0.5714 F1 0.3868 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_ruas|f1] ep 08/30 lr 2.59e-04 loss 0.0484/0.9536 MCC 0.1661 BA 0.5969 F1 0.4160 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f1] ep 09/30 lr 2.47e-04 loss 0.0494/0.8393 MCC 0.3179 BA 0.6849 F1 0.5086 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f1] ep 10/30 lr 2.34e-04 loss 0.0421/0.9115 MCC 0.3672 BA 0.7088 F1 0.5395 | 90s (tunggu 0s) 256 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f1] ep 11/30 lr 2.20e-04 loss 0.0376/1.0745 MCC 0.1174 BA 0.5684 F1 0.3973 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f1] ep 12/30 lr 2.06e-04 loss 0.0342/1.6400 MCC 0.1288 BA 0.5754 F1 0.4010 | 90s (tunggu 0s) 256 img/s VRAM 2023MiB 77C sabar 2
+[fastvit_t8|rgb_ruas|f1] ep 13/30 lr 1.90e-04 loss 0.0334/1.3737 MCC 0.1771 BA 0.6037 F1 0.4249 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f1] ep 14/30 lr 1.74e-04 loss 0.0272/1.3154 MCC 0.1406 BA 0.5803 F1 0.4131 | 90s (tunggu 0s) 256 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_ruas|f1] ep 15/30 lr 1.58e-04 loss 0.0242/1.6267 MCC 0.0992 BA 0.5578 F1 0.3738 | 90s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_ruas|f1] SELESAI: epoch terbaik 10 (MCC val 0.3672), MCC uji -0.0254, 22.7 menit
+[fastvit_t8|rgb_ruas|f2] ep 01/30 lr 3.00e-04 loss 0.2810/0.5891 MCC 0.4291 BA 0.7293 F1 0.6364 | 85s (tunggu 0s) 255 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f2] ep 02/30 lr 2.99e-04 loss 0.1089/0.7746 MCC 0.2744 BA 0.6435 F1 0.5309 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f2] ep 03/30 lr 2.97e-04 loss 0.0816/1.1138 MCC 0.0783 BA 0.5396 F1 0.3823 | 85s (tunggu 0s) 256 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_ruas|f2] ep 04/30 lr 2.92e-04 loss 0.0723/1.5081 MCC -0.0030 BA 0.4986 F1 0.2794 | 85s (tunggu 0s) 256 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f2] ep 05/30 lr 2.86e-04 loss 0.0649/2.1415 MCC -0.0412 BA 0.4908 F1 0.0578 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_ruas|f2] ep 06/30 lr 2.79e-04 loss 0.0571/1.1996 MCC 0.1316 BA 0.5659 F1 0.4130 | 85s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_ruas|f2] SELESAI: epoch terbaik 1 (MCC val 0.4291), MCC uji 0.0439, 8.7 menit
+[fastvit_t8|rgb_ruas|f3] ep 01/30 lr 3.00e-04 loss 0.3040/0.9016 MCC 0.2210 BA 0.6161 F1 0.5335 | 92s (tunggu 0s) 256 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f3] ep 02/30 lr 2.99e-04 loss 0.1389/1.7130 MCC -0.1904 BA 0.4035 F1 0.2141 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f3] ep 03/30 lr 2.97e-04 loss 0.1065/1.5542 MCC -0.0344 BA 0.4832 F1 0.2917 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_ruas|f3] ep 04/30 lr 2.92e-04 loss 0.0966/1.4423 MCC -0.0019 BA 0.4990 F1 0.3376 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 3
+[fastvit_t8|rgb_ruas|f3] ep 05/30 lr 2.86e-04 loss 0.0860/0.9354 MCC 0.3140 BA 0.6669 F1 0.5756 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f3] ep 06/30 lr 2.79e-04 loss 0.0768/1.7372 MCC 0.0427 BA 0.5213 F1 0.3566 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f3] ep 07/30 lr 2.69e-04 loss 0.0740/1.8941 MCC 0.1765 BA 0.5937 F1 0.4941 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_ruas|f3] ep 08/30 lr 2.59e-04 loss 0.0700/1.5164 MCC -0.0782 BA 0.4599 F1 0.2985 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f3] ep 09/30 lr 2.47e-04 loss 0.0629/2.1616 MCC -0.0382 BA 0.4851 F1 0.1899 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 78C sabar 4
+[fastvit_t8|rgb_ruas|f3] ep 10/30 lr 2.34e-04 loss 0.0599/3.0608 MCC 0.0150 BA 0.5048 F1 0.1627 | 91s (tunggu 0s) 259 img/s VRAM 2023MiB 77C sabar 5
+[fastvit_t8|rgb_ruas|f3] SELESAI: epoch terbaik 5 (MCC val 0.3140), MCC uji 0.0824, 15.3 menit
+[fastvit_t8|rgb_ruas|f4] ep 01/30 lr 3.00e-04 loss 0.2861/2.2377 MCC -0.1493 BA 0.4292 F1 0.2923 | 91s (tunggu 0s) 257 img/s VRAM 2025MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f4] ep 02/30 lr 2.99e-04 loss 0.1186/1.5550 MCC -0.0784 BA 0.4702 F1 0.2008 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C *terbaik
+[fastvit_t8|rgb_ruas|f4] ep 03/30 lr 2.97e-04 loss 0.0953/1.2305 MCC 0.1908 BA 0.5773 F1 0.6341 | 92s (tunggu 0s) 256 img/s VRAM 2023MiB 77C *terbaik
+[fastvit_t8|rgb_ruas|f4] ep 04/30 lr 2.92e-04 loss 0.0887/1.8328 MCC 0.1469 BA 0.5726 F1 0.5104 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 1
+[fastvit_t8|rgb_ruas|f4] ep 05/30 lr 2.86e-04 loss 0.0780/1.6825 MCC 0.0838 BA 0.5374 F1 0.3887 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 2
+[fastvit_t8|rgb_ruas|f4] ep 06/30 lr 2.79e-04 loss 0.0723/1.5121 MCC 0.1312 BA 0.5635 F1 0.4783 | 92s (tunggu 0s) 257 img/s VRAM 2023MiB 77C sabar 3
+[fastvit_t8|rgb_ruas|f4] ep 07/30 lr 2.69e-04 loss 0.0659/0.9132 MCC 0.1333 BA 0.5669 F1 0.5300 | 91s (tunggu 0s) 258 img/s VRAM 2023MiB 77C sabar 4
+[fastvit_t8|rgb_ruas|f4] ep 08/30 lr 2.59e-04 loss 0.0620/2.0173 MCC 0.1402 BA 0.5676 F1 0.4810 | 91s (tunggu 0s) 257 img/s VRAM 2023MiB 78C sabar 5
+[fastvit_t8|rgb_ruas|f4] SELESAI: epoch terbaik 3 (MCC val 0.1908), MCC uji -0.1223, 12.3 menit
+[runner] fastvit_t8: 30 proses dijalankan sesi ini, 25742s; status {'selesai': 30}
+Log disalin ke /content/drive/MyDrive/skripsi_uldd/hasil/fastvit_t8/log_sesi_20261011-104322.txt
+Status fastvit_t8: selesai 30
+fold                 0        1        2        3        4
+kondisi                                                   
+ir             selesai  selesai  selesai  selesai  selesai
+rgb_degradasi  selesai  selesai  selesai  selesai  selesai
+rgb_clahe      selesai  selesai  selesai  selesai  selesai
+rgb_zerodce    selesai  selesai  selesai  selesai  selesai
+rgb_sci        selesai  selesai  selesai  selesai  selesai
+rgb_ruas       selesai  selesai  selesai  selesai  selesai
+
+Median MCC uji per kondisi (proses selesai):
+               n_selesai  median_mcc_uji
+kondisi                                 
+ir                     5          0.3380
+rgb_degradasi          5          0.1570
+rgb_clahe              5          0.1557
+rgb_zerodce            5          0.2807
+rgb_sci                5          0.3299
+rgb_ruas               5         -0.0254
+
+Catatan: angka ini hanya untuk pemantauan. Analisis statistik dilakukan di langkah berikutnya.
+
+======================================================================
+SELESAI tanpa galat

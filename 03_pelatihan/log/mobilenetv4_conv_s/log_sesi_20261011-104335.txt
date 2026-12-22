@@ -1,0 +1,443 @@
+mobilenetv4_conv_s | MODE penuh | GPU wajib T4 | CU/jam None | maks jam None | kondisi semua | fold semua | matikan runtime di akhir True
+Mulai 20261011-104335 (UTC); log lokal /content/log_sesi_mobilenetv4_conv_s_20261011-104335.txt
+Mounted at /content/drive
+Semua 13 berkas wajib ada di /content/drive/MyDrive/skripsi_uldd; folder hasil: /content/drive/MyDrive/skripsi_uldd/hasil
+  python       3.13.15
+  torch        2.11.0+cu130
+  torchvision  0.26.0+cu130
+  timm         1.0.30
+  numpy        2.1.3
+  opencv       4.14.0
+  pandas       2.2.3
+  psutil       5.9.5
+Sun Oct 11 10:44:18 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.82.07              Driver Version: 580.82.07      CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   47C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+nproc 2 | RAM total 12.7 GB | disk /content kosong 208 GB dari 253 GB
+
+Perbandingan dengan laptop (requirements.txt; hanya dicatat):
+      paket        colab       laptop sama
+     python      3.13.15            -    -
+      torch 2.11.0+cu130 2.14.1+cu126 BEDA
+torchvision 0.26.0+cu130 0.29.1+cu126 BEDA
+       timm       1.0.30       1.0.30   ya
+      numpy        2.1.3        2.2.6 BEDA
+     opencv       4.14.0     5.0.0.93 BEDA
+     pandas        2.2.3        2.3.3 BEDA
+     psutil        5.9.5        7.2.2 BEDA
+GPU: Tesla T4
+sha256 pelatihan_uldd.py c4d0a4613d4602f2ea653593a4c667927c3da8d9791fc7697f1993bf9887ca69
+sha256 monitor.py        95f683e50d21e42ad1ca2740eb470672fb58621024264f72e467b7c8bc4bcf08
+Penanda lulus cocok: dibuat 2026-10-11T10:07:11+00:00, GPU Tesla T4, 12 tes lulus
+Konfigurasi: kondisi ('ir', 'rgb_degradasi', 'rgb_clahe', 'rgb_zerodce', 'rgb_sci', 'rgb_ruas'), fold (0, 1, 2, 3, 4), num_workers 2, maks_jam None, cu_per_jam None, sesi 20261011-104422-82cbee
+manifest: 34614 sampel, 16 subjek
+ fold  latih  latih_non_drowsy  latih_drowsy  validasi  validasi_non_drowsy  validasi_drowsy  uji  uji_non_drowsy  uji_drowsy
+    0  21449             14032          7417      7192                 4200             2992 5973            3840        2133
+    1  21432             13434          7998      5995                 4558             1437 7187            4080        3107
+    2  20358             13315          7043      4789                 3240             1549 9467            5517        3950
+    3  21454             13437          8017      7173                 4800             2373 5987            3835        2152
+    4  21452             13312          8140      7162                 3960             3202 6000            4800        1200
+dilewati (MODE = penuh)
+[cache] ir: salin 0.87 GB dari Drive ...
+[cache] ir: dekode 34614 PNG (2 thread) ...
+[cache] ir: siap; salin 13s, hash 5s, dekode 31s
+[mobilenetv4_conv_s|ir|f0] ep 01/30 lr 3.00e-04 loss 1.0733/1.1060 MCC 0.1510 BA 0.5700 F1 0.4415 | 25s (tunggu 0s) 924 img/s VRAM 572MiB 56C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 02/30 lr 2.99e-04 loss 0.1793/1.6929 MCC 0.1609 BA 0.5703 F1 0.4124 | 20s (tunggu 0s) 1186 img/s VRAM 570MiB 64C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 03/30 lr 2.97e-04 loss 0.1458/1.9251 MCC 0.1924 BA 0.5839 F1 0.4315 | 20s (tunggu 0s) 1176 img/s VRAM 570MiB 69C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 04/30 lr 2.92e-04 loss 0.1290/1.5773 MCC 0.2078 BA 0.5793 F1 0.3732 | 20s (tunggu 0s) 1186 img/s VRAM 570MiB 73C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 05/30 lr 2.86e-04 loss 0.1188/1.3726 MCC 0.1293 BA 0.5599 F1 0.4282 | 20s (tunggu 0s) 1158 img/s VRAM 570MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f0] ep 06/30 lr 2.79e-04 loss 0.1097/1.7670 MCC 0.1263 BA 0.5603 F1 0.4475 | 20s (tunggu 0s) 1184 img/s VRAM 570MiB 80C sabar 2
+[mobilenetv4_conv_s|ir|f0] ep 07/30 lr 2.69e-04 loss 0.1067/1.5653 MCC 0.1626 BA 0.5805 F1 0.4997 | 21s (tunggu 0s) 1129 img/s VRAM 570MiB 80C sabar 3
+[mobilenetv4_conv_s|ir|f0] ep 08/30 lr 2.59e-04 loss 0.0967/1.8848 MCC 0.2557 BA 0.6094 F1 0.4614 | 20s (tunggu 0s) 1188 img/s VRAM 570MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 09/30 lr 2.47e-04 loss 0.0907/2.2358 MCC 0.1321 BA 0.5641 F1 0.4635 | 20s (tunggu 0s) 1171 img/s VRAM 570MiB 76C sabar 1
+[mobilenetv4_conv_s|ir|f0] ep 10/30 lr 2.34e-04 loss 0.0914/0.9746 MCC 0.3608 BA 0.6761 F1 0.6076 | 20s (tunggu 0s) 1162 img/s VRAM 570MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f0] ep 11/30 lr 2.20e-04 loss 0.0903/2.1693 MCC 0.0968 BA 0.5393 F1 0.3322 | 20s (tunggu 0s) 1192 img/s VRAM 570MiB 78C sabar 1
+[mobilenetv4_conv_s|ir|f0] ep 12/30 lr 2.06e-04 loss 0.0843/1.9649 MCC 0.2064 BA 0.5880 F1 0.4283 | 20s (tunggu 0s) 1139 img/s VRAM 570MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f0] ep 13/30 lr 1.90e-04 loss 0.0796/1.7714 MCC 0.1434 BA 0.5697 F1 0.4722 | 20s (tunggu 0s) 1190 img/s VRAM 570MiB 77C sabar 3
+[mobilenetv4_conv_s|ir|f0] ep 14/30 lr 1.74e-04 loss 0.0724/1.5912 MCC 0.1958 BA 0.5946 F1 0.4994 | 20s (tunggu 0s) 1158 img/s VRAM 570MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f0] ep 15/30 lr 1.58e-04 loss 0.0753/2.0689 MCC 0.0655 BA 0.5326 F1 0.4497 | 20s (tunggu 0s) 1184 img/s VRAM 570MiB 77C sabar 5
+[mobilenetv4_conv_s|ir|f0] SELESAI: epoch terbaik 10 (MCC val 0.3608), MCC uji 0.5022, 5.1 menit
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[mobilenetv4_conv_s|ir|f1] ep 01/30 lr 3.00e-04 loss 0.9922/0.7880 MCC 0.2493 BA 0.6449 F1 0.4657 | 20s (tunggu 0s) 1147 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 02/30 lr 2.99e-04 loss 0.1569/0.9779 MCC 0.2862 BA 0.6638 F1 0.4847 | 19s (tunggu 0s) 1183 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 03/30 lr 2.97e-04 loss 0.1135/0.8500 MCC 0.3359 BA 0.6966 F1 0.5170 | 20s (tunggu 0s) 1155 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 04/30 lr 2.92e-04 loss 0.0938/0.7133 MCC 0.4027 BA 0.7356 F1 0.5542 | 19s (tunggu 0s) 1175 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 05/30 lr 2.86e-04 loss 0.0813/0.5965 MCC 0.4539 BA 0.7537 F1 0.5980 | 19s (tunggu 0s) 1178 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 06/30 lr 2.79e-04 loss 0.0758/0.4946 MCC 0.4794 BA 0.7621 F1 0.6153 | 20s (tunggu 0s) 1124 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 07/30 lr 2.69e-04 loss 0.0664/0.7357 MCC 0.3265 BA 0.6909 F1 0.5135 | 19s (tunggu 0s) 1180 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f1] ep 08/30 lr 2.59e-04 loss 0.0569/0.7093 MCC 0.3481 BA 0.6839 F1 0.5159 | 20s (tunggu 0s) 1150 img/s VRAM 569MiB 78C sabar 2
+[mobilenetv4_conv_s|ir|f1] ep 09/30 lr 2.47e-04 loss 0.0600/0.7614 MCC 0.1937 BA 0.5891 F1 0.3634 | 20s (tunggu 0s) 1171 img/s VRAM 569MiB 78C sabar 3
+[mobilenetv4_conv_s|ir|f1] ep 10/30 lr 2.34e-04 loss 0.0557/0.5787 MCC 0.4193 BA 0.7389 F1 0.5743 | 20s (tunggu 0s) 1169 img/s VRAM 569MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f1] ep 11/30 lr 2.20e-04 loss 0.0530/0.6485 MCC 0.5067 BA 0.7959 F1 0.6092 | 20s (tunggu 0s) 1168 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 12/30 lr 2.06e-04 loss 0.0479/1.6333 MCC 0.2768 BA 0.6307 F1 0.4604 | 19s (tunggu 0s) 1185 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f1] ep 13/30 lr 1.90e-04 loss 0.0501/0.5549 MCC 0.4978 BA 0.7871 F1 0.6239 | 20s (tunggu 0s) 1153 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f1] ep 14/30 lr 1.74e-04 loss 0.0455/0.6970 MCC 0.5092 BA 0.7967 F1 0.6264 | 20s (tunggu 0s) 1149 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 15/30 lr 1.58e-04 loss 0.0431/0.7670 MCC 0.4663 BA 0.7692 F1 0.6034 | 20s (tunggu 0s) 1171 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f1] ep 16/30 lr 1.42e-04 loss 0.0405/1.0305 MCC 0.4518 BA 0.7589 F1 0.5670 | 20s (tunggu 0s) 1138 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f1] ep 17/30 lr 1.26e-04 loss 0.0343/0.5515 MCC 0.6457 BA 0.8717 F1 0.7202 | 20s (tunggu 0s) 1154 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f1] ep 18/30 lr 1.10e-04 loss 0.0338/1.0287 MCC 0.4266 BA 0.7498 F1 0.5694 | 20s (tunggu 0s) 1118 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f1] ep 19/30 lr 9.45e-05 loss 0.0410/1.0780 MCC 0.3162 BA 0.6848 F1 0.5051 | 19s (tunggu 0s) 1175 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f1] ep 20/30 lr 7.98e-05 loss 0.0253/0.9163 MCC 0.4717 BA 0.7762 F1 0.5979 | 20s (tunggu 0s) 1169 img/s VRAM 569MiB 77C sabar 3
+[mobilenetv4_conv_s|ir|f1] ep 21/30 lr 6.59e-05 loss 0.0259/0.7061 MCC 0.5466 BA 0.8173 F1 0.6521 | 20s (tunggu 0s) 1141 img/s VRAM 569MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f1] ep 22/30 lr 5.29e-05 loss 0.0219/0.8816 MCC 0.4408 BA 0.7580 F1 0.5809 | 19s (tunggu 0s) 1182 img/s VRAM 569MiB 77C sabar 5
+[mobilenetv4_conv_s|ir|f1] SELESAI: epoch terbaik 17 (MCC val 0.6457), MCC uji 0.4225, 7.3 menit
+[mobilenetv4_conv_s|ir|f2] ep 01/30 lr 3.00e-04 loss 1.0000/0.8050 MCC 0.2946 BA 0.6542 F1 0.5442 | 19s (tunggu 0s) 1118 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f2] ep 02/30 lr 2.99e-04 loss 0.1214/1.1242 MCC 0.2159 BA 0.6007 F1 0.4380 | 18s (tunggu 0s) 1182 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f2] ep 03/30 lr 2.97e-04 loss 0.0935/0.9899 MCC 0.2433 BA 0.6285 F1 0.5175 | 19s (tunggu 0s) 1144 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f2] ep 04/30 lr 2.92e-04 loss 0.0818/0.8338 MCC 0.4528 BA 0.7408 F1 0.6486 | 19s (tunggu 0s) 1150 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f2] ep 05/30 lr 2.86e-04 loss 0.0721/0.9747 MCC 0.3199 BA 0.6569 F1 0.5319 | 18s (tunggu 0s) 1184 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f2] ep 06/30 lr 2.79e-04 loss 0.0641/1.2652 MCC 0.1155 BA 0.5487 F1 0.3243 | 19s (tunggu 0s) 1167 img/s VRAM 569MiB 78C sabar 2
+[mobilenetv4_conv_s|ir|f2] ep 07/30 lr 2.69e-04 loss 0.0607/0.5889 MCC 0.5076 BA 0.7680 F1 0.6809 | 19s (tunggu 0s) 1145 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f2] ep 08/30 lr 2.59e-04 loss 0.0561/0.6812 MCC 0.5011 BA 0.7653 F1 0.6774 | 18s (tunggu 0s) 1191 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f2] ep 09/30 lr 2.47e-04 loss 0.0545/0.7069 MCC 0.4667 BA 0.7494 F1 0.6580 | 18s (tunggu 0s) 1178 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f2] ep 10/30 lr 2.34e-04 loss 0.0494/0.8563 MCC 0.4360 BA 0.7221 F1 0.6248 | 19s (tunggu 0s) 1138 img/s VRAM 569MiB 77C sabar 3
+[mobilenetv4_conv_s|ir|f2] ep 11/30 lr 2.20e-04 loss 0.0480/1.6660 MCC 0.0656 BA 0.5295 F1 0.3155 | 18s (tunggu 0s) 1178 img/s VRAM 569MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f2] ep 12/30 lr 2.06e-04 loss 0.0421/3.1568 MCC -0.0176 BA 0.4918 F1 0.2703 | 19s (tunggu 0s) 1165 img/s VRAM 569MiB 77C sabar 5
+[mobilenetv4_conv_s|ir|f2] SELESAI: epoch terbaik 7 (MCC val 0.5076), MCC uji 0.3365, 3.8 menit
+[mobilenetv4_conv_s|ir|f3] ep 01/30 lr 3.00e-04 loss 1.1122/0.8875 MCC 0.1695 BA 0.5796 F1 0.4130 | 21s (tunggu 0s) 1131 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f3] ep 02/30 lr 2.99e-04 loss 0.1626/0.5878 MCC 0.4042 BA 0.7146 F1 0.6263 | 20s (tunggu 0s) 1158 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f3] ep 03/30 lr 2.97e-04 loss 0.1289/0.9758 MCC 0.3558 BA 0.6748 F1 0.5616 | 20s (tunggu 0s) 1157 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f3] ep 04/30 lr 2.92e-04 loss 0.1103/0.5120 MCC 0.5464 BA 0.7825 F1 0.7054 | 20s (tunggu 0s) 1163 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f3] ep 05/30 lr 2.86e-04 loss 0.1012/0.7715 MCC 0.3822 BA 0.7029 F1 0.6131 | 20s (tunggu 0s) 1147 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f3] ep 06/30 lr 2.79e-04 loss 0.0924/0.9835 MCC 0.3403 BA 0.6806 F1 0.5928 | 20s (tunggu 0s) 1179 img/s VRAM 569MiB 78C sabar 2
+[mobilenetv4_conv_s|ir|f3] ep 07/30 lr 2.69e-04 loss 0.0860/0.7402 MCC 0.5476 BA 0.7720 F1 0.6953 | 20s (tunggu 0s) 1162 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f3] ep 08/30 lr 2.59e-04 loss 0.0801/0.7536 MCC 0.5554 BA 0.7725 F1 0.6968 | 20s (tunggu 0s) 1179 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f3] ep 09/30 lr 2.47e-04 loss 0.0789/0.8042 MCC 0.4682 BA 0.7409 F1 0.6538 | 20s (tunggu 0s) 1155 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f3] ep 10/30 lr 2.34e-04 loss 0.0790/0.8339 MCC 0.3919 BA 0.7042 F1 0.6097 | 20s (tunggu 0s) 1148 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f3] ep 11/30 lr 2.20e-04 loss 0.0760/0.8218 MCC 0.3905 BA 0.6980 F1 0.5978 | 20s (tunggu 0s) 1175 img/s VRAM 569MiB 77C sabar 3
+[mobilenetv4_conv_s|ir|f3] ep 12/30 lr 2.06e-04 loss 0.0664/0.8957 MCC 0.4844 BA 0.7335 F1 0.6421 | 20s (tunggu 0s) 1131 img/s VRAM 569MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f3] ep 13/30 lr 1.90e-04 loss 0.0657/0.8894 MCC 0.5279 BA 0.7593 F1 0.6784 | 20s (tunggu 0s) 1167 img/s VRAM 569MiB 77C sabar 5
+[mobilenetv4_conv_s|ir|f3] SELESAI: epoch terbaik 8 (MCC val 0.5554), MCC uji 0.2195, 4.4 menit
+[mobilenetv4_conv_s|ir|f4] ep 01/30 lr 3.00e-04 loss 0.9101/0.9898 MCC 0.2163 BA 0.5929 F1 0.4464 | 20s (tunggu 0s) 1146 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f4] ep 02/30 lr 2.99e-04 loss 0.1440/0.6451 MCC 0.2877 BA 0.6435 F1 0.6390 | 20s (tunggu 0s) 1181 img/s VRAM 569MiB 78C *terbaik
+[mobilenetv4_conv_s|ir|f4] ep 03/30 lr 2.97e-04 loss 0.1095/0.7921 MCC 0.2789 BA 0.6402 F1 0.6228 | 21s (tunggu 0s) 1117 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f4] ep 04/30 lr 2.92e-04 loss 0.0927/0.7310 MCC 0.3825 BA 0.6764 F1 0.6976 | 20s (tunggu 0s) 1176 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f4] ep 05/30 lr 2.86e-04 loss 0.0890/0.6815 MCC 0.4070 BA 0.7041 F1 0.6929 | 21s (tunggu 0s) 1120 img/s VRAM 569MiB 77C *terbaik
+[mobilenetv4_conv_s|ir|f4] ep 06/30 lr 2.79e-04 loss 0.0764/1.1293 MCC 0.1540 BA 0.5737 F1 0.5973 | 20s (tunggu 0s) 1179 img/s VRAM 569MiB 77C sabar 1
+[mobilenetv4_conv_s|ir|f4] ep 07/30 lr 2.69e-04 loss 0.0708/0.8646 MCC 0.3194 BA 0.6593 F1 0.6544 | 20s (tunggu 0s) 1154 img/s VRAM 569MiB 77C sabar 2
+[mobilenetv4_conv_s|ir|f4] ep 08/30 lr 2.59e-04 loss 0.0689/1.3749 MCC 0.0879 BA 0.5426 F1 0.5630 | 20s (tunggu 0s) 1154 img/s VRAM 569MiB 77C sabar 3
+[mobilenetv4_conv_s|ir|f4] ep 09/30 lr 2.47e-04 loss 0.0652/1.2511 MCC 0.1209 BA 0.5591 F1 0.5734 | 20s (tunggu 0s) 1176 img/s VRAM 569MiB 77C sabar 4
+[mobilenetv4_conv_s|ir|f4] ep 10/30 lr 2.34e-04 loss 0.0589/1.5673 MCC 0.0074 BA 0.5033 F1 0.5529 | 20s (tunggu 0s) 1161 img/s VRAM 569MiB 77C sabar 5
+[mobilenetv4_conv_s|ir|f4] SELESAI: epoch terbaik 5 (MCC val 0.4070), MCC uji 0.0826, 3.4 menit
+[cache] rgb_degradasi: salin 2.90 GB dari Drive ...
+[cache] rgb_degradasi: dekode 34614 PNG (2 thread) ...
+[cache] rgb_degradasi: siap; salin 78s, hash 14s, dekode 70s
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 01/30 lr 3.00e-04 loss 1.1708/1.3871 MCC 0.1272 BA 0.5456 F1 0.2953 | 26s (tunggu 1s) 1002 img/s VRAM 613MiB 74C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 02/30 lr 2.99e-04 loss 0.2472/0.9538 MCC 0.1909 BA 0.5907 F1 0.4835 | 22s (tunggu 0s) 1084 img/s VRAM 612MiB 79C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 03/30 lr 2.97e-04 loss 0.1934/1.0012 MCC 0.1255 BA 0.5612 F1 0.4632 | 23s (tunggu 0s) 1010 img/s VRAM 612MiB 80C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 04/30 lr 2.92e-04 loss 0.1691/1.0530 MCC 0.0845 BA 0.5420 F1 0.4574 | 23s (tunggu 0s) 1050 img/s VRAM 612MiB 79C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 05/30 lr 2.86e-04 loss 0.1532/1.2242 MCC 0.1252 BA 0.5625 F1 0.4862 | 22s (tunggu 0s) 1067 img/s VRAM 612MiB 76C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 06/30 lr 2.79e-04 loss 0.1448/1.1074 MCC 0.1885 BA 0.5953 F1 0.5421 | 23s (tunggu 0s) 1022 img/s VRAM 612MiB 78C sabar 4
+[mobilenetv4_conv_s|rgb_degradasi|f0] ep 07/30 lr 2.69e-04 loss 0.1358/1.0237 MCC 0.1537 BA 0.5772 F1 0.5127 | 22s (tunggu 0s) 1063 img/s VRAM 612MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_degradasi|f0] SELESAI: epoch terbaik 2 (MCC val 0.1909), MCC uji 0.2111, 2.8 menit
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 01/30 lr 3.00e-04 loss 1.2025/0.9362 MCC 0.2703 BA 0.6555 F1 0.4775 | 24s (tunggu 0s) 1025 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 02/30 lr 2.99e-04 loss 0.2204/0.7276 MCC 0.3008 BA 0.6621 F1 0.4854 | 22s (tunggu 0s) 1056 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 03/30 lr 2.97e-04 loss 0.1486/0.8732 MCC 0.1887 BA 0.5998 F1 0.3991 | 22s (tunggu 0s) 1062 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 04/30 lr 2.92e-04 loss 0.1242/0.9950 MCC 0.2733 BA 0.6571 F1 0.4789 | 22s (tunggu 0s) 1045 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 05/30 lr 2.86e-04 loss 0.1015/1.1566 MCC 0.2999 BA 0.6460 F1 0.4610 | 22s (tunggu 0s) 1040 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 06/30 lr 2.79e-04 loss 0.0962/0.9734 MCC 0.3494 BA 0.6885 F1 0.5206 | 22s (tunggu 0s) 1073 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 07/30 lr 2.69e-04 loss 0.0874/1.1530 MCC 0.2385 BA 0.6217 F1 0.4265 | 23s (tunggu 0s) 1004 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 08/30 lr 2.59e-04 loss 0.0783/1.2025 MCC 0.1704 BA 0.5959 F1 0.4281 | 22s (tunggu 0s) 1054 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 09/30 lr 2.47e-04 loss 0.0742/1.0885 MCC 0.1973 BA 0.6154 F1 0.4390 | 23s (tunggu 0s) 1009 img/s VRAM 612MiB 78C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 10/30 lr 2.34e-04 loss 0.0705/1.1142 MCC 0.1572 BA 0.5920 F1 0.4162 | 22s (tunggu 0s) 1053 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_degradasi|f1] ep 11/30 lr 2.20e-04 loss 0.0686/0.9189 MCC 0.2691 BA 0.6457 F1 0.4635 | 22s (tunggu 0s) 1051 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_degradasi|f1] SELESAI: epoch terbaik 6 (MCC val 0.3494), MCC uji -0.1956, 4.1 menit
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 01/30 lr 3.00e-04 loss 1.1408/1.3385 MCC -0.0301 BA 0.4867 F1 0.2400 | 21s (tunggu 0s) 1035 img/s VRAM 614MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 02/30 lr 2.99e-04 loss 0.1918/1.1919 MCC 0.0163 BA 0.5062 F1 0.2132 | 20s (tunggu 0s) 1076 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 03/30 lr 2.97e-04 loss 0.1392/0.8766 MCC 0.1967 BA 0.5955 F1 0.4422 | 21s (tunggu 0s) 1018 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 04/30 lr 2.92e-04 loss 0.1193/1.2157 MCC 0.0834 BA 0.5355 F1 0.3043 | 20s (tunggu 0s) 1077 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 05/30 lr 2.86e-04 loss 0.0990/1.3431 MCC -0.0100 BA 0.4949 F1 0.3276 | 21s (tunggu 0s) 1044 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 06/30 lr 2.79e-04 loss 0.0937/1.2746 MCC -0.0107 BA 0.4957 F1 0.2099 | 20s (tunggu 0s) 1079 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 07/30 lr 2.69e-04 loss 0.0856/1.5429 MCC 0.0299 BA 0.5152 F1 0.3565 | 21s (tunggu 0s) 1031 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_degradasi|f2] ep 08/30 lr 2.59e-04 loss 0.0794/1.3289 MCC 0.0166 BA 0.5076 F1 0.2912 | 20s (tunggu 0s) 1092 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_degradasi|f2] SELESAI: epoch terbaik 3 (MCC val 0.1967), MCC uji 0.3461, 2.8 menit
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 01/30 lr 3.00e-04 loss 1.1242/1.0711 MCC 0.0927 BA 0.5377 F1 0.2977 | 22s (tunggu 0s) 1067 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 02/30 lr 2.99e-04 loss 0.2211/1.2969 MCC -0.0039 BA 0.4986 F1 0.1912 | 23s (tunggu 0s) 1063 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 03/30 lr 2.97e-04 loss 0.1649/1.7864 MCC -0.1006 BA 0.4565 F1 0.1856 | 22s (tunggu 0s) 1061 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 04/30 lr 2.92e-04 loss 0.1421/0.9639 MCC 0.1000 BA 0.5451 F1 0.3459 | 22s (tunggu 0s) 1045 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 05/30 lr 2.86e-04 loss 0.1276/1.3650 MCC -0.0398 BA 0.4818 F1 0.2551 | 23s (tunggu 0s) 1035 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 06/30 lr 2.79e-04 loss 0.1213/1.6680 MCC -0.1389 BA 0.4310 F1 0.2330 | 23s (tunggu 0s) 1038 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 07/30 lr 2.69e-04 loss 0.1117/1.9497 MCC -0.1192 BA 0.4441 F1 0.2111 | 22s (tunggu 0s) 1065 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 08/30 lr 2.59e-04 loss 0.1050/1.5107 MCC -0.0962 BA 0.4554 F1 0.2217 | 22s (tunggu 0s) 1047 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_degradasi|f3] ep 09/30 lr 2.47e-04 loss 0.1008/1.8000 MCC -0.1991 BA 0.3993 F1 0.2067 | 23s (tunggu 0s) 1041 img/s VRAM 612MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_degradasi|f3] SELESAI: epoch terbaik 4 (MCC val 0.1000), MCC uji -0.0556, 3.4 menit
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 01/30 lr 3.00e-04 loss 1.0666/1.9130 MCC -0.1425 BA 0.4347 F1 0.2681 | 23s (tunggu 0s) 1060 img/s VRAM 614MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 02/30 lr 2.99e-04 loss 0.1929/1.6287 MCC -0.0308 BA 0.4868 F1 0.2910 | 22s (tunggu 0s) 1086 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 03/30 lr 2.97e-04 loss 0.1434/2.1323 MCC -0.1143 BA 0.4446 F1 0.3360 | 23s (tunggu 0s) 1037 img/s VRAM 613MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 04/30 lr 2.92e-04 loss 0.1253/2.3804 MCC 0.0046 BA 0.5019 F1 0.3013 | 22s (tunggu 0s) 1071 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 05/30 lr 2.86e-04 loss 0.1100/2.7615 MCC -0.0221 BA 0.4905 F1 0.3017 | 22s (tunggu 0s) 1047 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 06/30 lr 2.79e-04 loss 0.1038/3.4618 MCC -0.0215 BA 0.4905 F1 0.3171 | 22s (tunggu 0s) 1080 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 07/30 lr 2.69e-04 loss 0.0956/2.9528 MCC 0.0188 BA 0.5078 F1 0.3073 | 22s (tunggu 0s) 1053 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 08/30 lr 2.59e-04 loss 0.0885/2.8880 MCC -0.1147 BA 0.4527 F1 0.2185 | 23s (tunggu 0s) 1052 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 09/30 lr 2.47e-04 loss 0.0847/4.2750 MCC -0.0262 BA 0.4891 F1 0.2756 | 22s (tunggu 0s) 1052 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 10/30 lr 2.34e-04 loss 0.0788/4.7864 MCC 0.0835 BA 0.5333 F1 0.3225 | 22s (tunggu 0s) 1040 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 11/30 lr 2.20e-04 loss 0.0755/4.2882 MCC -0.0441 BA 0.4793 F1 0.3487 | 22s (tunggu 0s) 1083 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 12/30 lr 2.06e-04 loss 0.0777/4.4063 MCC 0.0460 BA 0.5188 F1 0.3127 | 23s (tunggu 0s) 1041 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 13/30 lr 1.90e-04 loss 0.0775/3.2396 MCC -0.1504 BA 0.4424 F1 0.1617 | 22s (tunggu 0s) 1062 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 14/30 lr 1.74e-04 loss 0.0662/3.3016 MCC -0.1946 BA 0.4214 F1 0.1587 | 23s (tunggu 0s) 1040 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_degradasi|f4] ep 15/30 lr 1.58e-04 loss 0.0716/3.3234 MCC -0.1946 BA 0.4199 F1 0.1681 | 22s (tunggu 0s) 1054 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_degradasi|f4] SELESAI: epoch terbaik 10 (MCC val 0.0835), MCC uji 0.2289, 5.6 menit
+[cache] rgb_clahe: salin 3.33 GB dari Drive ...
+[cache] rgb_clahe: dekode 34614 PNG (2 thread) ...
+[cache] rgb_clahe: siap; salin 82s, hash 18s, dekode 81s
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 01/30 lr 3.00e-04 loss 1.1304/0.9732 MCC 0.1282 BA 0.5609 F1 0.4449 | 25s (tunggu 1s) 1029 img/s VRAM 614MiB 74C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 02/30 lr 2.99e-04 loss 0.2542/1.2454 MCC 0.0843 BA 0.5413 F1 0.4435 | 22s (tunggu 0s) 1071 img/s VRAM 613MiB 79C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 03/30 lr 2.97e-04 loss 0.1944/1.9979 MCC -0.0151 BA 0.4945 F1 0.2116 | 23s (tunggu 0s) 1045 img/s VRAM 613MiB 80C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 04/30 lr 2.92e-04 loss 0.1689/1.1797 MCC 0.1036 BA 0.5510 F1 0.4593 | 22s (tunggu 0s) 1077 img/s VRAM 613MiB 79C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 05/30 lr 2.86e-04 loss 0.1514/1.2402 MCC 0.1214 BA 0.5596 F1 0.4670 | 23s (tunggu 0s) 1039 img/s VRAM 613MiB 76C sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 06/30 lr 2.79e-04 loss 0.1462/1.0074 MCC 0.1289 BA 0.5639 F1 0.4821 | 22s (tunggu 0s) 1079 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 07/30 lr 2.69e-04 loss 0.1359/1.4414 MCC 0.1156 BA 0.5572 F1 0.4710 | 23s (tunggu 0s) 1015 img/s VRAM 613MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 08/30 lr 2.59e-04 loss 0.1342/1.1310 MCC 0.2241 BA 0.6089 F1 0.5212 | 23s (tunggu 0s) 1069 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 09/30 lr 2.47e-04 loss 0.1277/1.7745 MCC 0.0086 BA 0.5043 F1 0.4085 | 22s (tunggu 0s) 1057 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 10/30 lr 2.34e-04 loss 0.1194/1.6783 MCC 0.0282 BA 0.5132 F1 0.3717 | 23s (tunggu 0s) 1039 img/s VRAM 613MiB 78C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 11/30 lr 2.20e-04 loss 0.1131/1.2367 MCC 0.1810 BA 0.5917 F1 0.5591 | 22s (tunggu 0s) 1070 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 12/30 lr 2.06e-04 loss 0.1145/1.1367 MCC 0.2949 BA 0.6496 F1 0.6117 | 23s (tunggu 0s) 1034 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 13/30 lr 1.90e-04 loss 0.1075/1.2834 MCC 0.0761 BA 0.5375 F1 0.4438 | 22s (tunggu 0s) 1079 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 14/30 lr 1.74e-04 loss 0.1024/1.6349 MCC 0.1186 BA 0.5602 F1 0.5203 | 23s (tunggu 0s) 1020 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 15/30 lr 1.58e-04 loss 0.0973/1.2040 MCC 0.1579 BA 0.5788 F1 0.5058 | 23s (tunggu 0s) 1055 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 16/30 lr 1.42e-04 loss 0.0909/1.2047 MCC 0.0318 BA 0.5157 F1 0.4202 | 22s (tunggu 0s) 1057 img/s VRAM 613MiB 78C sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f0] ep 17/30 lr 1.26e-04 loss 0.0914/1.6662 MCC -0.0278 BA 0.4861 F1 0.4057 | 23s (tunggu 0s) 1021 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_clahe|f0] SELESAI: epoch terbaik 12 (MCC val 0.2949), MCC uji 0.2321, 6.5 menit
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 01/30 lr 3.00e-04 loss 1.1461/0.8073 MCC 0.0976 BA 0.5562 F1 0.3656 | 24s (tunggu 0s) 998 img/s VRAM 614MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 02/30 lr 2.99e-04 loss 0.2163/0.8273 MCC 0.2094 BA 0.6203 F1 0.4372 | 21s (tunggu 0s) 1090 img/s VRAM 613MiB *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 03/30 lr 2.97e-04 loss 0.1476/1.1024 MCC 0.0328 BA 0.5184 F1 0.3648 | 22s (tunggu 0s) 1026 img/s VRAM 613MiB sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 04/30 lr 2.92e-04 loss 0.1195/1.3663 MCC 0.0730 BA 0.5425 F1 0.3564 | 22s (tunggu 0s) 1079 img/s VRAM 613MiB sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 05/30 lr 2.86e-04 loss 0.1031/1.4232 MCC 0.1348 BA 0.5735 F1 0.3695 | 22s (tunggu 0s) 1043 img/s VRAM 613MiB sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 06/30 lr 2.79e-04 loss 0.0956/1.6777 MCC -0.0361 BA 0.4790 F1 0.3166 | 22s (tunggu 0s) 1056 img/s VRAM 613MiB sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f1] ep 07/30 lr 2.69e-04 loss 0.0833/1.2222 MCC 0.1093 BA 0.5633 F1 0.3760 | 22s (tunggu 0s) 1061 img/s VRAM 613MiB sabar 5
+[mobilenetv4_conv_s|rgb_clahe|f1] SELESAI: epoch terbaik 2 (MCC val 0.2094), MCC uji -0.0007, 2.6 menit
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 01/30 lr 3.00e-04 loss 1.1482/1.2003 MCC -0.0575 BA 0.4747 F1 0.2187 | 21s (tunggu 0s) 1037 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 02/30 lr 2.99e-04 loss 0.2053/1.1812 MCC 0.0417 BA 0.5198 F1 0.3247 | 21s (tunggu 0s) 1074 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 03/30 lr 2.97e-04 loss 0.1426/1.5989 MCC -0.0799 BA 0.4593 F1 0.2820 | 21s (tunggu 0s) 1022 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 04/30 lr 2.92e-04 loss 0.1233/1.3349 MCC -0.0076 BA 0.4964 F1 0.2891 | 20s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 05/30 lr 2.86e-04 loss 0.1115/1.2524 MCC 0.1365 BA 0.5655 F1 0.3952 | 21s (tunggu 0s) 1041 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 06/30 lr 2.79e-04 loss 0.1000/2.3438 MCC -0.1139 BA 0.4466 F1 0.2087 | 20s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 07/30 lr 2.69e-04 loss 0.0976/2.5506 MCC -0.0750 BA 0.4671 F1 0.2037 | 21s (tunggu 0s) 1039 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 08/30 lr 2.59e-04 loss 0.0883/2.5110 MCC -0.1859 BA 0.4045 F1 0.2199 | 20s (tunggu 0s) 1069 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 09/30 lr 2.47e-04 loss 0.0848/2.4594 MCC -0.1687 BA 0.4287 F1 0.1219 | 21s (tunggu 0s) 1043 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f2] ep 10/30 lr 2.34e-04 loss 0.0796/2.2262 MCC 0.0640 BA 0.5290 F1 0.3174 | 20s (tunggu 0s) 1079 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_clahe|f2] SELESAI: epoch terbaik 5 (MCC val 0.1365), MCC uji 0.3249, 3.5 menit
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 01/30 lr 3.00e-04 loss 1.1231/1.1112 MCC 0.0831 BA 0.5310 F1 0.2588 | 22s (tunggu 0s) 1053 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 02/30 lr 2.99e-04 loss 0.2269/1.2132 MCC 0.1443 BA 0.5476 F1 0.2591 | 22s (tunggu 0s) 1052 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 03/30 lr 2.97e-04 loss 0.1649/1.7896 MCC -0.0246 BA 0.4905 F1 0.1959 | 22s (tunggu 0s) 1068 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 04/30 lr 2.92e-04 loss 0.1436/1.3363 MCC 0.0697 BA 0.5256 F1 0.2432 | 23s (tunggu 0s) 1034 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 05/30 lr 2.86e-04 loss 0.1317/2.2444 MCC -0.0804 BA 0.4704 F1 0.1410 | 22s (tunggu 0s) 1069 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 06/30 lr 2.79e-04 loss 0.1159/2.1474 MCC 0.0005 BA 0.5002 F1 0.2201 | 23s (tunggu 0s) 1035 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f3] ep 07/30 lr 2.69e-04 loss 0.1083/2.4824 MCC -0.0458 BA 0.4795 F1 0.2403 | 23s (tunggu 0s) 1066 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_clahe|f3] SELESAI: epoch terbaik 2 (MCC val 0.1443), MCC uji 0.1841, 2.6 menit
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 01/30 lr 3.00e-04 loss 1.0912/1.5708 MCC -0.0716 BA 0.4677 F1 0.2986 | 22s (tunggu 0s) 1051 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 02/30 lr 2.99e-04 loss 0.2073/2.0184 MCC -0.0758 BA 0.4681 F1 0.2535 | 22s (tunggu 0s) 1063 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 03/30 lr 2.97e-04 loss 0.1492/2.2868 MCC -0.1980 BA 0.4011 F1 0.3349 | 22s (tunggu 0s) 1088 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 04/30 lr 2.92e-04 loss 0.1228/2.3296 MCC -0.1924 BA 0.4065 F1 0.2925 | 22s (tunggu 0s) 1075 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 05/30 lr 2.86e-04 loss 0.1115/2.9418 MCC -0.2564 BA 0.3835 F1 0.1916 | 22s (tunggu 0s) 1065 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_clahe|f4] ep 06/30 lr 2.79e-04 loss 0.1083/3.0063 MCC -0.0931 BA 0.4562 F1 0.3197 | 22s (tunggu 0s) 1082 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_clahe|f4] SELESAI: epoch terbaik 1 (MCC val -0.0716), MCC uji 0.3126, 2.2 menit
+[cache] rgb_zerodce: salin 4.37 GB dari Drive ...
+[cache] rgb_zerodce: dekode 34614 PNG (2 thread) ...
+[cache] rgb_zerodce: siap; salin 116s, hash 24s, dekode 78s
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 01/30 lr 3.00e-04 loss 1.2089/1.3880 MCC 0.1254 BA 0.5578 F1 0.4222 | 26s (tunggu 1s) 1025 img/s VRAM 614MiB 72C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 02/30 lr 2.99e-04 loss 0.2479/1.4923 MCC 0.1421 BA 0.5620 F1 0.3998 | 22s (tunggu 0s) 1094 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 03/30 lr 2.97e-04 loss 0.1902/1.2817 MCC 0.1697 BA 0.5652 F1 0.3524 | 22s (tunggu 0s) 1047 img/s VRAM 613MiB 81C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 04/30 lr 2.92e-04 loss 0.1666/1.2284 MCC 0.0521 BA 0.5251 F1 0.4087 | 22s (tunggu 0s) 1080 img/s VRAM 613MiB 80C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 05/30 lr 2.86e-04 loss 0.1468/1.1834 MCC 0.1065 BA 0.5515 F1 0.4457 | 22s (tunggu 0s) 1051 img/s VRAM 613MiB 76C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 06/30 lr 2.79e-04 loss 0.1335/1.5013 MCC 0.0631 BA 0.5295 F1 0.3926 | 22s (tunggu 0s) 1085 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 07/30 lr 2.69e-04 loss 0.1283/2.2952 MCC 0.0420 BA 0.5202 F1 0.4013 | 22s (tunggu 0s) 1080 img/s VRAM 613MiB 78C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 08/30 lr 2.59e-04 loss 0.1228/1.9939 MCC 0.1825 BA 0.5787 F1 0.4188 | 22s (tunggu 0s) 1064 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 09/30 lr 2.47e-04 loss 0.1123/2.1521 MCC 0.0363 BA 0.5174 F1 0.3946 | 22s (tunggu 0s) 1059 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 10/30 lr 2.34e-04 loss 0.1120/2.2498 MCC 0.2255 BA 0.5915 F1 0.4142 | 22s (tunggu 0s) 1051 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 11/30 lr 2.20e-04 loss 0.1046/2.3688 MCC 0.1467 BA 0.5533 F1 0.3132 | 22s (tunggu 0s) 1089 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 12/30 lr 2.06e-04 loss 0.1002/2.9251 MCC 0.0562 BA 0.5258 F1 0.3758 | 22s (tunggu 0s) 1064 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 13/30 lr 1.90e-04 loss 0.0968/1.4911 MCC 0.0155 BA 0.5075 F1 0.3871 | 22s (tunggu 0s) 1096 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 14/30 lr 1.74e-04 loss 0.0937/1.7726 MCC 0.0543 BA 0.5265 F1 0.4206 | 22s (tunggu 0s) 1057 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f0] ep 15/30 lr 1.58e-04 loss 0.0892/3.2594 MCC -0.0031 BA 0.4985 F1 0.3791 | 22s (tunggu 0s) 1067 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_zerodce|f0] SELESAI: epoch terbaik 10 (MCC val 0.2255), MCC uji -0.2120, 5.6 menit
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 01/30 lr 3.00e-04 loss 1.1659/0.8114 MCC 0.1520 BA 0.5877 F1 0.4017 | 23s (tunggu 0s) 1042 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 02/30 lr 2.99e-04 loss 0.1988/0.6777 MCC 0.3032 BA 0.6411 F1 0.4518 | 21s (tunggu 0s) 1094 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 03/30 lr 2.97e-04 loss 0.1444/0.7620 MCC 0.2374 BA 0.6310 F1 0.4455 | 22s (tunggu 0s) 1054 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 04/30 lr 2.92e-04 loss 0.1171/0.8305 MCC 0.2583 BA 0.6310 F1 0.4397 | 21s (tunggu 0s) 1093 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 05/30 lr 2.86e-04 loss 0.0998/0.9226 MCC 0.3037 BA 0.6228 F1 0.4122 | 22s (tunggu 0s) 1048 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 06/30 lr 2.79e-04 loss 0.0926/1.0140 MCC 0.2194 BA 0.6120 F1 0.4121 | 21s (tunggu 0s) 1089 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 07/30 lr 2.69e-04 loss 0.0872/0.7974 MCC 0.3233 BA 0.6741 F1 0.5015 | 22s (tunggu 0s) 1040 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 08/30 lr 2.59e-04 loss 0.0796/0.9426 MCC 0.1892 BA 0.6073 F1 0.4196 | 22s (tunggu 0s) 1081 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 09/30 lr 2.47e-04 loss 0.0761/1.0353 MCC 0.1931 BA 0.6103 F1 0.4247 | 22s (tunggu 0s) 1052 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 10/30 lr 2.34e-04 loss 0.0698/1.0443 MCC 0.2232 BA 0.6291 F1 0.4540 | 22s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 11/30 lr 2.20e-04 loss 0.0638/1.0580 MCC 0.2050 BA 0.6142 F1 0.4254 | 22s (tunggu 0s) 1068 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f1] ep 12/30 lr 2.06e-04 loss 0.0625/1.6699 MCC 0.1129 BA 0.5632 F1 0.4017 | 22s (tunggu 0s) 1056 img/s VRAM 612MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_zerodce|f1] SELESAI: epoch terbaik 7 (MCC val 0.3233), MCC uji 0.0236, 4.4 menit
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 01/30 lr 3.00e-04 loss 1.1565/1.4081 MCC -0.1158 BA 0.4433 F1 0.2313 | 21s (tunggu 0s) 1069 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 02/30 lr 2.99e-04 loss 0.1803/1.3294 MCC -0.0722 BA 0.4671 F1 0.2240 | 20s (tunggu 0s) 1063 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 03/30 lr 2.97e-04 loss 0.1374/1.2063 MCC -0.0365 BA 0.4815 F1 0.3081 | 21s (tunggu 0s) 1058 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 04/30 lr 2.92e-04 loss 0.1193/1.2422 MCC -0.0253 BA 0.4884 F1 0.2587 | 21s (tunggu 0s) 1029 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 05/30 lr 2.86e-04 loss 0.1045/1.0659 MCC 0.1006 BA 0.5502 F1 0.3903 | 21s (tunggu 0s) 1075 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 06/30 lr 2.79e-04 loss 0.0946/1.7159 MCC -0.0309 BA 0.4836 F1 0.3552 | 21s (tunggu 0s) 1059 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 07/30 lr 2.69e-04 loss 0.0871/2.1488 MCC -0.1010 BA 0.4547 F1 0.1955 | 21s (tunggu 0s) 1072 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 08/30 lr 2.59e-04 loss 0.0818/2.3936 MCC -0.1454 BA 0.4272 F1 0.2260 | 21s (tunggu 0s) 1039 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 09/30 lr 2.47e-04 loss 0.0757/2.0209 MCC -0.0476 BA 0.4824 F1 0.1602 | 20s (tunggu 0s) 1080 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f2] ep 10/30 lr 2.34e-04 loss 0.0736/3.0527 MCC -0.0502 BA 0.4851 F1 0.1023 | 21s (tunggu 0s) 1019 img/s VRAM 612MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_zerodce|f2] SELESAI: epoch terbaik 5 (MCC val 0.1006), MCC uji 0.2076, 3.5 menit
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 01/30 lr 3.00e-04 loss 1.1975/1.1246 MCC -0.0080 BA 0.4960 F1 0.3308 | 23s (tunggu 0s) 1025 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 02/30 lr 2.99e-04 loss 0.2175/1.1484 MCC 0.0723 BA 0.5257 F1 0.2344 | 22s (tunggu 0s) 1081 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 03/30 lr 2.97e-04 loss 0.1682/1.3958 MCC -0.0677 BA 0.4726 F1 0.1824 | 23s (tunggu 0s) 1022 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 04/30 lr 2.92e-04 loss 0.1434/0.9900 MCC 0.0475 BA 0.5238 F1 0.3643 | 22s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 05/30 lr 2.86e-04 loss 0.1268/2.3555 MCC -0.1116 BA 0.4541 F1 0.1568 | 22s (tunggu 0s) 1046 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 06/30 lr 2.79e-04 loss 0.1184/1.7471 MCC -0.0566 BA 0.4723 F1 0.2806 | 22s (tunggu 0s) 1051 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f3] ep 07/30 lr 2.69e-04 loss 0.1129/1.7379 MCC 0.0469 BA 0.5194 F1 0.2720 | 22s (tunggu 0s) 1072 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_zerodce|f3] SELESAI: epoch terbaik 2 (MCC val 0.0723), MCC uji 0.0486, 2.6 menit
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 01/30 lr 3.00e-04 loss 1.1588/2.2112 MCC -0.2485 BA 0.3766 F1 0.2937 | 23s (tunggu 0s) 1043 img/s VRAM 614MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 02/30 lr 2.99e-04 loss 0.1827/2.3958 MCC -0.1911 BA 0.4049 F1 0.3305 | 23s (tunggu 0s) 1020 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 03/30 lr 2.97e-04 loss 0.1368/2.2874 MCC -0.1332 BA 0.4342 F1 0.3489 | 22s (tunggu 0s) 1050 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 04/30 lr 2.92e-04 loss 0.1162/3.3230 MCC -0.0146 BA 0.4936 F1 0.3143 | 24s (tunggu 0s) 988 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 05/30 lr 2.86e-04 loss 0.1036/3.5950 MCC -0.0206 BA 0.4907 F1 0.3325 | 23s (tunggu 0s) 1028 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 06/30 lr 2.79e-04 loss 0.0970/4.9712 MCC -0.0668 BA 0.4711 F1 0.2758 | 22s (tunggu 0s) 1041 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 07/30 lr 2.69e-04 loss 0.0906/5.1549 MCC -0.0175 BA 0.4942 F1 0.1855 | 23s (tunggu 0s) 1015 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 08/30 lr 2.59e-04 loss 0.0849/3.5079 MCC -0.0655 BA 0.4720 F1 0.2685 | 22s (tunggu 0s) 1057 img/s VRAM 613MiB 78C sabar 4
+[mobilenetv4_conv_s|rgb_zerodce|f4] ep 09/30 lr 2.47e-04 loss 0.0815/3.6347 MCC -0.0258 BA 0.4894 F1 0.2707 | 23s (tunggu 0s) 1022 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_zerodce|f4] SELESAI: epoch terbaik 4 (MCC val -0.0146), MCC uji 0.0550, 3.5 menit
+[cache] rgb_sci: salin 4.27 GB dari Drive ...
+[cache] rgb_sci: dekode 34614 PNG (2 thread) ...
+[cache] rgb_sci: siap; salin 84s, hash 25s, dekode 80s
+[mobilenetv4_conv_s|rgb_sci|f0] ep 01/30 lr 3.00e-04 loss 1.1907/1.3101 MCC 0.0836 BA 0.5306 F1 0.2767 | 26s (tunggu 1s) 1001 img/s VRAM 613MiB 73C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f0] ep 02/30 lr 2.99e-04 loss 0.2444/1.4883 MCC 0.0806 BA 0.5244 F1 0.2062 | 22s (tunggu 0s) 1055 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f0] ep 03/30 lr 2.97e-04 loss 0.1905/1.4669 MCC 0.0909 BA 0.5275 F1 0.2113 | 23s (tunggu 0s) 1018 img/s VRAM 612MiB 80C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f0] ep 04/30 lr 2.92e-04 loss 0.1733/1.2820 MCC 0.0429 BA 0.5168 F1 0.2820 | 23s (tunggu 0s) 1032 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f0] ep 05/30 lr 2.86e-04 loss 0.1572/1.2834 MCC 0.0927 BA 0.5416 F1 0.3839 | 23s (tunggu 0s) 1021 img/s VRAM 612MiB 76C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f0] ep 06/30 lr 2.79e-04 loss 0.1420/1.7123 MCC 0.0116 BA 0.5050 F1 0.3127 | 23s (tunggu 0s) 1065 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f0] ep 07/30 lr 2.69e-04 loss 0.1361/1.4982 MCC 0.1256 BA 0.5552 F1 0.3933 | 22s (tunggu 0s) 1051 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f0] ep 08/30 lr 2.59e-04 loss 0.1381/1.2734 MCC 0.0847 BA 0.5416 F1 0.4458 | 23s (tunggu 0s) 1039 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f0] ep 09/30 lr 2.47e-04 loss 0.1279/2.0874 MCC -0.0251 BA 0.4886 F1 0.3159 | 22s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f0] ep 10/30 lr 2.34e-04 loss 0.1176/1.5680 MCC 0.0072 BA 0.5035 F1 0.3969 | 23s (tunggu 0s) 1024 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f0] ep 11/30 lr 2.20e-04 loss 0.1174/1.4178 MCC -0.0239 BA 0.4883 F1 0.3768 | 23s (tunggu 0s) 1062 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_sci|f0] ep 12/30 lr 2.06e-04 loss 0.1110/2.1344 MCC -0.0101 BA 0.4952 F1 0.3602 | 24s (tunggu 0s) 981 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_sci|f0] SELESAI: epoch terbaik 7 (MCC val 0.1256), MCC uji 0.3029, 4.7 menit
+[mobilenetv4_conv_s|rgb_sci|f1] ep 01/30 lr 3.00e-04 loss 1.1680/0.7854 MCC 0.2004 BA 0.5972 F1 0.3834 | 24s (tunggu 0s) 996 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f1] ep 02/30 lr 2.99e-04 loss 0.2168/0.9424 MCC 0.0956 BA 0.5521 F1 0.3415 | 23s (tunggu 0s) 1016 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f1] ep 03/30 lr 2.97e-04 loss 0.1542/0.7487 MCC 0.2418 BA 0.6137 F1 0.4069 | 22s (tunggu 0s) 1053 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f1] ep 04/30 lr 2.92e-04 loss 0.1281/1.1037 MCC 0.2416 BA 0.6252 F1 0.4327 | 23s (tunggu 0s) 1001 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f1] ep 05/30 lr 2.86e-04 loss 0.1112/1.0428 MCC 0.2607 BA 0.6255 F1 0.4280 | 22s (tunggu 0s) 1056 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f1] ep 06/30 lr 2.79e-04 loss 0.0973/1.0069 MCC 0.2797 BA 0.6376 F1 0.4482 | 23s (tunggu 0s) 1023 img/s VRAM 612MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f1] ep 07/30 lr 2.69e-04 loss 0.0893/1.2708 MCC 0.0451 BA 0.5241 F1 0.2965 | 23s (tunggu 0s) 1031 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f1] ep 08/30 lr 2.59e-04 loss 0.0802/1.1303 MCC 0.1126 BA 0.5613 F1 0.3532 | 22s (tunggu 0s) 1063 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f1] ep 09/30 lr 2.47e-04 loss 0.0793/1.0852 MCC 0.1401 BA 0.5820 F1 0.4029 | 23s (tunggu 0s) 1001 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f1] ep 10/30 lr 2.34e-04 loss 0.0718/1.1879 MCC 0.1240 BA 0.5709 F1 0.3795 | 23s (tunggu 0s) 1037 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_sci|f1] ep 11/30 lr 2.20e-04 loss 0.0673/2.0812 MCC -0.0832 BA 0.4535 F1 0.3124 | 23s (tunggu 0s) 1015 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_sci|f1] SELESAI: epoch terbaik 6 (MCC val 0.2797), MCC uji 0.0859, 4.2 menit
+[mobilenetv4_conv_s|rgb_sci|f2] ep 01/30 lr 3.00e-04 loss 1.1414/1.0161 MCC 0.0535 BA 0.5285 F1 0.4114 | 22s (tunggu 0s) 1002 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f2] ep 02/30 lr 2.99e-04 loss 0.1884/1.0889 MCC 0.0416 BA 0.5221 F1 0.3990 | 20s (tunggu 0s) 1064 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f2] ep 03/30 lr 2.97e-04 loss 0.1388/1.5491 MCC -0.1271 BA 0.4322 F1 0.3103 | 22s (tunggu 0s) 1006 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f2] ep 04/30 lr 2.92e-04 loss 0.1241/1.1513 MCC -0.0336 BA 0.4835 F1 0.2877 | 21s (tunggu 0s) 1057 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f2] ep 05/30 lr 2.86e-04 loss 0.1028/1.3369 MCC -0.0318 BA 0.4833 F1 0.3406 | 21s (tunggu 0s) 1028 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_sci|f2] ep 06/30 lr 2.79e-04 loss 0.0942/1.6031 MCC -0.1745 BA 0.4089 F1 0.2440 | 20s (tunggu 0s) 1068 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_sci|f2] SELESAI: epoch terbaik 1 (MCC val 0.0535), MCC uji 0.3465, 2.2 menit
+[mobilenetv4_conv_s|rgb_sci|f3] ep 01/30 lr 3.00e-04 loss 1.0894/1.3718 MCC -0.0589 BA 0.4707 F1 0.2885 | 23s (tunggu 0s) 1043 img/s VRAM 614MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f3] ep 02/30 lr 2.99e-04 loss 0.2152/1.3593 MCC -0.0943 BA 0.4529 F1 0.2659 | 23s (tunggu 0s) 1015 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f3] ep 03/30 lr 2.97e-04 loss 0.1605/1.6035 MCC -0.1107 BA 0.4468 F1 0.2308 | 22s (tunggu 0s) 1076 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f3] ep 04/30 lr 2.92e-04 loss 0.1420/1.2768 MCC -0.0589 BA 0.4697 F1 0.3140 | 23s (tunggu 0s) 1017 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f3] ep 05/30 lr 2.86e-04 loss 0.1265/1.7491 MCC -0.1552 BA 0.4232 F1 0.2195 | 23s (tunggu 0s) 1070 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f3] ep 06/30 lr 2.79e-04 loss 0.1131/1.7902 MCC -0.1353 BA 0.4331 F1 0.2329 | 22s (tunggu 0s) 1069 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f3] ep 07/30 lr 2.69e-04 loss 0.1076/1.9817 MCC -0.1520 BA 0.4283 F1 0.1920 | 23s (tunggu 0s) 1034 img/s VRAM 613MiB 78C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f3] ep 08/30 lr 2.59e-04 loss 0.1068/1.6008 MCC -0.0236 BA 0.4886 F1 0.2923 | 22s (tunggu 0s) 1081 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f3] ep 09/30 lr 2.47e-04 loss 0.1007/1.4243 MCC -0.0218 BA 0.4897 F1 0.2845 | 23s (tunggu 0s) 1029 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f3] ep 10/30 lr 2.34e-04 loss 0.0987/1.6604 MCC 0.0717 BA 0.5367 F1 0.3942 | 23s (tunggu 0s) 1046 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f3] ep 11/30 lr 2.20e-04 loss 0.0928/1.6937 MCC -0.0835 BA 0.4578 F1 0.2830 | 22s (tunggu 0s) 1057 img/s VRAM 613MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f3] ep 12/30 lr 2.06e-04 loss 0.0866/2.2590 MCC -0.1556 BA 0.4214 F1 0.2350 | 23s (tunggu 0s) 1037 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f3] ep 13/30 lr 1.90e-04 loss 0.0871/1.6701 MCC -0.1256 BA 0.4392 F1 0.2247 | 22s (tunggu 0s) 1077 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f3] ep 14/30 lr 1.74e-04 loss 0.0807/1.4553 MCC 0.0150 BA 0.5079 F1 0.3915 | 22s (tunggu 0s) 1045 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_sci|f3] ep 15/30 lr 1.58e-04 loss 0.0777/2.4298 MCC -0.2410 BA 0.3788 F1 0.1745 | 22s (tunggu 0s) 1081 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_sci|f3] SELESAI: epoch terbaik 10 (MCC val 0.0717), MCC uji 0.0897, 5.6 menit
+[mobilenetv4_conv_s|rgb_sci|f4] ep 01/30 lr 3.00e-04 loss 1.1056/1.4690 MCC -0.0952 BA 0.4548 F1 0.3260 | 23s (tunggu 0s) 1044 img/s VRAM 614MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f4] ep 02/30 lr 2.99e-04 loss 0.1943/1.9254 MCC -0.0879 BA 0.4588 F1 0.3195 | 22s (tunggu 0s) 1049 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f4] ep 03/30 lr 2.97e-04 loss 0.1475/1.7952 MCC -0.1903 BA 0.4056 F1 0.3247 | 22s (tunggu 0s) 1068 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f4] ep 04/30 lr 2.92e-04 loss 0.1208/2.2441 MCC -0.0647 BA 0.4695 F1 0.3372 | 22s (tunggu 0s) 1074 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f4] ep 05/30 lr 2.86e-04 loss 0.1074/3.3554 MCC -0.0649 BA 0.4730 F1 0.2546 | 23s (tunggu 0s) 1036 img/s VRAM 613MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f4] ep 06/30 lr 2.79e-04 loss 0.1040/3.5000 MCC -0.1134 BA 0.4445 F1 0.3485 | 22s (tunggu 0s) 1079 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f4] ep 07/30 lr 2.69e-04 loss 0.0958/3.5781 MCC 0.0562 BA 0.5246 F1 0.3581 | 22s (tunggu 0s) 1041 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_sci|f4] ep 08/30 lr 2.59e-04 loss 0.0891/3.2172 MCC -0.1600 BA 0.4217 F1 0.3212 | 23s (tunggu 0s) 1032 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_sci|f4] ep 09/30 lr 2.47e-04 loss 0.0845/2.8466 MCC -0.1581 BA 0.4215 F1 0.3436 | 23s (tunggu 0s) 1037 img/s VRAM 613MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_sci|f4] ep 10/30 lr 2.34e-04 loss 0.0781/2.6197 MCC -0.0083 BA 0.4963 F1 0.3356 | 23s (tunggu 0s) 1038 img/s VRAM 613MiB 78C sabar 3
+[mobilenetv4_conv_s|rgb_sci|f4] ep 11/30 lr 2.20e-04 loss 0.0791/3.2921 MCC -0.0264 BA 0.4878 F1 0.3476 | 22s (tunggu 0s) 1086 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_sci|f4] ep 12/30 lr 2.06e-04 loss 0.0722/1.8143 MCC -0.1032 BA 0.4485 F1 0.3846 | 23s (tunggu 0s) 1014 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_sci|f4] SELESAI: epoch terbaik 7 (MCC val 0.0562), MCC uji 0.1619, 4.5 menit
+[cache] rgb_ruas: salin 4.14 GB dari Drive ...
+[cache] rgb_ruas: dekode 34614 PNG (2 thread) ...
+[cache] rgb_ruas: siap; salin 91s, hash 24s, dekode 87s
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 01/30 lr 3.00e-04 loss 1.1148/1.4880 MCC 0.1254 BA 0.5514 F1 0.3553 | 26s (tunggu 1s) 977 img/s VRAM 614MiB 73C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 02/30 lr 2.99e-04 loss 0.2352/1.6051 MCC 0.1710 BA 0.5589 F1 0.3055 | 22s (tunggu 0s) 1087 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 03/30 lr 2.97e-04 loss 0.1890/1.2762 MCC 0.1260 BA 0.5591 F1 0.4347 | 23s (tunggu 0s) 1020 img/s VRAM 613MiB 81C sabar 1
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 04/30 lr 2.92e-04 loss 0.1637/1.2488 MCC 0.0776 BA 0.5368 F1 0.4120 | 23s (tunggu 0s) 1054 img/s VRAM 613MiB 78C sabar 2
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 05/30 lr 2.86e-04 loss 0.1505/1.7649 MCC 0.0850 BA 0.5377 F1 0.3729 | 22s (tunggu 0s) 1070 img/s VRAM 613MiB 76C sabar 3
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 06/30 lr 2.79e-04 loss 0.1384/1.3106 MCC 0.0461 BA 0.5216 F1 0.3823 | 22s (tunggu 0s) 1046 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_ruas|f0] ep 07/30 lr 2.69e-04 loss 0.1293/2.1462 MCC 0.0393 BA 0.5183 F1 0.3724 | 22s (tunggu 0s) 1081 img/s VRAM 613MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_ruas|f0] SELESAI: epoch terbaik 2 (MCC val 0.1710), MCC uji 0.3039, 2.7 menit
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 01/30 lr 3.00e-04 loss 1.2125/0.7315 MCC 0.3319 BA 0.6939 F1 0.5169 | 24s (tunggu 0s) 1042 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 02/30 lr 2.99e-04 loss 0.2051/0.9293 MCC 0.1628 BA 0.5945 F1 0.4222 | 22s (tunggu 0s) 1067 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 03/30 lr 2.97e-04 loss 0.1444/0.9047 MCC 0.1514 BA 0.5878 F1 0.4037 | 22s (tunggu 0s) 1066 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 04/30 lr 2.92e-04 loss 0.1200/1.1227 MCC 0.1172 BA 0.5686 F1 0.3905 | 22s (tunggu 0s) 1059 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 05/30 lr 2.86e-04 loss 0.1030/1.2557 MCC 0.0409 BA 0.5238 F1 0.3560 | 22s (tunggu 0s) 1041 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_ruas|f1] ep 06/30 lr 2.79e-04 loss 0.0957/1.2239 MCC 0.1299 BA 0.5736 F1 0.3794 | 22s (tunggu 0s) 1070 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_ruas|f1] SELESAI: epoch terbaik 1 (MCC val 0.3319), MCC uji 0.1214, 2.3 menit
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 01/30 lr 3.00e-04 loss 1.0369/1.7852 MCC -0.1261 BA 0.4429 F1 0.1820 | 21s (tunggu 0s) 1060 img/s VRAM 613MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 02/30 lr 2.99e-04 loss 0.1810/1.5056 MCC -0.0725 BA 0.4663 F1 0.2331 | 21s (tunggu 0s) 1037 img/s VRAM 612MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 03/30 lr 2.97e-04 loss 0.1343/1.9870 MCC -0.1993 BA 0.3993 F1 0.1966 | 21s (tunggu 0s) 1025 img/s VRAM 612MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 04/30 lr 2.92e-04 loss 0.1239/1.3761 MCC -0.0836 BA 0.4592 F1 0.2523 | 22s (tunggu 0s) 1033 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 05/30 lr 2.86e-04 loss 0.1072/1.6818 MCC -0.1817 BA 0.4044 F1 0.2490 | 21s (tunggu 0s) 1055 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 06/30 lr 2.79e-04 loss 0.0966/1.6793 MCC -0.0842 BA 0.4569 F1 0.2824 | 21s (tunggu 0s) 1047 img/s VRAM 612MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_ruas|f2] ep 07/30 lr 2.69e-04 loss 0.0907/2.8942 MCC -0.2919 BA 0.3486 F1 0.1609 | 21s (tunggu 0s) 1014 img/s VRAM 612MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_ruas|f2] SELESAI: epoch terbaik 2 (MCC val -0.0725), MCC uji 0.2274, 2.5 menit
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 01/30 lr 3.00e-04 loss 1.0434/1.0730 MCC 0.0632 BA 0.5257 F1 0.2762 | 23s (tunggu 0s) 1011 img/s VRAM 613MiB 78C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 02/30 lr 2.99e-04 loss 0.2160/1.1864 MCC -0.0159 BA 0.4929 F1 0.2592 | 23s (tunggu 0s) 1063 img/s VRAM 612MiB 78C sabar 1
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 03/30 lr 2.97e-04 loss 0.1679/1.4473 MCC -0.1509 BA 0.4244 F1 0.2313 | 22s (tunggu 0s) 1048 img/s VRAM 612MiB 77C sabar 2
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 04/30 lr 2.92e-04 loss 0.1530/1.2089 MCC -0.1285 BA 0.4341 F1 0.2659 | 23s (tunggu 0s) 1027 img/s VRAM 612MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 05/30 lr 2.86e-04 loss 0.1311/1.6997 MCC -0.1370 BA 0.4325 F1 0.2287 | 22s (tunggu 0s) 1063 img/s VRAM 612MiB 78C sabar 4
+[mobilenetv4_conv_s|rgb_ruas|f3] ep 06/30 lr 2.79e-04 loss 0.1202/1.8933 MCC -0.1878 BA 0.4054 F1 0.2115 | 23s (tunggu 0s) 1016 img/s VRAM 612MiB 78C sabar 5
+[mobilenetv4_conv_s|rgb_ruas|f3] SELESAI: epoch terbaik 1 (MCC val 0.0632), MCC uji 0.1342, 2.3 menit
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 01/30 lr 3.00e-04 loss 1.0368/1.4398 MCC -0.0140 BA 0.4942 F1 0.2817 | 23s (tunggu 0s) 1010 img/s VRAM 614MiB 77C *terbaik
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 02/30 lr 2.99e-04 loss 0.1882/1.7409 MCC -0.0717 BA 0.4680 F1 0.2915 | 22s (tunggu 0s) 1074 img/s VRAM 613MiB 77C sabar 1
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 03/30 lr 2.97e-04 loss 0.1390/2.2679 MCC -0.1129 BA 0.4516 F1 0.2409 | 23s (tunggu 0s) 1036 img/s VRAM 613MiB 78C sabar 2
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 04/30 lr 2.92e-04 loss 0.1202/2.3400 MCC -0.1463 BA 0.4367 F1 0.2263 | 23s (tunggu 0s) 1056 img/s VRAM 613MiB 77C sabar 3
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 05/30 lr 2.86e-04 loss 0.1061/3.6710 MCC -0.0388 BA 0.4877 F1 0.1573 | 22s (tunggu 0s) 1079 img/s VRAM 613MiB 77C sabar 4
+[mobilenetv4_conv_s|rgb_ruas|f4] ep 06/30 lr 2.79e-04 loss 0.1035/3.2859 MCC -0.0508 BA 0.4831 F1 0.1668 | 22s (tunggu 0s) 1045 img/s VRAM 613MiB 77C sabar 5
+[mobilenetv4_conv_s|rgb_ruas|f4] SELESAI: epoch terbaik 1 (MCC val -0.0140), MCC uji 0.2644, 2.3 menit
+[runner] mobilenetv4_conv_s: 30 proses dijalankan sesi ini, 7970s; status {'selesai': 30}
+Log disalin ke /content/drive/MyDrive/skripsi_uldd/hasil/mobilenetv4_conv_s/log_sesi_20261011-104335.txt
+Status mobilenetv4_conv_s: selesai 30
+fold                 0        1        2        3        4
+kondisi                                                   
+ir             selesai  selesai  selesai  selesai  selesai
+rgb_degradasi  selesai  selesai  selesai  selesai  selesai
+rgb_clahe      selesai  selesai  selesai  selesai  selesai
+rgb_zerodce    selesai  selesai  selesai  selesai  selesai
+rgb_sci        selesai  selesai  selesai  selesai  selesai
+rgb_ruas       selesai  selesai  selesai  selesai  selesai
+
+Median MCC uji per kondisi (proses selesai):
+               n_selesai  median_mcc_uji
+kondisi                                 
+ir                     5          0.3365
+rgb_degradasi          5          0.2111
+rgb_clahe              5          0.2321
+rgb_zerodce            5          0.0486
+rgb_sci                5          0.1619
+rgb_ruas               5          0.2274
+
+Catatan: angka ini hanya untuk pemantauan. Analisis statistik dilakukan di langkah berikutnya.
+
+======================================================================
+SELESAI tanpa galat
