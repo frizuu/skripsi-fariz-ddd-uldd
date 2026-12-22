@@ -1,0 +1,61 @@
+Uji Friedman dan Wilcoxon (n = 13 subjek, k = 18 konfigurasi, α = 0,05)
+========================================================================
+χ²F = 44,822; df = 17; p = < 0,001; W Kendall = 0,203 -> Tolak H0 (H3d)
+(Pers. 3.18 tanpa koreksi kembar: χ²F = 44,822; nilai kembar dalam subjek = 0)
+
+Tabel 3.21 rerata peringkat MCC (1 = terbaik)
+Kondisi citra             MobileNetV4-Conv-S          FastViT-T8     EfficientViT-M0
+IR                                      6,15                8,00                4,31
+RGB tanpa pengolahan                    9,08               11,38               10,15
+RGB + CLAHE                             8,08                9,85                9,62
+RGB + Zero-DCE++                       13,92               10,54                9,15
+RGB + SCI                               8,77                9,15               10,92
+RGB + RUAS                              9,15               14,62                8,15
+
+j* = K03 (IR + EfficientViT-M0), rerata peringkat 4,31
+
+Tabel 3.22 Wilcoxon j* terhadap konfigurasi lain (Holm, m = 17)
+ No Kode      R̄    Med Δ      T    r_rb        p   p Holm  metode
+  1 K03     4,31        –      –       –        –        –  (acuan)
+  2 K01     6,15    0,033   33,0   0,275    0,414    0,829  eksak
+  3 K02     8,00    0,012   33,0   0,275    0,414    0,829  eksak
+  4 K07     8,08    0,154   12,0   0,736    0,017    0,103  eksak
+  5 K18     8,15    0,108   12,0   0,736    0,017    0,103  eksak
+  6 K13     8,77    0,276    7,0   0,846    0,005    0,042  eksak  *
+  7 K04     9,08    0,213    9,0   0,802    0,008    0,064  eksak
+  8 K14     9,15    0,221    4,0   0,912    0,002    0,024  eksak  *
+  9 K12     9,15    0,156    3,0   0,934    0,001    0,018  eksak  *
+ 10 K16     9,15    0,232   11,0   0,758    0,013    0,094  eksak
+ 11 K09     9,62    0,129    5,0   0,890    0,002    0,027  eksak  *
+ 12 K08     9,85    0,273   15,0   0,670    0,033    0,131  eksak
+ 13 K06    10,15    0,257   15,0   0,670    0,033    0,131  eksak
+ 14 K11    10,54    0,229    4,0   0,912    0,002    0,024  eksak  *
+ 15 K15    10,92    0,338    6,0   0,868    0,003    0,034  eksak  *
+ 16 K05    11,38    0,263    4,0   0,912    0,002    0,024  eksak  *
+ 17 K10    13,92    0,358    2,0   0,956  < 0,001    0,012  eksak  *
+ 18 K17    14,62    0,372    1,0   0,978  < 0,001    0,008  eksak  *
+  * = berbeda signifikan dari j* setelah koreksi Holm
+
+Kelompok setara K: Friedman signifikan: K = {j*} ∪ {j : p_Holm ≥ 0,05}
+Anggota K (9): K04, K01, K07, K02, K03, K06, K08, K16, K18
+
+Tabel 3.23 peringkat gabungan
+  # Kode  Kondisi                Arsitektur            K     R̄  Med MCC   CPU ms  Pareto
+  1 K04   RGB tanpa pengolahan   MobileNetV4-Conv-S   ya   9,08    0,174    10,44      ya
+  2 K01   IR                     MobileNetV4-Conv-S   ya   6,15    0,356    11,51      ya
+  3 K07   RGB + CLAHE            MobileNetV4-Conv-S   ya   8,08    0,247    11,77       –
+  4 K02   IR                     FastViT-T8           ya   8,00    0,256    17,04       –
+  5 K03   IR                     EfficientViT-M0      ya   4,31    0,423    17,54      ya
+  6 K06   RGB tanpa pengolahan   EfficientViT-M0      ya  10,15    0,116    17,68       –
+  7 K08   RGB + CLAHE            FastViT-T8           ya   9,85    0,142    18,57       –
+  8 K16   RGB + RUAS             MobileNetV4-Conv-S   ya   9,15    0,196   106,52       –
+  9 K18   RGB + RUAS             EfficientViT-M0      ya   8,15    0,281   113,76       –
+ 10 K13   RGB + SCI              MobileNetV4-Conv-S    –   8,77    0,158    13,61       –
+ 11 K14   RGB + SCI              FastViT-T8            –   9,15    0,332    20,41       –
+ 12 K12   RGB + Zero-DCE++       EfficientViT-M0       –   9,15    0,248   165,93       –
+ 13 K09   RGB + CLAHE            EfficientViT-M0       –   9,62    0,154    19,01       –
+ 14 K11   RGB + Zero-DCE++       FastViT-T8            –  10,54    0,193   165,49       –
+ 15 K15   RGB + SCI              EfficientViT-M0       –  10,92    0,085    20,85       –
+ 16 K05   RGB tanpa pengolahan   FastViT-T8            –  11,38    0,137    17,24       –
+ 17 K10   RGB + Zero-DCE++       MobileNetV4-Conv-S    –  13,92    0,091   158,69       –
+ 18 K17   RGB + RUAS             FastViT-T8            –  14,62   −0,012   113,32       –

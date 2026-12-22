@@ -1,0 +1,14 @@
+[1] Kelengkapan 90 proses: LULUS
+[2] Subjek uji per fold: LULUS
+[3] Prediksi out-of-fold lengkap: LULUS
+[4] Berpasangan di 18 konfigurasi: LULUS
+[5] Konsistensi prediksi: LULUS
+[6] Metrik dapat direproduksi: LULUS
+[7] Keseragaman lingkungan: LULUS
+[8] Kolaps kelas: GAGAL
+LANGKAH 9 BAGIAN A: AUDIT HASIL PELATIHAN
+sumber: D:\Kuliah\Semester 7\Skripsi\Dataset\UL-DD\Train_Model\hasil_colab
+pemetaan K: K01=irxmobilenetv4_conv_s, K02=irxfastvit_t8, K03=irxefficientvit_m0, K04=rgb_degradasixmobilenetv4_conv_s, K05=rgb_degradasixfastvit_t8, K06=rgb_degradasixefficientvit_m0, K07=rgb_clahexmobilenetv4_conv_s, K08=rgb_clahexfastvit_t8, K09=rgb_clahexefficientvit_m0, K10=rgb_zerodcexmobilenetv4_conv_s, K11=rgb_zerodcexfastvit_t8, K12=rgb_zerodcexefficientvit_m0, K13=rgb_scixmobilenetv4_conv_s, K14=rgb_scixfastvit_t8, K15=rgb_scixefficientvit_m0, K16=rgb_ruasxmobilenetv4_conv_s, K17=rgb_ruasxfastvit_t8, K18=rgb_ruasxefficientvit_m0
+ringkas: 1:LULUS, 2:LULUS, 3:LULUS, 4:LULUS, 5:LULUS, 6:LULUS, 7:LULUS, 8:GAGAL
+butir kritis 2,3,4,7: semua LULUS -> bagian B boleh dijalankan
+prediksi gabungan: prediksi_gabungan.csv.gz (623052 baris)

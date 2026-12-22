@@ -1,0 +1,9 @@
+arsitektur,masukan,kanal,bentuk,parameter,parameter_saat_latih,gflops,persen_bobot_denormal,catatan
+MobileNetV4-Conv-S,RGB,3,inferensi,2495586,2495586,0.1887,0.0,operasi tidak dihitung fvcore: aten::add x10
+MobileNetV4-Conv-S,IR,1,inferensi,2495010,2495010,0.1815,0.0,operasi tidak dihitung fvcore: aten::add x10
+FastViT-T8,RGB,3,inferensi,3228578,3258770,0.5253,0.0,"operasi tidak dihitung fvcore: aten::add x10, aten::gelu x17, aten::mean x1, aten::mul x11, aten::sigmoid x1"
+FastViT-T8,RGB,3,tanpa_reparameterisasi,3258770,3258770,0.5391,0.0,"operasi tidak dihitung fvcore: aten::add x50, aten::add_ x17, aten::gelu x17, aten::mean x1, aten::mul x21, aten::sigmoid x1, aten::sub x10"
+FastViT-T8,IR,1,inferensi,3227714,3257810,0.5145,0.0,"operasi tidak dihitung fvcore: aten::add x10, aten::gelu x17, aten::mean x1, aten::mul x11, aten::sigmoid x1"
+FastViT-T8,IR,1,tanpa_reparameterisasi,3257810,3257810,0.527,0.0,"operasi tidak dihitung fvcore: aten::add x50, aten::add_ x17, aten::gelu x17, aten::mean x1, aten::mul x21, aten::sigmoid x1, aten::sub x10"
+EfficientViT-M0,RGB,3,inferensi,2156822,2156822,0.0806,0.0,"operasi tidak dihitung fvcore: aten::add x80, aten::mean x2, aten::mul x28, aten::pad x1, aten::sigmoid x2, aten::softmax x24"
+EfficientViT-M0,IR,1,inferensi,2156678,2156678,0.0788,0.0,"operasi tidak dihitung fvcore: aten::add x80, aten::mean x2, aten::mul x28, aten::pad x1, aten::sigmoid x2, aten::softmax x24"

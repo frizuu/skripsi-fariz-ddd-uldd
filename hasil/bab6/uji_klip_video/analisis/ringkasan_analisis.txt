@@ -1,0 +1,80 @@
+RINGKASAN ANALISIS UJI VIDEO 13 SUBJEK
+==============================================================================
+2026-11-09 15:36:55
+Data: 3120 baris prediksi, 26 klip, 13 subjek (A, D, E, G, H, J, K, N, O, P, Q, R, S), 3120 frame diprediksi, frame RGB tanpa wajah 0
+Positif = drowsy (label 1). Ambang 0,5. MobileNetV4-Conv-S, checkpoint fold uji subjek.
+
+[2] Metrik frame per jalur (metrik_frame_jalur.csv)
+  jalur          n   TP   TN   FP   FN  akurasi      MCC    sens    spes  presisi      F1      BA
+  rgb_clahe   1560  313  645  135  467   0.6141   0.2522  0.4013  0.8269   0.6987  0.5098  0.6141
+  ir          1560  409  711   69  371   0.7179   0.4728  0.5244  0.9115   0.8556  0.6502  0.7179
+
+[4] CI 95% MCC, cluster bootstrap subjek (10000 iterasi, benih 2026, persentil) (ci_bootstrap_mcc.csv)
+  MCC RGB+CLAHE                  titik   0.2522 | CI95 [0.1000, 0.4111] | SE 0.0806 | iterasi penyebut MCC nol: 0
+  MCC IR                         titik   0.4728 | CI95 [0.2726, 0.6621] | SE 0.0992 | iterasi penyebut MCC nol: 0
+  selisih MCC (IR - RGB+CLAHE)   titik   0.2206 | CI95 [-0.0633, 0.5087] | SE 0.1464 | iterasi penyebut MCC nol: 0
+
+[1] Klip (ringkasan_klip.csv; keputusan klip = rerata prob >= 0,5)
+  rgb_clahe  benar 16/26 = 0.6154 | alert benar 11/13 | drowsy benar 5/13
+  ir         benar 19/26 = 0.7308 | alert benar 13/13 | drowsy benar 6/13
+
+[3] Metrik frame per subjek (metrik_frame_subjek.csv)
+  subjek fold | MCC RGB+CLAHE  akurasi |   MCC IR  akurasi | penyebut MCC nol
+  A         2 |        0.8597   0.9250 |   0.6939   0.8250 | -
+  D         1 |       -0.1397   0.4417 |   0.9045   0.9500 | -
+  E         2 |        0.2584   0.6000 |   0.9501   0.9750 | -
+  G         4 |        0.6083   0.7917 |   0.4720   0.6917 | -
+  H         2 |        0.3488   0.6417 |   0.1230   0.5583 | -
+  J         3 |        0.1601   0.5250 |   0.0000   0.5000 | IR
+  K         0 |        0.1564   0.5750 |   0.7501   0.8750 | -
+  N         0 |       -0.2268   0.4250 |   0.8745   0.9333 | -
+  O         3 |        0.0534   0.5083 |   0.0000   0.5000 | IR
+  P         1 |        0.2673   0.5667 |   0.3922   0.6333 | -
+  Q         1 |        0.0195   0.5083 |   0.8307   0.9083 | -
+  R         2 |        0.4438   0.7000 |   0.1601   0.5250 | -
+  S         4 |        0.5501   0.7750 |  -0.0834   0.4583 | -
+  rgb_clahe  MCC per subjek: median 0.2584, rerata 0.2584, min -0.2268, maks 0.8597, penyebut nol 0 subjek
+  ir         MCC per subjek: median 0.4720, rerata 0.4667, min -0.0834, maks 0.9501, penyebut nol 2 subjek
+
+[5] Stabilitas temporal: pergantian kelas antar-frame berurutan (stabilitas_temporal.csv)
+  rgb_clahe  total 366 | rerata per klip 14.08 | median 16.0 | maks 34 (H_D_j9) | klip tanpa pergantian 3/26
+  ir         total 189 | rerata per klip 7.27 | median 5.0 | maks 29 (S_A_j1) | klip tanpa pergantian 10/26
+
+[6] Konsistensi dengan validasi silang (konsistensi_cv.csv, spearman_cv_video.csv)
+  subjek |   CV K07    video |   CV K01    video
+  A      |   0.5748   0.8597 |   0.4811   0.6939
+  D      |  -0.1874  -0.1397 |   0.5454   0.9045
+  E      |   0.3706   0.2584 |   0.7967   0.9501
+  G      |   0.3264   0.6083 |   0.4068   0.4720
+  H      |   0.3826   0.3488 |   0.2064   0.1230
+  J      |   0.1491   0.1601 |   0.1280   0.0000
+  K      |  -0.0071   0.1564 |   0.3516   0.7501
+  N      |   0.3589  -0.2268 |   0.6577   0.8745
+  O      |   0.2341   0.0534 |   0.3557   0.0000
+  P      |   0.2806   0.2673 |   0.3263   0.3922
+  Q      |   0.0427   0.0195 |   0.6102   0.8307
+  R      |   0.0194   0.4438 |  -0.1026   0.1601
+  S      |   0.2475   0.5501 |  -0.0534  -0.0834
+  Spearman rgb_clahe  (K07, n = 13): rho 0.4615 | p (t, asimtotik) 0.1124 | p (permutasi 10000, benih 2026) 0.1130
+  Spearman ir         (K01, n = 13): rho 0.8473 | p (t, asimtotik) 0.0003 | p (permutasi 10000, benih 2026) 0.0006
+
+[7] Uji berpasangan MCC per subjek IR - RGB+CLAHE (uji_berpasangan_video.csv; eksploratif, tanpa Holm)
+  n subjek 13, selisih nol 0, n efektif 13, kelompok kembar |d| 0
+  median selisih -0.0534 | Hodges-Lehmann 0.2287 (91 rerata Walsh)
+  T+ 56, T- 35, T 35 | p 0.4973 [eksak (scipy, tanpa kembar)] | p normal 0.4631 | r_rb 0.2308
+  Nol: selisih nol dikeluarkan (zero_method='wilcox', Pers. 3.20-3.21 skripsi)
+  Kembar: peringkat rata-rata (midrank); p eksak dari enumerasi semua tanda
+
+[8] Perbandingan 5 subjek (lama, hasil_uji_video/) vs 13 subjek (baru)
+  Subset 5 subjek pada run baru identik dengan arsip lama: ya
+  besaran                             5 subjek (lama)  13 subjek (baru)
+  subjek / klip / frame rgb_clahe        5 / 10 / 600    13 / 26 / 1560
+  MCC frame rgb_clahe                          0.3213            0.2522
+  akurasi klip rgb_clahe                7/10 = 0.7000    16/26 = 0.6154
+  total pergantian kelas rgb_clahe                142               366
+  rerata pergantian per klip rgb_clahe            14.20             14.08
+  subjek / klip / frame ir               5 / 10 / 600    13 / 26 / 1560
+  MCC frame ir                                 0.5865            0.4728
+  akurasi klip ir                       8/10 = 0.8000    19/26 = 0.7308
+  total pergantian kelas ir                        62               189
+  rerata pergantian per klip ir                  6.20              7.27

@@ -1,0 +1,20 @@
+subjek,fold_uji,ada_video,ada_sesi_A,ada_sesi_D,ada_jendela_alert,ada_jendela_drowsy,layak,alasan_tidak_layak
+A,2,True,True,True,True,True,True,
+B,,False,False,False,False,False,False,tidak ada video
+C,3,True,True,False,True,False,False,tidak ada sesi D; tidak ada jendela drowsy
+D,1,True,True,True,True,True,True,
+E,2,True,True,True,True,True,True,
+F,4,True,True,False,True,False,False,tidak ada sesi D; tidak ada jendela drowsy
+G,4,True,True,True,True,True,True,
+H,2,True,True,True,True,True,True,
+I,,False,False,False,False,False,False,tidak ada video
+J,3,True,True,True,True,True,True,
+K,0,True,True,True,True,True,True,
+L,0,True,True,False,True,False,False,tidak ada sesi D; tidak ada jendela drowsy
+M,,False,False,False,False,False,False,tidak ada video
+N,0,True,True,True,True,True,True,
+O,3,True,True,True,True,True,True,
+P,1,True,True,True,True,True,True,
+Q,1,True,True,True,True,True,True,
+R,2,True,True,True,True,True,True,
+S,4,True,True,True,True,True,True,

@@ -1,0 +1,188 @@
+Keputusan pengguna (2026-11-09): perluasan ke seluruh subjek layak karena aturan satu-subjek-per-fold tidak memiliki dasar yang kuat.
+Arsip 5 subjek (K, D, A, J, G) tetap di hasil_uji_video/ (tidak diubah). Parameter pipeline sama dengan audit_fase0.md.
+
+======================================================================
+FASE 2 - pemilihan klip (2026-11-09 15:05:28)
+
+  1. Semua subjek uji di setiap fold yang memiliki sesi A dan D serta jendela alert (KSS <= 6)
+     dan drowsy (KSS >= 7). Subjek yang tidak memenuhi tidak diambil (tanpa fallback alert saja).
+  2. Klip alert  : jendela KSS <= 6 di sesi A dengan KSS terendah (seri -> jendela paling awal).
+     Klip drowsy : jendela KSS >= 7 di sesi D dengan KSS tertinggi (seri -> jendela paling awal).
+     Bila sesi itu tidak punya jendela yang memenuhi, cari di sesi lain dengan aturan yang sama.
+  3. Hanya jendela 240 s yang utuh di dalam kedua video (IR dan RGB).
+  4. Klip 30 s di tengah jendela: [240(j-1) + 105, 240(j-1) + 135) detik.
+  5. IR dan RGB memakai rentang waktu yang sama (kedua kamera 60 fps, frame = round(t*fps),
+     tanpa offset; Labeling.py).
+kelayakan_subjek.csv (19 subjek A-S):
+  layak      : A, D, E, G, H, J, K, N, O, P, Q, R, S
+  tidak layak: B (tidak ada video)
+  tidak layak: C (tidak ada sesi D; tidak ada jendela drowsy)
+  tidak layak: F (tidak ada sesi D; tidak ada jendela drowsy)
+  tidak layak: I (tidak ada video)
+  tidak layak: L (tidak ada sesi D; tidak ada jendela drowsy)
+  tidak layak: M (tidak ada video)
+Fold 0: kandidat ['K', 'L', 'N'] -> dipilih ['K', 'N']
+  alert : K_A jendela 1 KSS 3 t=[105, 135) s
+  drowsy: K_D jendela 7 KSS 8 t=[1545, 1575) s
+  alert : N_A jendela 1 KSS 3 t=[105, 135) s
+  drowsy: N_D jendela 1 KSS 8 t=[105, 135) s
+Fold 1: kandidat ['D', 'P', 'Q'] -> dipilih ['D', 'P', 'Q']
+  alert : D_A jendela 1 KSS 3 t=[105, 135) s
+  drowsy: D_D jendela 8 KSS 9 t=[1785, 1815) s
+  alert : P_A jendela 1 KSS 1 t=[105, 135) s
+  drowsy: P_D jendela 7 KSS 9 t=[1545, 1575) s
+  alert : Q_A jendela 1 KSS 1 t=[105, 135) s
+  drowsy: Q_D jendela 10 KSS 9 t=[2265, 2295) s
+Fold 2: kandidat ['A', 'E', 'H', 'R'] -> dipilih ['A', 'E', 'H', 'R']
+  alert : A_A jendela 1 KSS 4 t=[105, 135) s
+  drowsy: A_D jendela 5 KSS 8 t=[1065, 1095) s
+  alert : E_A jendela 1 KSS 2 t=[105, 135) s
+  drowsy: E_D jendela 9 KSS 9 t=[2025, 2055) s
+  alert : H_A jendela 1 KSS 2 t=[105, 135) s
+  drowsy: H_D jendela 9 KSS 9 t=[2025, 2055) s
+  alert : R_A jendela 2 KSS 1 t=[345, 375) s
+  drowsy: R_D jendela 8 KSS 9 t=[1785, 1815) s
+Fold 3: kandidat ['C', 'J', 'O'] -> dipilih ['J', 'O']
+  alert : J_A jendela 1 KSS 3 t=[105, 135) s
+  drowsy: J_D jendela 7 KSS 9 t=[1545, 1575) s
+  alert : O_A jendela 1 KSS 1 t=[105, 135) s
+  drowsy: O_D jendela 8 KSS 8 t=[1785, 1815) s
+Fold 4: kandidat ['F', 'G', 'S'] -> dipilih ['G', 'S']
+  alert : G_A jendela 8 KSS 4 t=[1785, 1815) s
+  drowsy: G_D jendela 4 KSS 7 t=[825, 855) s
+  alert : S_A jendela 1 KSS 1 t=[105, 135) s
+  drowsy: S_D jendela 9 KSS 9 t=[2025, 2055) s
+klip_uji.csv: 26 klip dari 13 subjek
+Regresi vs hasil_uji_video/klip_uji.csv (10 baris, subjek ['A', 'D', 'G', 'J', 'K'], semua kolom): IDENTIK
+
+======================================================================
+FASE 3 - validasi pra-pemrosesan
+Logika deteksi IR (retry upscale 2x dan fallback crop tengah) DISALIN dari crop-wajah.py:97-108 karena berada di dalam proses_sesi() dan tidak tersedia sebagai fungsi yang bisa diimpor. Fungsi pembentuknya (wajah_terbesar, kotak_persegi, potong) tetap diimpor.
+Benih frame non-pelatihan: SHA-256('2026|subjek|sesi|t=<t:.3f>'), 8 byte little-endian.
+Hasil: LULUS (rinci di validasi_praproses.txt)
+
+======================================================================
+FASE 4 - inferensi (2026-11-09 15:15:49)
+torch 2.14.1+cu126, timm 1.0.30, perangkat cuda (NVIDIA GeForce GTX 1650), fp32, batch 16, benih 2026, cudnn.deterministic=True
+  model rgb_clahe fold0: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\rgb_clahe\fold0\terbaik.pt (epoch 12, ambang 0.5)
+  model ir fold0: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\ir\fold0\terbaik.pt (epoch 10, ambang 0.5)
+  K_A_j1 (fold 0): 13 s
+  K_D_j7 (fold 0): 21 s
+  N_A_j1 (fold 0): 8 s
+  N_D_j1 (fold 0): 7 s
+  model rgb_clahe fold1: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\rgb_clahe\fold1\terbaik.pt (epoch 2, ambang 0.5)
+  model ir fold1: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\ir\fold1\terbaik.pt (epoch 17, ambang 0.5)
+  D_A_j1 (fold 1): 8 s
+  D_D_j8 (fold 1): 25 s
+  P_A_j1 (fold 1): 7 s
+  P_D_j7 (fold 1): 21 s
+  Q_A_j1 (fold 1): 7 s
+  Q_D_j10 (fold 1): 26 s
+  model rgb_clahe fold2: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\rgb_clahe\fold2\terbaik.pt (epoch 5, ambang 0.5)
+  model ir fold2: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\ir\fold2\terbaik.pt (epoch 7, ambang 0.5)
+  A_A_j1 (fold 2): 8 s
+  A_D_j5 (fold 2): 18 s
+  E_A_j1 (fold 2): 7 s
+  E_D_j9 (fold 2): 24 s
+  H_A_j1 (fold 2): 7 s
+  H_D_j9 (fold 2): 27 s
+  R_A_j2 (fold 2): 10 s
+  R_D_j8 (fold 2): 27 s
+  model rgb_clahe fold3: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\rgb_clahe\fold3\terbaik.pt (epoch 2, ambang 0.5)
+  model ir fold3: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\ir\fold3\terbaik.pt (epoch 8, ambang 0.5)
+  J_A_j1 (fold 3): 8 s
+  J_D_j7 (fold 3): 24 s
+  O_A_j1 (fold 3): 7 s
+  O_D_j8 (fold 3): 28 s
+  model rgb_clahe fold4: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\rgb_clahe\fold4\terbaik.pt (epoch 1, ambang 0.5)
+  model ir fold4: G:\My Drive\skripsi_uldd\hasil\mobilenetv4_conv_s\ir\fold4\terbaik.pt (epoch 5, ambang 0.5)
+  G_A_j8 (fold 4): 27 s
+  G_D_j4 (fold 4): 15 s
+  S_A_j1 (fold 4): 7 s
+  S_D_j9 (fold 4): 27 s
+prediksi_per_frame.csv: 3120 baris ({'ir': 1560, 'rgb_clahe': 1560}), RGB tanpa wajah: 0
+Pemeriksaan terhadap prediksi_uji.csv Colab (FP16) pada stempel waktu pelatihan:
+  ir: 390 frame | |selisih prob| maks 2.98e-02, rerata 2.05e-03 | prediksi sama 387/390
+  rgb_clahe: 390 frame | |selisih prob| maks 2.81e-02, rerata 2.29e-03 | prediksi sama 388/390
+Pemeriksaan regresi vs hasil_uji_video/prediksi_per_frame.csv (2026-11-09 15:22:54):
+  10 klip, 1200 baris lama | cocok (klip_id, jalur, timestamp_s): 1200/1200
+  ir: 600 frame | |selisih prob| maks 0.00e+00, rerata 0.00e+00, identik (selisih=0) 600/600 | prediksi sama 600/600 | status deteksi sama 600/600
+  rgb_clahe: 600 frame | |selisih prob| maks 0.00e+00, rerata 0.00e+00, identik (selisih=0) 600/600 | prediksi sama 600/600 | status deteksi sama 600/600
+  Hasil: LULUS (toleransi |selisih prob| <= 1e-05, prediksi sama 100%)
+
+======================================================================
+FASE 5 - ringkasan dan analisis (2026-11-09 15:36:16)
+ringkasan_video.py -> ringkasan_klip.csv (disalin ke analisis/); analisis_video.py -> analisis/
+  MCC frame RGB+CLAHE: 0.2522, CI95 bootstrap subjek [0.1000, 0.4111]
+  MCC frame IR: 0.4728, CI95 bootstrap subjek [0.2726, 0.6621]
+  selisih MCC (IR - RGB+CLAHE): 0.2206, CI95 [-0.0633, 0.5087]
+  Klip benar: RGB+CLAHE 16/26, IR 19/26
+  Pergantian kelas total: RGB+CLAHE 366, IR 189
+  Spearman CV vs video RGB+CLAHE: rho 0.4615, p 0.1124
+  Spearman CV vs video IR: rho 0.8473, p 0.0003
+  Wilcoxon IR - RGB+CLAHE: T+ 56, T- 35, p 0.4973 (eksak (scipy, tanpa kembar)), r_rb 0.2308, HL 0.2287
+
+======================================================================
+FASE 5 - ringkasan dan analisis (2026-11-09 15:36:55)
+ringkasan_video.py -> ringkasan_klip.csv (disalin ke analisis/); analisis_video.py -> analisis/
+  MCC frame RGB+CLAHE: 0.2522, CI95 bootstrap subjek [0.1000, 0.4111]
+  MCC frame IR: 0.4728, CI95 bootstrap subjek [0.2726, 0.6621]
+  selisih MCC (IR - RGB+CLAHE): 0.2206, CI95 [-0.0633, 0.5087]
+  Klip benar: RGB+CLAHE 16/26, IR 19/26
+  Pergantian kelas total: RGB+CLAHE 366, IR 189
+  Spearman CV vs video RGB+CLAHE: rho 0.4615, p 0.1124
+  Spearman CV vs video IR: rho 0.8473, p 0.0003
+  Wilcoxon IR - RGB+CLAHE: T+ 56, T- 35, p 0.4973 (eksak (scipy, tanpa kembar)), r_rb 0.2308, HL 0.2287
+
+======================================================================
+FASE 6 - visualisasi (2026-11-09 15:50:07)
+Plot: 26 PNG di gambar/ (font Carlito tidak terpasang -> DejaVu Sans).
+Video: 26 klip + montase_uji_video_13subjek.mp4, codec mp4v (openh264 tidak tersedia), 30 fps, tiap frame sampel ditahan 15 frame (durasi = waktu nyata).
+Sebelum render: sisa ruang D: 42 GB; perkiraan video 26 klip x ~10 MB + montase ~270 MB (~0,53 GB).
+Grafik analisis (visualisasi_analisis.py): gambar/scatter_mcc_cv_vs_video.png, gambar/mcc_per_subjek.png; palet #2a78d6 (RGB+CLAHE) / #eb6834 (IR) lolos validator dataviz (CVD dE 24,7).
+Hasil: video/ 514 MB (26 klip 8,8-11,8 MB; montase 270 MB, 24690 frame = 823 s). Semua klip 900 frame = 30 s.
+Video dan plot probabilitas subjek lama (K, D, A, J, G) identik byte dengan hasil_uji_video/.
+
+======================================================================
+TAMBAHAN - video tiga panel (2026-11-16 08:52:54)
+1 klip ditulis ke video_tiga_panel/ (K_A_j1)
+VIDEO TIGA PANEL - pemeriksaan terhadap cache pelatihan
+======================================================================
+2026-11-16 08:52:54
+Python 3.10.12, OpenCV 5.0.0, numpy 2.2.6
+Klip: 1 | frame sampel 2 fps: 60 | status deteksi = prediksi_per_frame.csv: 60/60
+Frame pada stempel waktu pelatihan: 15
+  indeks frame = manifest  : 15/15
+  kotak wajah = manifest   : 15/15
+  frame_bersih     vs frame_penuh/rgb_bersih    : identik 15/15 | maks 0
+  frame_degradasi  vs frame_penuh/rgb_degradasi : identik 15/15 | maks 0
+  crop_bersih      vs crop/rgb_bersih    : identik 15/15 | maks 0
+  crop_degradasi   vs crop/rgb_degradasi : identik 15/15 | maks 0
+  crop_clahe       vs crop/rgb_clahe     : identik 15/15 | maks 0
+
+Rerata intensitas frame utuh (0-255), semua frame sampel:
+  bersih 44.0 | degradasi 10.3 | degradasi + CLAHE 24.6
+
+KESIMPULAN: LULUS - citra yang ditampilkan identik dengan citra pelatihan
+
+======================================================================
+TAMBAHAN - video tiga panel (2026-11-16 09:11:37)
+26 klip di video_tiga_panel/
+VIDEO TIGA PANEL - pemeriksaan terhadap cache pelatihan
+======================================================================
+2026-11-16 09:11:37
+Python 3.10.12, OpenCV 5.0.0, numpy 2.2.6
+Klip: 26 | frame sampel 2 fps: 1560 | status deteksi = prediksi_per_frame.csv: 1560/1560
+Frame pada stempel waktu pelatihan: 390
+  indeks frame = manifest  : 390/390
+  kotak wajah = manifest   : 390/390
+  frame_bersih     vs frame_penuh/rgb_bersih    : identik 390/390 | maks 0
+  frame_degradasi  vs frame_penuh/rgb_degradasi : identik 390/390 | maks 0
+  crop_bersih      vs crop/rgb_bersih    : identik 390/390 | maks 0
+  crop_degradasi   vs crop/rgb_degradasi : identik 390/390 | maks 0
+  crop_clahe       vs crop/rgb_clahe     : identik 390/390 | maks 0
+
+Rerata intensitas frame utuh (0-255), semua frame sampel:
+  bersih 57.4 | degradasi 12.7 | degradasi + CLAHE 28.1
+
+KESIMPULAN: LULUS - citra yang ditampilkan identik dengan citra pelatihan

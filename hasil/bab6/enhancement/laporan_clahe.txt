@@ -1,0 +1,16 @@
+LAPORAN LANGKAH 6a - CLAHE
+============================================================
+Konfigurasi: kanal L CIELAB, clip limit 2.0, kisi ubin (8, 8)
+Potongan dihasilkan: 34614 dari 34614
+
+Kecerahan dan kontras potongan (sebelum vs sesudah CLAHE):
+  (kolom deg_terang tidak tersedia)
+  CLAHE        : rerata terang 37.34, rerata kontras 31.75
+
+Per sesi x label (pemantauan jalan pintas kecerahan):
+            terang_clahe  kontras_clahe
+sesi label                             
+A    0             39.40          33.67
+     1             27.87          28.34
+D    0             31.02          26.30
+     1             36.27          30.42

@@ -1,0 +1,46 @@
+Peringkat gabungan (subbab 3.11.5; Pers. 3.31-3.35)
+==============================================================================
+j* = K03; K = {K01, K02, K03, K04, K06, K07, K08, K16, K18} (9 konfigurasi); w dasar = 0,5
+
+Pkt Kode Kondisi                Arsitektur          K         rM     rT      S Pareto
+  1 K03  IR                     EfficientViT-M0     Ya     1,000  0,954  0,977 Ya    
+  2 K01  IR                     MobileNetV4-Conv-S  Ya     0,846  0,993  0,920 Ya    
+  3 K07  RGB + CLAHE            MobileNetV4-Conv-S  Ya     0,597  0,991  0,794 Tidak 
+  4 K02  IR                     FastViT-T8          Ya     0,616  0,958  0,787 Tidak 
+  5 K04  RGB tanpa pengolahan   MobileNetV4-Conv-S  Ya     0,427  1,000  0,713 Ya    
+  6 K08  RGB + CLAHE            FastViT-T8          Ya     0,353  0,948  0,650 Tidak 
+  7 K06  RGB tanpa pengolahan   EfficientViT-M0     Ya     0,295  0,953  0,624 Tidak 
+  8 K18  RGB + RUAS             EfficientViT-M0     Ya     0,673  0,336  0,504 Tidak 
+  9 K16  RGB + RUAS             MobileNetV4-Conv-S  Ya     0,479  0,382  0,430 Tidak 
+ 10 K14  RGB + SCI              FastViT-T8          Tidak  0,791  0,936  0,863 Tidak 
+ 11 K13  RGB + SCI              MobileNetV4-Conv-S  Tidak  0,392  0,980  0,686 Tidak 
+ 12 K09  RGB + CLAHE            EfficientViT-M0     Tidak  0,381  0,945  0,663 Tidak 
+ 13 K05  RGB tanpa pengolahan   FastViT-T8          Tidak  0,342  0,956  0,649 Tidak 
+ 14 K15  RGB + SCI              EfficientViT-M0     Tidak  0,223  0,933  0,578 Tidak 
+ 15 K12  RGB + Zero-DCE++       EfficientViT-M0     Tidak  0,598  0,000  0,299 Tidak 
+ 16 K11  RGB + Zero-DCE++       FastViT-T8          Tidak  0,473  0,003  0,238 Tidak 
+ 17 K17  RGB + RUAS             FastViT-T8          Tidak  0,000  0,338  0,169 Tidak 
+ 18 K10  RGB + Zero-DCE++       MobileNetV4-Conv-S  Tidak  0,238  0,047  0,142 Tidak 
+
+Uji kepekaan bobot (langkah 7): peringkat gabungan
+Kode   w=0,3   w=0,5   w=0,7
+K03        1       1       1
+K01        2       2       2
+K07        3       3       4
+K02        4       4       3
+K04        5       5       5
+K08        6       6       7
+K06        7       7       8
+K18        8       8       6
+K16        9       9       9
+K14       10      10      10
+K13       11      11      11
+K09       12      12      12
+K05       13      13      13
+K15       14      14      14
+K12       16      15      15
+K11       17      16      16
+K17       15      17      18
+K10       18      18      17
+
+Dua teratas pada setiap w: {0.3: ['K03', 'K01'], 0.5: ['K03', 'K01'], 0.7: ['K03', 'K01']} -> TIDAK berubah

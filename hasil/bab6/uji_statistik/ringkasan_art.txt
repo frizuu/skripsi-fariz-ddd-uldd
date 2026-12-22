@@ -1,0 +1,51 @@
+ART ANOVA mcc ~ kondisi * arsitektur + (1|subjek); n = 13 subjek; α = 0,05
+========================================================================
+Tabel 3.18
+  kondisi              H3a  F = 6,247; df1 = 5; df2 = 204,0; p = < 0,001 -> Tolak H0
+  arsitektur           H3b  F = 0,592; df1 = 2; df2 = 204,0; p = 0,554 -> Gagal tolak H0
+  kondisi:arsitektur   H3c  F = 2,192; df1 = 10; df2 = 204,0; p = 0,020 -> Tolak H0
+
+Tabel 3.19 ART-C antarkondisi (Holm m = 15)
+  Modalitas                IR – RGB tanpa pengolahan                med Δ =   0,198; t =   4,635; df =  204,0; p Holm =  < 0,001  *
+  Modalitas                IR – RGB + CLAHE                         med Δ =   0,093; t =   3,485; df =  204,0; p Holm =    0,007  *
+  Modalitas                IR – RGB + Zero-DCE++                    med Δ =   0,203; t =   4,387; df =  204,0; p Holm =  < 0,001  *
+  Modalitas                IR – RGB + SCI                           med Δ =   0,247; t =   3,746; df =  204,0; p Holm =    0,003  *
+  Modalitas                IR – RGB + RUAS                          med Δ =   0,206; t =   4,611; df =  204,0; p Holm =  < 0,001  *
+  Efek enhancement         RGB tanpa pengolahan – RGB + CLAHE       med Δ = −0,103; t = −1,150; df =  204,0; p Holm =    1,000  
+  Efek enhancement         RGB tanpa pengolahan – RGB + Zero-DCE++  med Δ = −0,012; t = −0,248; df =  204,0; p Holm =    1,000  
+  Efek enhancement         RGB tanpa pengolahan – RGB + SCI         med Δ = −0,037; t = −0,889; df =  204,0; p Holm =    1,000  
+  Efek enhancement         RGB tanpa pengolahan – RGB + RUAS        med Δ =   0,054; t = −0,024; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + CLAHE – RGB + Zero-DCE++           med Δ =   0,045; t =   0,902; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + CLAHE – RGB + SCI                  med Δ = −0,013; t =   0,261; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + CLAHE – RGB + RUAS                 med Δ =   0,095; t =   1,127; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + Zero-DCE++ – RGB + SCI             med Δ = −0,039; t = −0,640; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + Zero-DCE++ – RGB + RUAS            med Δ =   0,044; t =   0,225; df =  204,0; p Holm =    1,000  
+  Antarmetode enhancement  RGB + SCI – RGB + RUAS                   med Δ =   0,003; t =   0,865; df =  204,0; p Holm =    1,000  
+
+Tabel 3.20a ART-C antararsitektur, seluruh kondisi (Holm m = 3) [H3b tidak signifikan: hanya pelengkap]
+  Seluruh kondisi citra    MobileNetV4-Conv-S – FastViT-T8          med Δ =   0,026; t =   0,765; df =  204,0; p Holm =    0,890  
+  Seluruh kondisi citra    MobileNetV4-Conv-S – EfficientViT-M0     med Δ = −0,027; t = −0,287; df =  204,0; p Holm =    0,890  
+  Seluruh kondisi citra    FastViT-T8 – EfficientViT-M0             med Δ = −0,080; t = −1,052; df =  204,0; p Holm =    0,882  
+
+Tabel 3.20b ART-C antararsitektur di dalam kondisi (Holm m = 18)
+  IR                       EfficientViT-M0 – FastViT-T8             med Δ =   0,012; t =   1,171; df =  204,0; p Holm =    1,000  
+  IR                       EfficientViT-M0 – MobileNetV4-Conv-S     med Δ =   0,033; t =   0,616; df =  204,0; p Holm =    1,000  
+  IR                       FastViT-T8 – MobileNetV4-Conv-S          med Δ = −0,067; t = −0,555; df =  204,0; p Holm =    1,000  
+  RGB tanpa pengolahan     EfficientViT-M0 – FastViT-T8             med Δ = −0,041; t =   0,829; df =  204,0; p Holm =    1,000  
+  RGB tanpa pengolahan     EfficientViT-M0 – MobileNetV4-Conv-S     med Δ = −0,061; t =   0,015; df =  204,0; p Holm =    1,000  
+  RGB tanpa pengolahan     FastViT-T8 – MobileNetV4-Conv-S          med Δ = −0,044; t = −0,814; df =  204,0; p Holm =    1,000  
+  RGB + CLAHE              EfficientViT-M0 – FastViT-T8             med Δ =   0,008; t = −0,646; df =  204,0; p Holm =    1,000  
+  RGB + CLAHE              EfficientViT-M0 – MobileNetV4-Conv-S     med Δ = −0,018; t = −0,878; df =  204,0; p Holm =    1,000  
+  RGB + CLAHE              FastViT-T8 – MobileNetV4-Conv-S          med Δ = −0,047; t = −0,232; df =  204,0; p Holm =    1,000  
+  RGB + Zero-DCE++         EfficientViT-M0 – FastViT-T8             med Δ =   0,015; t = −0,217; df =  204,0; p Holm =    1,000  
+  RGB + Zero-DCE++         EfficientViT-M0 – MobileNetV4-Conv-S     med Δ =   0,164; t =   1,855; df =  204,0; p Holm =    0,975  
+  RGB + Zero-DCE++         FastViT-T8 – MobileNetV4-Conv-S          med Δ =   0,053; t =   2,072; df =  204,0; p Holm =    0,633  
+  RGB + SCI                EfficientViT-M0 – FastViT-T8             med Δ = −0,003; t = −1,646; df =  204,0; p Holm =    1,000  
+  RGB + SCI                EfficientViT-M0 – MobileNetV4-Conv-S     med Δ = −0,063; t = −1,300; df =  204,0; p Holm =    1,000  
+  RGB + SCI                FastViT-T8 – MobileNetV4-Conv-S          med Δ =   0,018; t =   0,346; df =  204,0; p Holm =    1,000  
+  RGB + RUAS               EfficientViT-M0 – FastViT-T8             med Δ =   0,194; t =   3,144; df =  204,0; p Holm =    0,034  *
+  RGB + RUAS               EfficientViT-M0 – MobileNetV4-Conv-S     med Δ =   0,122; t =   0,068; df =  204,0; p Holm =    1,000  
+  RGB + RUAS               FastViT-T8 – MobileNetV4-Conv-S          med Δ = −0,172; t = −3,075; df =  204,0; p Holm =    0,041  *
+
+  * = berbeda signifikan setelah koreksi Holm
+  med Δ = median selisih MCC per subjek (kiri − kanan); t dan df dari ART-C (skala peringkat, df Kenward-Roger)

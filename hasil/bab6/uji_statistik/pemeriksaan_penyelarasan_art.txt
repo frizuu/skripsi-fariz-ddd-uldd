@@ -1,0 +1,12 @@
+Aligned Rank Transform of Factorial Model
+
+Call:
+art(formula = mcc ~ kondisi * arsitektur + (1 | subjek), data = panjang)
+
+Column sums of aligned responses (should all be ~0):
+           kondisi         arsitektur kondisi:arsitektur 
+                 0                  0                  0 
+
+F values of ANOVAs on aligned responses not of interest (should all be ~0):
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+      0       0       0       0       0       0 

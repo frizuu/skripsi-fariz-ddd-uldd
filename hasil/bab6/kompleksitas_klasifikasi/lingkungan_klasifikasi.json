@@ -1,0 +1,162 @@
+{
+  "tanggal": "2026-10-15T03:39:22",
+  "os": "Windows-10-10.0.26100-SP0",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cpu_logis": 8,
+  "status_daya": "charger terpasang",
+  "python": "3.10.0",
+  "torch": "2.14.1+cu126",
+  "timm": "1.0.30",
+  "cuda": "12.6",
+  "cudnn": 91002,
+  "opencv": "5.0.0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "N_THREAD_CPU": 4,
+  "thread_aktual": {
+    "torch": 4,
+    "torch_interop": 1,
+    "cv2": 4,
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+  },
+  "cudnn_benchmark": false,
+  "flush_denormal_cpu": true,
+  "presisi": "FP32",
+  "ukuran_batch": 1,
+  "ukuran_masukan": [
+    224,
+    224
+  ],
+  "masukan_latensi": "potongan nyata A_A/00600.png dari kondisi bobot, ternormalisasi seperti pelatihan",
+  "n_pemanasan": 50,
+  "n_ulang": 200,
+  "jeda_antar_blok_detik": 10,
+  "timer": "time.perf_counter_ns",
+  "mode": "model.eval() + torch.inference_mode()",
+  "batas_ukur": "satu forward pass, tensor sudah di perangkat tujuan; GPU: cuda.synchronize sebelum & sesudah",
+  "reparameterisasi": "FastViT-T8 saja (timm.utils.reparameterize_model); arsitektur lain tanpa fusi BN",
+  "fvcore_konvensi": "1 MAC = 1 FLOP",
+  "bobot": {
+    "mobilenetv4_conv_s_rgb": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\mobilenetv4_conv_s\\rgb_degradasi\\fold0\\terbaik.pt",
+      "sha256": "36f1ebeecea5ceae130554e5690ddedb47d307a3de651b1f3857a7a2695f32d3",
+      "nama_timm": "mobilenetv4_conv_small.e2400_r224_in1k",
+      "epoch": 2,
+      "in_chans": 3,
+      "kondisi": "rgb_degradasi",
+      "fold": 0
+    },
+    "mobilenetv4_conv_s_ir": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\mobilenetv4_conv_s\\ir\\fold0\\terbaik.pt",
+      "sha256": "d167a4ae919de8f59f0ed7ed521e44ecc6f8a11fb0096dd21b409d38455dca5a",
+      "nama_timm": "mobilenetv4_conv_small.e2400_r224_in1k",
+      "epoch": 10,
+      "in_chans": 1,
+      "kondisi": "ir",
+      "fold": 0
+    },
+    "fastvit_t8_rgb": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\fastvit_t8\\rgb_degradasi\\fold0\\terbaik.pt",
+      "sha256": "83950042b950d433c5160b391f423b25ffe862f4d7e097d9b68fe2f8975154e5",
+      "nama_timm": "fastvit_t8.apple_in1k",
+      "epoch": 1,
+      "in_chans": 3,
+      "kondisi": "rgb_degradasi",
+      "fold": 0
+    },
+    "fastvit_t8_ir": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\fastvit_t8\\ir\\fold0\\terbaik.pt",
+      "sha256": "7281c4bc25d93f275ed9e618e18bc3b37fbe006453e5887d230258ece8bbbcf5",
+      "nama_timm": "fastvit_t8.apple_in1k",
+      "epoch": 1,
+      "in_chans": 1,
+      "kondisi": "ir",
+      "fold": 0
+    },
+    "efficientvit_m0_rgb": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\efficientvit_m0\\rgb_degradasi\\fold0\\terbaik.pt",
+      "sha256": "8bd28068b77543a3c0e797a98109b748f9bc90546be95b4be06c1b16a3547cd9",
+      "nama_timm": "efficientvit_m0.r224_in1k",
+      "epoch": 8,
+      "in_chans": 3,
+      "kondisi": "rgb_degradasi",
+      "fold": 0
+    },
+    "efficientvit_m0_ir": {
+      "path": "G:\\My Drive\\skripsi_uldd\\hasil\\efficientvit_m0\\ir\\fold0\\terbaik.pt",
+      "sha256": "8ee3207c98c86a2c0be3896ebadbcfefa914a133b4a9e9998df0f9fac13b8c8f",
+      "nama_timm": "efficientvit_m0.r224_in1k",
+      "epoch": 9,
+      "in_chans": 1,
+      "kondisi": "ir",
+      "fold": 0
+    }
+  },
+  "pemeriksaan_kebenaran": {
+    "mobilenetv4_conv_s_rgb": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.0030399560928344727,
+      "median_selisih_prob": 0.0004390925168990499,
+      "maks_selisih_prob_fp32_cpu": 0.027336716651916504,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_cpu_gpu_inferensi": 1.0013580322265625e-05
+    },
+    "mobilenetv4_conv_s_ir": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.001951456069946289,
+      "median_selisih_prob": 0.0009757131338119646,
+      "maks_selisih_prob_fp32_cpu": 0.00687175989151001,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_cpu_gpu_inferensi": 4.76837158203125e-06
+    },
+    "fastvit_t8_rgb": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.0005679726600647528,
+      "median_selisih_prob": 7.88108445704365e-05,
+      "maks_selisih_prob_fp32_cpu": 0.007873356342315702,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_logit_reparam": 9.5367431640625e-06,
+      "maks_selisih_cpu_gpu_inferensi": 2.384185791015625e-06,
+      "maks_selisih_cpu_gpu_tanpa_reparameterisasi": 8.58306884765625e-06
+    },
+    "fastvit_t8_ir": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.0011435747146606445,
+      "median_selisih_prob": 0.0004291534423828125,
+      "maks_selisih_prob_fp32_cpu": 0.006989181041717529,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_logit_reparam": 8.106231689453125e-06,
+      "maks_selisih_cpu_gpu_inferensi": 1.3113021850585938e-05,
+      "maks_selisih_cpu_gpu_tanpa_reparameterisasi": 1.5020370483398438e-05
+    },
+    "efficientvit_m0_rgb": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.002189338207244873,
+      "median_selisih_prob": 0.00017997436225415317,
+      "maks_selisih_prob_fp32_cpu": 0.0025103092193603516,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_cpu_gpu_inferensi": 1.9073486328125e-06
+    },
+    "efficientvit_m0_ir": {
+      "n": 16,
+      "presisi_acuan": "FP16 autocast GPU",
+      "maks_selisih_prob": 0.004261016845703125,
+      "median_selisih_prob": 0.0001683766022324215,
+      "maks_selisih_prob_fp32_cpu": 0.0023757219314575195,
+      "pred_sama": 16,
+      "lulus": true,
+      "maks_selisih_cpu_gpu_inferensi": 1.9073486328125e-06
+    }
+  },
+  "sumber_enhancement": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\enhacement\\hasil_latensi_enhancement"
+}

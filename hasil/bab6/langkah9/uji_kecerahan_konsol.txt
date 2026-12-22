@@ -1,0 +1,146 @@
+[04:20:04] B1: ir 5000/34614 (156 citra/s, sisa ~3.2 mnt)
+[04:20:35] B1: ir 10000/34614 (158 citra/s, sisa ~2.6 mnt)
+[04:21:07] B1: ir 15000/34614 (158 citra/s, sisa ~2.1 mnt)
+[04:21:38] B1: ir 20000/34614 (158 citra/s, sisa ~1.5 mnt)
+[04:22:10] B1: ir 25000/34614 (158 citra/s, sisa ~1.0 mnt)
+[04:22:42] B1: ir 30000/34614 (158 citra/s, sisa ~0.5 mnt)
+[04:23:11] B1: ir 34614/34614 (158 citra/s, sisa ~0.0 mnt)
+[04:23:53] B1: rgb_degradasi 5000/34614 (120 citra/s, sisa ~4.1 mnt)
+[04:24:34] B1: rgb_degradasi 10000/34614 (120 citra/s, sisa ~3.4 mnt)
+[04:25:16] B1: rgb_degradasi 15000/34614 (120 citra/s, sisa ~2.7 mnt)
+[04:25:57] B1: rgb_degradasi 20000/34614 (120 citra/s, sisa ~2.0 mnt)
+[04:26:40] B1: rgb_degradasi 25000/34614 (120 citra/s, sisa ~1.3 mnt)
+[04:27:21] B1: rgb_degradasi 30000/34614 (120 citra/s, sisa ~0.6 mnt)
+[04:28:00] B1: rgb_degradasi 34614/34614 (120 citra/s, sisa ~0.0 mnt)
+[04:28:43] B1: rgb_clahe 5000/34614 (118 citra/s, sisa ~4.2 mnt)
+[04:29:25] B1: rgb_clahe 10000/34614 (118 citra/s, sisa ~3.5 mnt)
+[04:30:06] B1: rgb_clahe 15000/34614 (120 citra/s, sisa ~2.7 mnt)
+[04:30:48] B1: rgb_clahe 20000/34614 (120 citra/s, sisa ~2.0 mnt)
+[04:31:30] B1: rgb_clahe 25000/34614 (120 citra/s, sisa ~1.3 mnt)
+[04:32:12] B1: rgb_clahe 30000/34614 (120 citra/s, sisa ~0.6 mnt)
+[04:32:48] B1: rgb_clahe 34614/34614 (120 citra/s, sisa ~0.0 mnt)
+[04:33:32] B1: rgb_zerodce 5000/34614 (115 citra/s, sisa ~4.3 mnt)
+[04:34:15] B1: rgb_zerodce 10000/34614 (116 citra/s, sisa ~3.5 mnt)
+[04:34:58] B1: rgb_zerodce 15000/34614 (116 citra/s, sisa ~2.8 mnt)
+[04:35:41] B1: rgb_zerodce 20000/34614 (116 citra/s, sisa ~2.1 mnt)
+[04:36:25] B1: rgb_zerodce 25000/34614 (116 citra/s, sisa ~1.4 mnt)
+[04:37:09] B1: rgb_zerodce 30000/34614 (115 citra/s, sisa ~0.7 mnt)
+[04:37:51] B1: rgb_zerodce 34614/34614 (115 citra/s, sisa ~0.0 mnt)
+[04:38:35] B1: rgb_sci 5000/34614 (115 citra/s, sisa ~4.3 mnt)
+[04:39:17] B1: rgb_sci 10000/34614 (117 citra/s, sisa ~3.5 mnt)
+[04:39:59] B1: rgb_sci 15000/34614 (118 citra/s, sisa ~2.8 mnt)
+[04:40:42] B1: rgb_sci 20000/34614 (117 citra/s, sisa ~2.1 mnt)
+[04:41:26] B1: rgb_sci 25000/34614 (116 citra/s, sisa ~1.4 mnt)
+[04:42:09] B1: rgb_sci 30000/34614 (117 citra/s, sisa ~0.7 mnt)
+[04:42:50] B1: rgb_sci 34614/34614 (116 citra/s, sisa ~0.0 mnt)
+[04:43:33] B1: rgb_ruas 5000/34614 (119 citra/s, sisa ~4.2 mnt)
+[04:44:14] B1: rgb_ruas 10000/34614 (119 citra/s, sisa ~3.4 mnt)
+[04:44:56] B1: rgb_ruas 15000/34614 (119 citra/s, sisa ~2.7 mnt)
+[04:45:38] B1: rgb_ruas 20000/34614 (120 citra/s, sisa ~2.0 mnt)
+[04:46:20] B1: rgb_ruas 25000/34614 (119 citra/s, sisa ~1.3 mnt)
+[04:47:01] B1: rgb_ruas 30000/34614 (120 citra/s, sisa ~0.6 mnt)
+[04:47:39] B1: rgb_ruas 34614/34614 (120 citra/s, sisa ~0.0 mnt)
+[04:47:41] B2: ir: median MCC subjek 0.109, MCC gabungan 0.135
+[04:47:41] B2: rgb_degradasi: median MCC subjek -0.063, MCC gabungan -0.064
+[04:47:41] B2: rgb_clahe: median MCC subjek 0.074, MCC gabungan -0.087
+[04:47:41] B2: rgb_zerodce: median MCC subjek 0.085, MCC gabungan 0.001
+[04:47:42] B2: rgb_sci: median MCC subjek 0.135, MCC gabungan -0.054
+[04:47:42] B2: rgb_ruas: median MCC subjek 0.142, MCC gabungan -0.022
+[04:47:45] B3 selesai
+[04:47:48] B4 selesai
+[04:47:50] B5 selesai (font DejaVu Sans)
+
+Subjek kriteria 3.3.2: ['A', 'D', 'E', 'G', 'H', 'J', 'K', 'N', 'O', 'P', 'Q', 'R', 'S'] | dikecualikan: ['C', 'F', 'L']
+
+== uji_kecerahan_ringkasan
+       kondisi  n_subjek_332  median_mcc_subjek_kecerahan  median_mcc_subjek_mobilenetv4_conv_s  median_mcc_subjek_fastvit_t8  median_mcc_subjek_efficientvit_m0  mcc_gabungan_kecerahan  mcc_gabungan_mobilenetv4_conv_s  mcc_gabungan_fastvit_t8  mcc_gabungan_efficientvit_m0
+           ir            13                        0.109                                 0.356                         0.256                              0.423                   0.135                            0.278                    0.260                         0.369
+rgb_degradasi            13                       -0.063                                 0.174                         0.137                              0.116                  -0.064                            0.107                    0.103                         0.174
+    rgb_clahe            13                        0.074                                 0.247                         0.142                              0.154                  -0.087                            0.185                    0.168                         0.146
+  rgb_zerodce            13                        0.085                                 0.091                         0.193                              0.248                   0.001                            0.033                    0.159                         0.124
+      rgb_sci            13                        0.135                                 0.158                         0.332                              0.085                  -0.054                            0.181                    0.140                         0.070
+     rgb_ruas            13                        0.142                                 0.196                        -0.012                              0.281                  -0.022                            0.193                   -0.057                         0.160
+
+== rinci
+       kondisi              model kode_k  n_subjek_332  median_mcc_subjek  q1_mcc_subjek  q3_mcc_subjek  mcc_gabungan  ba_gabungan  roc_auc_gabungan
+           ir          kecerahan      -            13              0.109         -0.059          0.399         0.135        0.569             0.567
+           ir mobilenetv4_conv_s    K01            13              0.356          0.206          0.545         0.278        0.637             0.692
+           ir         fastvit_t8    K02            13              0.256          0.188          0.475         0.260        0.633             0.649
+           ir    efficientvit_m0    K03            13              0.423          0.283          0.561         0.369        0.689             0.756
+rgb_degradasi          kecerahan      -            13             -0.063         -0.128          0.261        -0.064        0.467             0.468
+rgb_degradasi mobilenetv4_conv_s    K04            13              0.174          0.068          0.262         0.107        0.552             0.591
+rgb_degradasi         fastvit_t8    K05            13              0.137          0.033          0.209         0.103        0.552             0.561
+rgb_degradasi    efficientvit_m0    K06            13              0.116          0.069          0.310         0.174        0.579             0.691
+    rgb_clahe          kecerahan      -            13              0.074         -0.108          0.201        -0.087        0.455             0.478
+    rgb_clahe mobilenetv4_conv_s    K07            13              0.247          0.043          0.359         0.185        0.590             0.659
+    rgb_clahe         fastvit_t8    K08            13              0.142         -0.054          0.409         0.168        0.584             0.629
+    rgb_clahe    efficientvit_m0    K09            13              0.154         -0.020          0.361         0.146        0.575             0.608
+  rgb_zerodce          kecerahan      -            13              0.085         -0.051          0.297         0.001        0.500             0.472
+  rgb_zerodce mobilenetv4_conv_s    K10            13              0.091         -0.195          0.172         0.033        0.516             0.528
+  rgb_zerodce         fastvit_t8    K11            13              0.193          0.026          0.418         0.159        0.582             0.595
+  rgb_zerodce    efficientvit_m0    K12            13              0.248         -0.014          0.369         0.124        0.563             0.604
+      rgb_sci          kecerahan      -            13              0.135         -0.092          0.315        -0.054        0.472             0.481
+      rgb_sci mobilenetv4_conv_s    K13            13              0.158          0.012          0.383         0.181        0.586             0.651
+      rgb_sci         fastvit_t8    K14            13              0.332          0.052          0.408         0.140        0.572             0.543
+      rgb_sci    efficientvit_m0    K15            13              0.085         -0.026          0.165         0.070        0.535             0.557
+     rgb_ruas          kecerahan      -            13              0.142         -0.063          0.308        -0.022        0.489             0.477
+     rgb_ruas mobilenetv4_conv_s    K16            13              0.196          0.143          0.286         0.193        0.578             0.679
+     rgb_ruas         fastvit_t8    K17            13             -0.012         -0.187          0.143        -0.057        0.470             0.429
+     rgb_ruas    efficientvit_m0    K18            13              0.281          0.080          0.409         0.160        0.581             0.618
+
+== sesi
+       kondisi  proporsi_label_sama_sesi  roc_auc_sesi_dari_kecerahan  ba_sesi_dari_kecerahan  roc_auc_label_dari_kecerahan
+           ir                     0.889                        0.590                   0.545                         0.567
+rgb_degradasi                     0.889                        0.482                   0.480                         0.468
+    rgb_clahe                     0.889                        0.486                   0.472                         0.478
+  rgb_zerodce                     0.889                        0.487                   0.507                         0.472
+      rgb_sci                     0.889                        0.495                   0.487                         0.481
+     rgb_ruas                     0.889                        0.507                   0.499                         0.477
+
+== AUC dalam sesi D
+       kondisi              model kode_k  n_subjek  median    q1    q3
+           ir          kecerahan      -        10   0.513 0.391 0.606
+rgb_degradasi          kecerahan      -        10   0.447 0.383 0.492
+    rgb_clahe          kecerahan      -        10   0.442 0.362 0.514
+  rgb_zerodce          kecerahan      -        10   0.506 0.393 0.508
+      rgb_sci          kecerahan      -        10   0.458 0.355 0.508
+     rgb_ruas          kecerahan      -        10   0.473 0.409 0.536
+           ir mobilenetv4_conv_s    K01        10   0.587 0.394 0.605
+           ir         fastvit_t8    K02        10   0.483 0.392 0.615
+           ir    efficientvit_m0    K03        10   0.502 0.436 0.599
+rgb_degradasi mobilenetv4_conv_s    K04        10   0.457 0.418 0.546
+rgb_degradasi         fastvit_t8    K05        10   0.514 0.443 0.604
+rgb_degradasi    efficientvit_m0    K06        10   0.485 0.410 0.522
+    rgb_clahe mobilenetv4_conv_s    K07        10   0.558 0.454 0.591
+    rgb_clahe         fastvit_t8    K08        10   0.438 0.385 0.476
+    rgb_clahe    efficientvit_m0    K09        10   0.500 0.448 0.568
+  rgb_zerodce mobilenetv4_conv_s    K10        10   0.518 0.471 0.562
+  rgb_zerodce         fastvit_t8    K11        10   0.446 0.426 0.592
+  rgb_zerodce    efficientvit_m0    K12        10   0.515 0.379 0.566
+      rgb_sci mobilenetv4_conv_s    K13        10   0.487 0.459 0.569
+      rgb_sci         fastvit_t8    K14        10   0.440 0.382 0.529
+      rgb_sci    efficientvit_m0    K15        10   0.461 0.376 0.569
+     rgb_ruas mobilenetv4_conv_s    K16        10   0.527 0.484 0.561
+     rgb_ruas         fastvit_t8    K17        10   0.462 0.399 0.596
+     rgb_ruas    efficientvit_m0    K18        10   0.496 0.419 0.568
+
+== Spearman
+ kode_k       kondisi         arsitektur  n_subjek  median     q1     q3  median_abs
+   K01            ir mobilenetv4_conv_s        16  -0.115 -0.451  0.326       0.354
+   K02            ir         fastvit_t8        16  -0.037 -0.395  0.293       0.391
+   K03            ir    efficientvit_m0        16  -0.119 -0.534  0.443       0.539
+   K04 rgb_degradasi mobilenetv4_conv_s        16  -0.083 -0.178  0.047       0.149
+   K05 rgb_degradasi         fastvit_t8        16   0.259 -0.061  0.468       0.319
+   K06 rgb_degradasi    efficientvit_m0        16  -0.233 -0.515  0.100       0.326
+   K07     rgb_clahe mobilenetv4_conv_s        16  -0.113 -0.348  0.050       0.229
+   K08     rgb_clahe         fastvit_t8        16   0.008 -0.309  0.109       0.157
+   K09     rgb_clahe    efficientvit_m0        16  -0.203 -0.403 -0.050       0.280
+   K10   rgb_zerodce mobilenetv4_conv_s        16   0.055 -0.382  0.165       0.213
+   K11   rgb_zerodce         fastvit_t8        16   0.140 -0.256  0.388       0.327
+   K12   rgb_zerodce    efficientvit_m0        16  -0.129 -0.340  0.110       0.252
+   K13       rgb_sci mobilenetv4_conv_s        16   0.020 -0.425  0.148       0.250
+   K14       rgb_sci         fastvit_t8        16   0.030 -0.368  0.293       0.334
+   K15       rgb_sci    efficientvit_m0        16  -0.053 -0.356  0.123       0.260
+   K16      rgb_ruas mobilenetv4_conv_s        16  -0.166 -0.387  0.052       0.322
+   K17      rgb_ruas         fastvit_t8        16  -0.066 -0.393  0.339       0.406
+   K18      rgb_ruas    efficientvit_m0        16  -0.217 -0.474  0.016       0.342

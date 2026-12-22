@@ -1,0 +1,5 @@
+metode,parameter,gflops,catatan
+CLAHE,,,tanpa parameter terlatih; diwakili latensi
+Zero-DCE++,10561,1.6402,"operasi tidak dihitung fvcore: aten::add x8, aten::mul x8, aten::pow x8, aten::sub x8, aten::tanh x1"
+SCI,258,0.0405,"operasi tidak dihitung fvcore: aten::add x2, aten::div x1, aten::sigmoid x1"
+RUAS,3438,0.5319,"operasi tidak dihitung fvcore: aten::add x39, aten::div x3, aten::leaky_relu x42, aten::mul x2, aten::pad x3, aten::sigmoid x3, aten::sub x5"

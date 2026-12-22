@@ -1,0 +1,9 @@
+{
+  "python": "3.10.0",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "scipy": "1.15.3",
+  "matplotlib": "3.10.9",
+  "masukan_mcc": "D:\\Kuliah\\Semester 7\\Skripsi\\Dokumen\\data_bab4\\mcc_matriks_subjek.csv",
+  "masukan_kompleksitas": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\Train_Model\\analisis\\kompleksitas_klasifikasi\\kompleksitas_konfigurasi.csv"
+}

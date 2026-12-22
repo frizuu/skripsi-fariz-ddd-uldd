@@ -1,0 +1,166 @@
+{
+  "tanggal": "2026-10-09T02:56:33",
+  "os": "Windows-10-10.0.26100-SP0",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "cpu_logis": 8,
+  "status_daya": "charger terpasang",
+  "python": "3.10.0",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "cudnn": 91002,
+  "opencv": "5.0.0",
+  "gpu": "NVIDIA GeForce GTX 1650",
+  "N_THREAD_CPU": 4,
+  "thread_aktual": {
+    "torch": 4,
+    "torch_interop": 1,
+    "cv2": 4,
+    "OMP_NUM_THREADS": "4",
+    "MKL_NUM_THREADS": "4"
+  },
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "flush_denormal_cpu": true,
+  "pembanding_tanpa_flush": [
+    "Zero-DCE++"
+  ],
+  "presisi": "FP32",
+  "ukuran_batch": 1,
+  "ukuran_frame": {
+    "lebar": 440,
+    "tinggi": 370
+  },
+  "sumber_frame": {
+    "jenis": "asli",
+    "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\frame_penuh\\rgb_degradasi\\A_A\\00600.png",
+    "sample_id": "A_A_00600"
+  },
+  "n_pemanasan": 50,
+  "n_ulang": 200,
+  "jeda_antar_blok_detik": 10,
+  "timer": "time.perf_counter_ns",
+  "mode": "model.eval() + torch.inference_mode()",
+  "batas_ukur": {
+    "CLAHE": "BGR->LAB, CLAHE kanal L, LAB->BGR (createCLAHE di luar timer); CPU saja",
+    "DL": "satu forward pass, tensor sudah di perangkat tujuan; GPU: cuda.synchronize sebelum & sesudah tiap pengulangan"
+  },
+  "bobot": {
+    "Zero-DCE++": {
+      "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\Zero-DCE_extension\\Zero-DCE++\\snapshots_Zero_DCE++\\Epoch99.pth",
+      "sha256": "ca8855b90df9a80fa4195a831f33d3476b1964f787eb70602797c773067f3b84",
+      "pemuatan": "28 tensor dimuat dari 28 di berkas",
+      "keluaran_dipakai": "forward -> (enhance_image, x_r); diambil indeks 0 = citra hasil (x_r = peta parameter kurva, dibuang)"
+    },
+    "SCI": {
+      "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\sci\\SCI\\CVPR\\weights\\medium.pt",
+      "sha256": "4ff1e7e66e8f18114f790e5085ca4c936f0858e329e7ad1cb65b8aa09a9c6916",
+      "pemuatan": "18 tensor dimuat dari 83 di berkas (65 kunci modul kalibrasi tidak dipakai saat inferensi)",
+      "keluaran_dipakai": "forward -> (i, r); diambil indeks 1 = r = clamp(input / i, 0, 1) = reflektansi (citra hasil); i = peta iluminasi, dibuang"
+    },
+    "RUAS": {
+      "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\RUAS\\ckpt\\lol.pt",
+      "sha256": "f45a881a9b836fff4a3172481f28c9eb4d91bc4df54ec064092f39ce40abcdcd",
+      "pemuatan": "76 tensor dimuat dari 76 di berkas",
+      "keluaran_dipakai": "forward -> (u_list, t_list); diambil u_list[-1] = keluaran IEM ke-3 setelah denoise NRM (aturan test.py resmi untuk model 'lol')"
+    }
+  },
+  "zerodce_scale_factor": 1,
+  "sci_indeks_keluaran": "(i, r)[1] = r",
+  "ruas_indeks_keluaran": "u_list[-1] (indeks -1 dari 4 elemen = keluaran denoise NRM)",
+  "clahe": {
+    "ruang_warna": "CIELAB, kanal L",
+    "clip_limit": 2.0,
+    "tile_grid": [
+      8,
+      8
+    ],
+    "urutan_kanal_masukan": "BGR (cv2.COLOR_BGR2LAB)"
+  },
+  "fvcore_operasi_tidak_dihitung": {
+    "Zero-DCE++": {
+      "aten::tanh": 1,
+      "aten::pow": 8,
+      "aten::sub": 8,
+      "aten::mul": 8,
+      "aten::add": 8
+    },
+    "SCI": {
+      "aten::add": 2,
+      "aten::sigmoid": 1,
+      "aten::div": 1
+    },
+    "RUAS": {
+      "aten::pad": 3,
+      "aten::leaky_relu": 42,
+      "aten::add": 39,
+      "aten::sigmoid": 3,
+      "aten::div": 3,
+      "aten::sub": 5,
+      "aten::mul": 2
+    }
+  },
+  "pemeriksaan_kebenaran": {
+    "Zero-DCE++": {
+      "bentuk": [
+        1,
+        3,
+        370,
+        440
+      ],
+      "hingga": true,
+      "maks_selisih_cpu_gpu": 4.470348358154297e-07,
+      "maks_selisih_flush_vs_tanpa": 0.0,
+      "persen_bobot_denormal": 6.486128330230713,
+      "crop_vs_6b": {
+        "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\crop\\rgb_zerodce\\A_A\\00600.png",
+        "maks_selisih": 1,
+        "persen_piksel_identik": 99.99867134353741
+      }
+    },
+    "SCI": {
+      "bentuk": [
+        1,
+        3,
+        370,
+        440
+      ],
+      "hingga": true,
+      "maks_selisih_cpu_gpu": 5.960464477539062e-07,
+      "maks_selisih_flush_vs_tanpa": 0.0,
+      "persen_bobot_denormal": 0.0,
+      "crop_vs_6b": {
+        "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\crop\\rgb_sci\\A_A\\00600.png",
+        "maks_selisih": 1,
+        "persen_piksel_identik": 99.99867134353741
+      }
+    },
+    "RUAS": {
+      "bentuk": [
+        1,
+        3,
+        370,
+        440
+      ],
+      "hingga": true,
+      "maks_selisih_cpu_gpu": 8.940696716308594e-07,
+      "maks_selisih_flush_vs_tanpa": 0.0,
+      "persen_bobot_denormal": 0.0,
+      "crop_vs_6b": {
+        "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\crop\\rgb_ruas\\A_A\\00600.png",
+        "maks_selisih": 1,
+        "persen_piksel_identik": 99.9993356717687
+      }
+    },
+    "CLAHE": {
+      "crop_vs_6b": {
+        "path": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\dataset_siap_latih\\crop\\rgb_clahe\\A_A\\00600.png",
+        "maks_selisih": 0,
+        "persen_piksel_identik": 100.0
+      }
+    }
+  },
+  "sumber_kode": {
+    "6a": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\enhacement\\CLAHE.py",
+    "6b": "D:\\Kuliah\\Semester 7\\Skripsi\\Dataset\\UL-DD\\enhacement\\langkah6b_enhancement.py"
+  }
+}

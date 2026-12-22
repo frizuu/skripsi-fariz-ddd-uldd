@@ -1,0 +1,60 @@
+Daya: charger terpasang | thread torch=4, interop=1 | GPU: NVIDIA GeForce GTX 1650
+[MobileNetV4-Conv-S RGB] epoch 2 | cek prediksi (FP16 autocast GPU): selisih maks 3.04e-03, median 4.39e-04 (FP32 CPU maks 2.73e-02), pred sama 16/16 -> LULUS
+D:\Kuliah\Semester 7\Skripsi\Dataset\UL-DD\.venv\lib\site-packages\torch\jit\_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+    inferensi              parameter 2,495,586  GFLOPs 0.1887  denormal 0.000%
+[MobileNetV4-Conv-S IR] epoch 10 | cek prediksi (FP16 autocast GPU): selisih maks 1.95e-03, median 9.76e-04 (FP32 CPU maks 6.87e-03), pred sama 16/16 -> LULUS
+    inferensi              parameter 2,495,010  GFLOPs 0.1815  denormal 0.000%
+[FastViT-T8 RGB] epoch 1 | cek prediksi (FP16 autocast GPU): selisih maks 5.68e-04, median 7.88e-05 (FP32 CPU maks 7.87e-03), pred sama 16/16 -> LULUS
+    reparameterisasi: selisih logit maks 9.54e-06
+    inferensi              parameter 3,228,578  GFLOPs 0.5253  denormal 0.000%
+    tanpa_reparameterisasi parameter 3,258,770  GFLOPs 0.5391  denormal 0.000%
+[FastViT-T8 IR] epoch 1 | cek prediksi (FP16 autocast GPU): selisih maks 1.14e-03, median 4.29e-04 (FP32 CPU maks 6.99e-03), pred sama 16/16 -> LULUS
+    reparameterisasi: selisih logit maks 8.11e-06
+    inferensi              parameter 3,227,714  GFLOPs 0.5145  denormal 0.000%
+    tanpa_reparameterisasi parameter 3,257,810  GFLOPs 0.5270  denormal 0.000%
+[EfficientViT-M0 RGB] epoch 8 | cek prediksi (FP16 autocast GPU): selisih maks 2.19e-03, median 1.80e-04 (FP32 CPU maks 2.51e-03), pred sama 16/16 -> LULUS
+    inferensi              parameter 2,156,822  GFLOPs 0.0806  denormal 0.000%
+[EfficientViT-M0 IR] epoch 9 | cek prediksi (FP16 autocast GPU): selisih maks 4.26e-03, median 1.68e-04 (FP32 CPU maks 2.38e-03), pred sama 16/16 -> LULUS
+    inferensi              parameter 2,156,678  GFLOPs 0.0788  denormal 0.000%
+
+Latensi (50 pemanasan, R = 200, jeda 10 dtk antar blok):
+  MobileNetV4-Conv-S                       RGB CPU  median   10.442 ms  [Q1 9.760, Q3 11.519, min 9.300, maks 20.399]
+  MobileNetV4-Conv-S                       RGB GPU  median    6.811 ms  [Q1 6.724, Q3 6.940, min 6.623, maks 8.214]
+  MobileNetV4-Conv-S                       IR  CPU  median   11.509 ms  [Q1 9.977, Q3 13.486, min 9.288, maks 22.055]
+  MobileNetV4-Conv-S                       IR  GPU  median    6.833 ms  [Q1 6.749, Q3 7.062, min 6.647, maks 22.676]
+  FastViT-T8                               RGB CPU  median   17.240 ms  [Q1 16.429, Q3 19.931, min 15.477, maks 25.350]
+  FastViT-T8                               RGB GPU  median    5.710 ms  [Q1 5.575, Q3 6.111, min 5.393, maks 11.118]
+  FastViT-T8 (tanpa reparameterisasi)      RGB CPU  median   26.594 ms  [Q1 25.164, Q3 28.648, min 23.746, maks 39.857]
+  FastViT-T8 (tanpa reparameterisasi)      RGB GPU  median   12.556 ms  [Q1 12.259, Q3 12.966, min 11.836, maks 23.304]
+  FastViT-T8                               IR  CPU  median   17.044 ms  [Q1 16.309, Q3 19.185, min 15.419, maks 25.511]
+  FastViT-T8                               IR  GPU  median    5.786 ms  [Q1 5.700, Q3 6.304, min 5.620, maks 9.615]
+  FastViT-T8 (tanpa reparameterisasi)      IR  CPU  median   26.227 ms  [Q1 25.158, Q3 28.925, min 23.651, maks 38.720]
+  FastViT-T8 (tanpa reparameterisasi)      IR  GPU  median   12.594 ms  [Q1 12.345, Q3 12.822, min 11.888, maks 17.253]
+  EfficientViT-M0                          RGB CPU  median   17.683 ms  [Q1 17.262, Q3 18.861, min 16.731, maks 24.123]
+  EfficientViT-M0                          RGB GPU  median   21.388 ms  [Q1 21.198, Q3 21.903, min 20.528, maks 38.372]
+  EfficientViT-M0                          IR  CPU  median   17.535 ms  [Q1 17.167, Q3 18.441, min 16.945, maks 25.012]
+  EfficientViT-M0                          IR  GPU  median   21.487 ms  [Q1 21.172, Q3 21.943, min 20.473, maks 36.071]
+
+Total per konfigurasi:
+kode              kondisi         arsitektur  parameter_total  gflops_total  latensi_cpu_total_ms  latensi_gpu_total_ms
+ K01                   IR MobileNetV4-Conv-S        2495010.0         0.182                11.509                 6.833
+ K02                   IR         FastViT-T8        3227714.0         0.514                17.044                 5.786
+ K03                   IR    EfficientViT-M0        2156678.0         0.079                17.535                21.487
+ K04 RGB tanpa pengolahan MobileNetV4-Conv-S        2495586.0         0.189                10.442                 6.811
+ K05 RGB tanpa pengolahan         FastViT-T8        3228578.0         0.525                17.240                 5.710
+ K06 RGB tanpa pengolahan    EfficientViT-M0        2156822.0         0.081                17.683                21.388
+ K07          RGB + CLAHE MobileNetV4-Conv-S              NaN           NaN                11.774                 8.142
+ K08          RGB + CLAHE         FastViT-T8              NaN           NaN                18.572                 7.041
+ K09          RGB + CLAHE    EfficientViT-M0              NaN           NaN                19.014                22.719
+ K10     RGB + Zero-DCE++ MobileNetV4-Conv-S        2506147.0         1.829               158.692                20.831
+ K11     RGB + Zero-DCE++         FastViT-T8        3239139.0         2.166               165.490                19.730
+ K12     RGB + Zero-DCE++    EfficientViT-M0        2167383.0         1.721               165.932                35.408
+ K13            RGB + SCI MobileNetV4-Conv-S        2495844.0         0.229                13.611                 8.019
+ K14            RGB + SCI         FastViT-T8        3228836.0         0.566                20.410                 6.918
+ K15            RGB + SCI    EfficientViT-M0        2157080.0         0.121                20.852                22.596
+ K16           RGB + RUAS MobileNetV4-Conv-S        2499024.0         0.721               106.520                20.284
+ K17           RGB + RUAS         FastViT-T8        3232016.0         1.057               113.318                19.183
+ K18           RGB + RUAS    EfficientViT-M0        2160260.0         0.612               113.760                34.861
+
+Selesai. Keluaran: D:\Kuliah\Semester 7\Skripsi\Dataset\UL-DD\Train_Model\analisis\kompleksitas_klasifikasi

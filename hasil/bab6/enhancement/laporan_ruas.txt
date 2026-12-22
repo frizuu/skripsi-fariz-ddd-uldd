@@ -1,0 +1,41 @@
+LAPORAN LANGKAH 6b - RUAS
+======================================================================
+Repositori : https://github.com/KarelZhang/RUAS
+Lokasi     : D:\Kuliah\Semester 7\Skripsi\Dataset\UL-DD\RUAS  (komit f621bb19ceffbe27b2d9625bb806bc7cc60aea7b)
+Bobot      : ckpt/lol.pt  sha256=f45a881a9b836fff4a3172481f28c9eb4d91bc4df54ec064092f39ce40abcdcd
+Varian     : lol.pt (dilatih pada LOL)
+Pemuatan   : 76 tensor dimuat dari 76 di berkas
+
+Konfigurasi (Tabel 3.4, dikunci sebelum dijalankan):
+  Network: 3 IEM (unrolling) + 3 NRM (denoise), genotipe bawaan; masukan RGB [0,1]
+  Keluaran  : forward -> (u_list, t_list); diambil u_list[-1] = keluaran IEM ke-3 setelah denoise NRM (aturan test.py resmi untuk model 'lol')
+  Urutan    : frame utuh 440x370 -> enhance -> clamp [0,1] -> round(x*255) (setara torchvision.utils.save_image) -> uint8
+              -> potong koordinat manifest (rgb_x0, rgb_y0, rgb_sisi) -> resize 224 INTER_LINEAR -> PNG
+  Padding   : tidak dipakai (jaringan menerima 440x370 apa adanya)
+
+Kelengkapan:
+  Baris manifest           : 34614
+  Potongan tercatat (CSV)  : 34614
+  Berkas PNG di disk       : 34614
+  Himpunan sample_id identik: YA
+  Sesi selesai             : 29 dari 29
+
+Kecerahan dan kontras potongan (abu-abu, 0-255):
+  terdegradasi : terang  16.89, kontras  15.73
+  RUAS         : terang  94.04, kontras  73.29
+
+Nilai kanal ter-clip pada potongan (dari 5,210,376,192 nilai kanal):
+  terdegradasi : di 0 = 498,226,164 (9.562%), di 255 = 0 (0.000%)
+  RUAS         : di 0 = 36,393,885 (0.698%), di 255 = 429,430,898 (8.242%)
+
+Rerata per sesi x label (pemantauan jalan pintas kecerahan):
+            terang_deg  terang_enh  kontras_deg  kontras_enh
+sesi label                                                  
+A    0           17.91       98.99        16.58        77.21
+     1           11.84       71.58        13.99        71.63
+D    0           13.57       78.44        13.03        62.93
+     1           16.42       91.60        15.23        70.17
+
+Lingkungan:
+  PyTorch 2.14.1+cu126, CUDA 12.6, cuDNN 91002, GPU: NVIDIA GeForce GTX 1650, perangkat dipakai: cuda
+  Determinisme: model.eval(), torch.no_grad(), cudnn.deterministic=True, cudnn.benchmark=False, use_deterministic_algorithms(True)

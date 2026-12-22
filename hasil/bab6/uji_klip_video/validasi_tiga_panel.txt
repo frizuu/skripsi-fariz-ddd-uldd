@@ -1,0 +1,18 @@
+VIDEO TIGA PANEL - pemeriksaan terhadap cache pelatihan
+======================================================================
+2026-11-16 09:11:37
+Python 3.10.12, OpenCV 5.0.0, numpy 2.2.6
+Klip: 26 | frame sampel 2 fps: 1560 | status deteksi = prediksi_per_frame.csv: 1560/1560
+Frame pada stempel waktu pelatihan: 390
+  indeks frame = manifest  : 390/390
+  kotak wajah = manifest   : 390/390
+  frame_bersih     vs frame_penuh/rgb_bersih    : identik 390/390 | maks 0
+  frame_degradasi  vs frame_penuh/rgb_degradasi : identik 390/390 | maks 0
+  crop_bersih      vs crop/rgb_bersih    : identik 390/390 | maks 0
+  crop_degradasi   vs crop/rgb_degradasi : identik 390/390 | maks 0
+  crop_clahe       vs crop/rgb_clahe     : identik 390/390 | maks 0
+
+Rerata intensitas frame utuh (0-255), semua frame sampel:
+  bersih 57.4 | degradasi 12.7 | degradasi + CLAHE 28.1
+
+KESIMPULAN: LULUS - citra yang ditampilkan identik dengan citra pelatihan

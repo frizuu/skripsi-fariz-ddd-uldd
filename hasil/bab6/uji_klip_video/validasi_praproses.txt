@@ -1,0 +1,53 @@
+VALIDASI PRA-PEMROSESAN (training-serving skew)
+======================================================================
+2026-11-09 15:11:29
+OpenCV 5.0.0 (pelatihan: 4.14.0), numpy 2.2.6
+Frame uji: stempel waktu klip yang juga sampel pelatihan (t kelipatan 2 s, m ada di manifest_wajah).
+Skema benih memungkinkan derau identik (benih(subjek, sesi, m)) -> target selisih piksel = 0.
+Pembanding: potongan uint8 224x224 sebelum normalisasi. Normalisasi memakai praproses_eval pelatihan,
+sehingga potongan uint8 identik berarti tensor masukan model identik.
+
+RGB: 390 frame dari 26 sesi
+  kotak wajah == manifest : 390/390
+  maks_rgb_degradasi    : frame  390 | identik (maks=0)  390 | maks 0 | rerata 0.0000
+  maks_rgb_clahe        : frame  390 | identik (maks=0)  390 | maks 0 | rerata 0.0000
+
+IR: 390 frame dari 26 sesi
+  kotak wajah == manifest : 390/390
+  metode deteksi == manifest: 390/390
+  status IR: {'normal': 390}
+  maks_ir               : frame  390 | identik (maks=0)  390 | maks 0 | rerata 0.0000
+
+Per sesi:
+modalitas  ir  rgb
+kode              
+A_A        15   15
+A_D        15   15
+D_A        15   15
+D_D        15   15
+E_A        15   15
+E_D        15   15
+G_A        15   15
+G_D        15   15
+H_A        15   15
+H_D        15   15
+J_A        15   15
+J_D        15   15
+K_A        15   15
+K_D        15   15
+N_A        15   15
+N_D        15   15
+O_A        15   15
+O_D        15   15
+P_A        15   15
+P_D        15   15
+Q_A        15   15
+Q_D        15   15
+R_A        15   15
+R_D        15   15
+S_A        15   15
+S_D        15   15
+
+Catatan: Logika deteksi IR (retry upscale 2x dan fallback crop tengah) DISALIN dari crop-wajah.py:97-108 karena berada di dalam proses_sesi() dan tidak tersedia sebagai fungsi yang bisa diimpor. Fungsi pembentuknya (wajah_terbesar, kotak_persegi, potong) tetap diimpor.
+
+KESIMPULAN: LULUS - pra-pemrosesan identik dengan pelatihan

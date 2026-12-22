@@ -1,0 +1,41 @@
+LAPORAN LANGKAH 6b - Zero-DCE++
+======================================================================
+Repositori : https://github.com/Li-Chongyi/Zero-DCE_extension
+Lokasi     : D:\Kuliah\Semester 7\Skripsi\Dataset\UL-DD\Zero-DCE_extension\Zero-DCE++  (komit 09f202b690f82da939b8e6ec8535960ae97ad8bd)
+Bobot      : snapshots_Zero_DCE++/Epoch99.pth  sha256=ca8855b90df9a80fa4195a831f33d3476b1964f787eb70602797c773067f3b84
+Varian     : Epoch99.pth (snapshot resmi Zero-DCE++)
+Pemuatan   : 28 tensor dimuat dari 28 di berkas
+
+Konfigurasi (Tabel 3.4, dikunci sebelum dijalankan):
+  enhance_net_nopool(scale_factor=1); 8 iterasi kurva bawaan (tidak diubah); masukan RGB [0,1] tanpa normalisasi
+  Keluaran  : forward -> (enhance_image, x_r); diambil indeks 0 = citra hasil (x_r = peta parameter kurva, dibuang)
+  Urutan    : frame utuh 440x370 -> enhance -> clamp [0,1] -> round(x*255) (setara torchvision.utils.save_image) -> uint8
+              -> potong koordinat manifest (rgb_x0, rgb_y0, rgb_sisi) -> resize 224 INTER_LINEAR -> PNG
+  Padding   : tidak dipakai (jaringan menerima 440x370 apa adanya)
+
+Kelengkapan:
+  Baris manifest           : 34614
+  Potongan tercatat (CSV)  : 34614
+  Berkas PNG di disk       : 34614
+  Himpunan sample_id identik: YA
+  Sesi selesai             : 29 dari 29
+
+Kecerahan dan kontras potongan (abu-abu, 0-255):
+  terdegradasi : terang  16.89, kontras  15.73
+  Zero-DCE++   : terang  64.92, kontras  42.22
+
+Nilai kanal ter-clip pada potongan (dari 5,210,376,192 nilai kanal):
+  terdegradasi : di 0 = 498,226,164 (9.562%), di 255 = 0 (0.000%)
+  Zero-DCE++   : di 0 = 221,759,723 (4.256%), di 255 = 0 (0.000%)
+
+Rerata per sesi x label (pemantauan jalan pintas kecerahan):
+            terang_deg  terang_enh  kontras_deg  kontras_enh
+sesi label                                                  
+A    0           17.91       67.53        16.58        43.82
+     1           11.84       51.45        13.99        41.68
+D    0           13.57       56.67        13.03        38.39
+     1           16.42       63.72        15.23        40.80
+
+Lingkungan:
+  PyTorch 2.14.1+cu126, CUDA 12.6, cuDNN 91002, GPU: NVIDIA GeForce GTX 1650, perangkat dipakai: cuda
+  Determinisme: model.eval(), torch.no_grad(), cudnn.deterministic=True, cudnn.benchmark=False, use_deterministic_algorithms(True)
