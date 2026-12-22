@@ -7,6 +7,7 @@ authors:
     given-names: "Fariz"
     affiliation: "Fakultas Ilmu Komputer, Universitas Brawijaya"
 version: "v1.0-skripsi"
+license: MIT
 date-released: "2026-12-22"
 keywords:
   - deteksi kantuk pengemudi

@@ -162,6 +162,7 @@ Sumber: versi di Google Drive yang benar-benar dijalankan (`MODE = "penuh"`), bu
 - `04_analisis/peringkat_gabungan/peringkat_gabungan.py` — Fungsi `normalisasi()` dan `peringkat_gabungan()` Algoritme 14 (Pers. 3.31–3.35), uji kepekaan w = 0,3/0,5/0,7
 - `04_analisis/peringkat_gabungan/cek_tabel_6_28.py` — Mencocokkan keluaran `peringkat_gabungan.py` dengan Tabel 6.26–6.28 naskah
 - `README.md, PERUBAHAN.md, DAFTAR_FILE_DRIVE.md, LAMPIRAN_KODE.md, CITATION.cff, .gitignore` — Dokumentasi repo
+- `LICENSE` — MIT License untuk kode milik penulis (tidak mencakup dataset, repo pihak ketiga, dan bobot pralatih)
 - `.gitattributes` — `* -text`: git tidak mengubah akhir baris, sehingga setiap berkas (dan SHA-256 `pelatihan_uldd.py`) identik di semua platform
 - `requirements-lokal.txt, requirements-colab.txt, requirements-R.txt` — Lihat bagian 5
 - `hasil/` — Salinan keluaran ringkas (CSV/TXT/JSON/PNG grafik) yang dirujuk Bab 6 dan Lampiran; isinya identik dengan berkas asli, kecuali `hasil/bab6/peringkat_gabungan/` yang merupakan keluaran baru `peringkat_gabungan.py` (Tabel 6.26–6.28)

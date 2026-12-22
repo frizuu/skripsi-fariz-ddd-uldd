@@ -208,5 +208,6 @@ repo. Tautan folder: **[TAUTAN GOOGLE DRIVE — diisi kemudian]**. Daftar berkas
 
 ## Lisensi dan sitasi
 
-Lisensi: *(menunggu keputusan penulis)*. Dataset UL-DD, repositori pihak ketiga, dan bobot pralatih tunduk pada
-lisensi masing-masing pemiliknya. Untuk sitasi, lihat [CITATION.cff](CITATION.cff).
+Kode milik penulis di repo ini dilisensikan dengan [MIT License](LICENSE). Lisensi tersebut **tidak** mencakup
+dataset UL-DD, repositori pihak ketiga (Zero-DCE++, SCI, RUAS, YuNet), maupun bobot pralatih timm; semuanya tunduk
+pada lisensi/ketentuan masing-masing pemiliknya. Untuk sitasi, lihat [CITATION.cff](CITATION.cff).
