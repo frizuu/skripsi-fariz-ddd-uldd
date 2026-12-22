@@ -6,6 +6,9 @@
 #   - dihapus panda==0.3.1 (paket lain yang tidak dipakai; kemungkinan salah ketik saat memasang pandas).
 # torch/torchvision berlabel +cu126 dipasang dari indeks PyTorch:
 #   pip install -r requirements-lokal.txt --extra-index-url https://download.pytorch.org/whl/cu126
+# Opsional, hanya untuk 03_pelatihan/notebook/buat_notebook*.py (membangkitkan templat notebook):
+#   nbformat  (tidak tercatat di pip freeze; Python global penulis memiliki nbformat 5.10.4)
+# Opsional untuk audit_hasil.py: pyarrow (tanpa pyarrow keluaran ditulis sebagai .csv.gz, seperti pada penelitian ini)
 anyio==4.15.1
 certifi==2026.7.22
 charset-normalizer==3.5.2

@@ -153,6 +153,7 @@ Sumber: versi di Google Drive yang benar-benar dijalankan (`MODE = "penuh"`), bu
 - `requirements-lokal.txt` ← `Dataset\requirements.txt` (pip freeze, UTF-16 LE) diubah ke UTF-8 dan diurutkan. Perubahan isi:
   - **ditambah** `scikit-learn==1.7.2` dan `scipy==1.15.3` — dipakai `fold.py`, `audit_hasil.py`, `uji_kecerahan.py`, `statistik_friedman.py`, dan lain-lain; terpasang di `.venv` dengan versi tersebut dan tercantum di Tabel 6.1, tetapi belum ada saat pip freeze dibuat (10 Okt 2026);
   - **dihapus** `panda==0.3.1` — paket PyPI lain yang tidak dipakai kode mana pun (kemungkinan salah ketik saat memasang `pandas`).
+  - **ditambah sebagai komentar** (bukan baris paket): `nbformat` untuk `buat_notebook*.py` dan `pyarrow` (opsional) untuk `audit_hasil.py`; keduanya tidak ada di pip freeze.
 - `requirements-colab.txt` (baru) — versi dari `lingkungan.json` ke-90 proses dan output sel "Versi paket" (sama dengan Tabel 6.1).
 - `requirements-R.txt` (baru) — versi R dan paket dari Tabel 6.1 / `lingkungan_r.txt`.
 
