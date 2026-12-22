@@ -1,0 +1,51 @@
+# Lingkungan Python
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Dataset UL-DD dan turunannya (tidak didistribusikan ulang)
+data/
+dataset_siap_latih/
+Video_Data/
+CSV_Files/
+Extracted_Features/
+*.mp4
+*.avi
+*.mov
+*.npy
+*.npz
+*.tar
+*.tar.gz
+*.zip
+
+# Bobot model dan checkpoint (diunggah terpisah ke Google Drive, lihat DAFTAR_FILE_DRIVE.md)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# Keluaran yang dibuat ulang saat skrip dijalankan dari repo
+# (salinan keluaran yang dipakai di naskah ada di folder hasil/)
+04_analisis/uji_statistik/keluaran/
+04_analisis/peringkat_gabungan/keluaran/
+04_analisis/langkah9/*.csv
+04_analisis/langkah9/*.txt
+04_analisis/langkah9/*.json
+04_analisis/langkah9/*.parquet
+04_analisis/langkah9/*.csv.gz
+04_analisis/langkah9/gambar*/
+04_analisis/kompleksitas_klasifikasi/*.csv
+04_analisis/kompleksitas_klasifikasi/*.json
+04_analisis/kompleksitas_klasifikasi/*.txt
+*.parquet
+
+# Sistem operasi / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

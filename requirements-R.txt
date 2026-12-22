@@ -1,0 +1,9 @@
+# Kebutuhan R untuk 04_analisis/uji_statistik/statistik_art.R (Tabel 6.1)
+# Pasang dengan: Rscript 04_analisis/uji_statistik/pasang_paket.R  (memasang versi terbaru dari CRAN;
+# untuk versi persis gunakan remotes::install_version("<paket>", "<versi>")).
+# R 4.6.1 (Windows 11, x86_64-w64-mingw32)
+ARTool==0.11.2
+emmeans==2.0.4
+lme4==2.0-6
+car==3.1-5
+pbkrtest==0.5.5

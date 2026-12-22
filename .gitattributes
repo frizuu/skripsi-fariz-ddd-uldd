@@ -1,0 +1,3 @@
+# Simpan setiap berkas byte per byte (tanpa konversi akhir baris) agar SHA-256 kode,
+# misalnya pelatihan_uldd.py yang diverifikasi oleh notebook, sama di Windows, Linux, dan Colab.
+* -text

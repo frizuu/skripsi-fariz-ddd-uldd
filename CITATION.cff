@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Jika memakai kode ini, mohon sitasi skripsi berikut."
+type: software
+title: "Perbandingan Modalitas Citra dan Metode Enhancement pada Deteksi Kantuk Pengemudi Berbasis Model Lightweight: kode program"
+authors:
+  - family-names: "Ubaidillah"
+    given-names: "Fariz"
+    affiliation: "Fakultas Ilmu Komputer, Universitas Brawijaya"
+version: "v1.0-skripsi"
+date-released: "2026-12-22"
+keywords:
+  - deteksi kantuk pengemudi
+  - low-light enhancement
+  - citra inframerah
+  - lightweight CNN
+  - UL-DD
+preferred-citation:
+  type: thesis
+  thesis-type: "Skripsi (S1)"
+  title: "Perbandingan Modalitas Citra dan Metode Enhancement pada Deteksi Kantuk Pengemudi Berbasis Model Lightweight"
+  authors:
+    - family-names: "Ubaidillah"
+      given-names: "Fariz"
+  institution:
+    name: "Universitas Brawijaya, Fakultas Ilmu Komputer, Program Studi Teknik Komputer"
+    city: "Malang"
+    country: "ID"
+  year: 2026
