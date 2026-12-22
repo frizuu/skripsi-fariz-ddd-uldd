@@ -12,6 +12,7 @@ peringkat gabungan, dan uji pada klip video.
 | Program studi | Teknik Komputer, Departemen Teknik Informatika |
 | Institusi | Fakultas Ilmu Komputer (FILKOM), Universitas Brawijaya, Malang |
 | Tahun | 2026 |
+| Repositori | https://github.com/frizuu/skripsi-fariz-ddd-uldd |
 | Versi yang sesuai naskah | tag `v1.0-skripsi` |
 
 ## Ringkasan penelitian
@@ -52,7 +53,6 @@ hasil/                   Salinan keluaran ringkas yang dirujuk Bab 6 dan Lampira
   bab6/                    keluaran setiap langkah (lihat bagian "Hasil" di bawah)
 PERUBAHAN.md             catatan setiap perubahan terhadap berkas asli
 DAFTAR_FILE_DRIVE.md     daftar berkas besar (bobot, arsip, prediksi) di Google Drive
-LAMPIRAN_KODE.md         teks lampiran skripsi yang merujuk repo ini
 requirements-*.txt       kebutuhan lingkungan lokal, Colab, dan R
 ```
 
@@ -109,6 +109,9 @@ resmi, tanpa pelatihan ulang; `langkah6b_enhancement.py` memuat `model.py` dari 
 ### 3. Lingkungan perangkat lunak
 
 ```
+# ambil versi yang sesuai naskah
+git clone https://github.com/frizuu/skripsi-fariz-ddd-uldd.git
+cd skripsi-fariz-ddd-uldd && git checkout v1.0-skripsi
 # lokal (Windows, Python 3.10.0)
 python -m venv .venv && .venv\Scripts\activate
 pip install -r requirements-lokal.txt --extra-index-url https://download.pytorch.org/whl/cu126

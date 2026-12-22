@@ -43,6 +43,9 @@ Extracted_Features/
 04_analisis/kompleksitas_klasifikasi/*.txt
 *.parquet
 
+# Bahan naskah yang dibuat setelah tag (memuat hash komit tag, jadi tidak bisa ikut di dalamnya)
+_naskah/
+
 # Sistem operasi / editor
 .DS_Store
 Thumbs.db
