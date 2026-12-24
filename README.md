@@ -206,7 +206,7 @@ Catatan:
 ## File besar (Google Drive)
 
 Bobot ke-90 model (`terbaik.pt`, ±977 MB), hasil per proses pelatihan, dan prediksi gabungan tidak dimasukkan ke
-repo. Tautan folder: **[TAUTAN GOOGLE DRIVE — diisi kemudian]**. Daftar berkas, path asli, dan ukurannya ada di
+repo. Tautan folder: <https://drive.google.com/drive/folders/1_t6rL4IgSmXIBIpzVbcyfMLOjT5g4Ot_?usp=sharing>. Daftar berkas, path asli, dan ukurannya ada di
 [DAFTAR_FILE_DRIVE.md](DAFTAR_FILE_DRIVE.md).
 
 ## Lisensi dan sitasi
