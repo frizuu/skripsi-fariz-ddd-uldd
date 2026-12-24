@@ -7,7 +7,7 @@ peringkat gabungan, dan uji pada klip video.
 | | |
 |---|---|
 | Penulis | Fariz Ubaidillah |
-| NIM | ____________________ |
+| NIM | 235150307111033 |
 | Dosen pembimbing | Prof. Dr.Eng. Fitri Utaminingrum, S.T., M.T. |
 | Program studi | Teknik Komputer, Departemen Teknik Informatika |
 | Institusi | Fakultas Ilmu Komputer (FILKOM), Universitas Brawijaya, Malang |
